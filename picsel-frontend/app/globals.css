@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+.world-background {
+  object-position: center;
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .world-background--overworld {
+    object-position: 100% center;
+  }
+
+  .world-background--nether {
+    object-position: 72% center;
+  }
+
+  .world-background--the-end {
+    object-position: left center;
+  }
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', var(--font-geist-mono), ui-monospace, monospace;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-silkscreen: 'Silkscreen', cursive, monospace;
+  --font-vt: 'VT323', monospace;
+  --font-display: 'Silkscreen', 'Press Start 2P', cursive, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--background);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+
+  --color-mc-green: #5da433;
+  --color-mc-green-light: #77c73a;
+  --color-mc-nether: #e64326;
+  --color-mc-end: #9c38cf;
+  --color-mc-gold: #ffaa00;
+  --color-mc-diamond: #4dedf4;
+  --color-hairline: var(--hairline);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.35rem;
+  --background: #0d0f14;
+  --foreground: #f3f5fa;
+  --card: #151922;
+  --primary: #77c73a;
+  --primary-foreground: #0d0f14;
+  --secondary: #1a1f2c;
+  --muted-foreground: #9ca6ba;
+  --accent: #ffaa00;
+  --destructive: #ff4757;
+  --border: rgb(255 255 255 / 0.12);
+  --hairline: rgb(255 255 255 / 0.18);
+  --ring: #77c73a;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-silkscreen: 'Silkscreen', cursive, monospace;
+  --font-vt: 'VT323', monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: clip;
+    background-color: #0b0d13;
+  }
+  ::selection {
+    background: rgba(119, 199, 58, 0.35);
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid #77c73a;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-pixel {
+    font-family: var(--font-pixel), monospace;
+  }
+  .font-silkscreen {
+    font-family: var(--font-silkscreen), monospace;
+  }
+  .font-vt {
+    font-family: var(--font-vt), monospace;
+  }
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  
+  /* Minecraft 3D Button - Wood Planks */
+  .mc-btn-wood {
+    background: linear-gradient(180deg, #9b6c3b 0%, #7d5229 100%);
+    box-shadow: 
+      inset 2px 2px 0px rgba(255, 255, 255, 0.35),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.45),
+      0 4px 0 #3e2612,
+      0 6px 12px rgba(0, 0, 0, 0.5);
+    border: 2px solid #3e2612;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #241408;
+    transition: all 0.1s ease;
+  }
+  .mc-btn-wood:hover {
+    background: linear-gradient(180deg, #aa7843 0%, #8c5d30 100%);
+    filter: brightness(1.08);
+  }
+  .mc-btn-wood:active {
+    transform: translateY(2px);
+    box-shadow: 
+      inset 2px 2px 0px rgba(0, 0, 0, 0.4),
+      inset -2px -2px 0px rgba(255, 255, 255, 0.2),
+      0 2px 0 #3e2612;
+  }
+
+  /* Minecraft 3D Button - Smooth Stone */
+  .mc-btn-stone {
+    background: linear-gradient(180deg, #747474 0%, #575757 100%);
+    box-shadow: 
+      inset 2px 2px 0px rgba(255, 255, 255, 0.3),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.4),
+      0 4px 0 #282828,
+      0 6px 10px rgba(0, 0, 0, 0.45);
+    border: 2px solid #282828;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #181818;
+    transition: all 0.1s ease;
+  }
+  .mc-btn-stone:hover {
+    background: linear-gradient(180deg, #858585 0%, #686868 100%);
+    filter: brightness(1.08);
+  }
+  .mc-btn-stone:active {
+    transform: translateY(2px);
+    box-shadow: 
+      inset 2px 2px 0px rgba(0, 0, 0, 0.35),
+      0 2px 0 #282828;
+  }
+
+  /* Minecraft 3D Button - Dark Bedrock / Slate */
+  .mc-btn-dark {
+    background: linear-gradient(180deg, #32353e 0%, #20222a 100%);
+    box-shadow: 
+      inset 2px 2px 0px rgba(255, 255, 255, 0.18),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.55),
+      0 4px 0 #111216,
+      0 6px 10px rgba(0, 0, 0, 0.45);
+    border: 2px solid #14161c;
+    color: #e5e7eb;
+    text-shadow: 2px 2px 0px #090a0d;
+    transition: all 0.1s ease;
+  }
+  .mc-btn-dark:hover {
+    background: linear-gradient(180deg, #3d414c 0%, #292c36 100%);
+    color: #ffffff;
+  }
+  .mc-btn-dark:active {
+    transform: translateY(2px);
+    box-shadow: 
+      inset 2px 2px 0px rgba(0, 0, 0, 0.4),
+      0 2px 0 #111216;
+  }
+
+  /* Minecraft 3D Button - Golden Glow */
+  .mc-btn-gold {
+    background: linear-gradient(180deg, #f7b731 0%, #d28c11 100%);
+    box-shadow: 
+      inset 2px 2px 0px rgba(255, 255, 255, 0.5),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.4),
+      0 4px 0 #7b4f00,
+      0 6px 14px rgba(247, 183, 49, 0.4);
+    border: 2px solid #6b4300;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #503100;
+    transition: all 0.1s ease;
+  }
+  .mc-btn-gold:hover {
+    filter: brightness(1.1);
+  }
+  .mc-btn-gold:active {
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.3), 0 2px 0 #7b4f00;
+  }
+
+  /* Minecraft GUI Panel (Inventory / Dialogue) */
+  .mc-panel {
+    background: #1b1e27;
+    border: 3px solid #000000;
+    box-shadow: 
+      inset 3px 3px 0px #454c5e,
+      inset -3px -3px 0px #0e1015,
+      0 10px 30px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Obsidian / Purpur The End panel */
+  .mc-panel-end {
+    background: rgba(22, 14, 34, 0.88);
+    border: 3px solid #0f0817;
+    box-shadow: 
+      inset 2px 2px 0px rgba(181, 69, 211, 0.6),
+      inset -2px -2px 0px rgba(60, 20, 75, 0.8),
+      0 0 20px rgba(156, 56, 207, 0.35);
+  }
+
+  /* Nether Fortress Panel */
+  .mc-panel-nether {
+    background: rgba(38, 15, 12, 0.88);
+    border: 3px solid #1a0805;
+    box-shadow: 
+      inset 2px 2px 0px rgba(255, 107, 53, 0.6),
+      inset -2px -2px 0px rgba(85, 20, 10, 0.8),
+      0 0 20px rgba(230, 67, 38, 0.35);
+  }
+
+  /* Overworld Oak Signpost */
+  .mc-signboard {
+    background: #b1854f;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(0, 0, 0, 0.08) 18px, rgba(0, 0, 0, 0.08) 20px),
+      linear-gradient(180deg, #c4995f 0%, #a2753e 100%);
+    border: 3px solid #482f14;
+    box-shadow: 
+      inset 2px 2px 0px rgba(255, 255, 255, 0.3),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.35),
+      0 6px 14px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Minecraft Inset Slot */
+  .mc-slot {
+    background: #141720;
+    box-shadow: 
+      inset 2px 2px 0px #090a0e,
+      inset -2px -2px 0px #2a3040;
+    border: 1px solid #000000;
+  }
+
+  /* Chat Speech Bubbles */
+  .mc-bubble-villager {
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 3px solid #111111;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    position: relative;
+  }
+  .mc-bubble-villager::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 24px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #ffffff;
+  }
+  .mc-bubble-villager::before {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 22px;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 14px solid #111111;
+  }
+
+  .mc-bubble-piglin {
+    background: rgba(15, 12, 10, 0.92);
+    color: #f7b731;
+    border: 2px solid #ffaa00;
+    border-radius: 6px;
+    box-shadow: 0 0 16px rgba(255, 170, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.6);
+    position: relative;
+  }
+  .mc-bubble-piglin::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 28px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid rgba(15, 12, 10, 0.92);
+  }
+  .mc-bubble-piglin::before {
+    content: '';
+    position: absolute;
+    bottom: -11px;
+    right: 26px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 11px solid #ffaa00;
+  }
+
+  .mc-bubble-creeper {
+    background: rgba(10, 15, 12, 0.94);
+    color: #ffffff;
+    border: 2px solid #55ff55;
+    border-radius: 6px;
+    box-shadow: 0 0 14px rgba(85, 255, 85, 0.35);
+    position: relative;
+  }
+
+  /* Minecraft Text Shadows */
+  .mc-text-shadow {
+    text-shadow: 2px 2px 0px #000000;
+  }
+  .mc-text-shadow-thick {
+    text-shadow: 3px 3px 0px #000000, 4px 4px 0px rgba(0,0,0,0.6);
+  }
+  .mc-text-shadow-green {
+    text-shadow: 2px 2px 0px #1e450e;
+  }
+  .mc-text-shadow-red {
+    text-shadow: 2px 2px 0px #4d1007;
+  }
+  .mc-text-shadow-purple {
+    text-shadow: 2px 2px 0px #350f4a;
+  }
+
+  /* Minecraft Experience Bar */
+  .mc-xp-bar {
+    background: #11141a;
+    border: 2px solid #000000;
+    box-shadow: inset 1px 1px 0px #242936;
+    height: 10px;
+  }
+  .mc-xp-fill {
+    background: linear-gradient(180deg, #80ff00 0%, #4cb000 100%);
+    box-shadow: 0 0 8px #73db00;
+    height: 100%;
+  }
+
+  /* Pixel Grid Canvas Texture */
+  .mc-dirt-pattern {
+    background-color: #5b3d22;
+    background-image: radial-gradient(#6d4a2b 15%, transparent 16%), radial-gradient(#4d3219 15%, transparent 16%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+
+  .mc-bedrock-pattern {
+    background-color: #101217;
+    background-image: 
+      radial-gradient(#1c2028 15%, transparent 16%),
+      radial-gradient(#08090c 15%, transparent 16%);
+    background-size: 14px 14px;
+    background-position: 0 0, 7px 7px;
+  }
+}
+
+/* Portal Warp Transition Keyframes */
+@keyframes portal-swirl {
+  0% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(180deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.4) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.portal-warp-active {
+  animation: portal-swirl 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(119, 199, 58, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(119, 199, 58, 0.85));
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
