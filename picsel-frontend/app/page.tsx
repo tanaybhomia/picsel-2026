@@ -79,6 +79,7 @@ export default function Page() {
           onOpenProblemStatement={handleOpenProblemStatement}
           onOpenRegister={() => setRegisterOpen(true)}
           onReplayCutscene={replayCutscene}
+          onSelectTrack={handleSelectTrack}
         />
         <EventCountdown />
         <About />

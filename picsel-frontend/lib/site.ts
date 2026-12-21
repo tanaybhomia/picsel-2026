@@ -5,6 +5,13 @@
 
 export const REGISTRATION_URL = process.env.NEXT_PUBLIC_PICSEL_REGISTRATION_URL ?? ''
 export const COMMUNITY_URL = process.env.NEXT_PUBLIC_PICSEL_COMMUNITY_URL ?? ''
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
+/** Prefix root-relative public asset paths with basePath for subpath deployments (e.g. GitHub Pages). */
+export function assetPath(path: string): string {
+  if (!BASE_PATH || !path.startsWith('/')) return path
+  return `${BASE_PATH}${path}`
+}
 
 export const SITE_CONFIG = {
   name: 'PICSEL',
@@ -68,7 +75,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
     tagline: 'Gather resources, build foundations, solve daily friction.',
     description:
       'Tackle grounded, tangible problems that impact human lives every day. From campus utilities and accessible learning tools to community climate resilience, the Overworld is your sandbox for practical innovation.',
-    image: '/picsel/clean-overworld.jpg',
+    image: assetPath('/picsel/clean-overworld.jpg'),
     themeColor: '#5da433',
     glowColor: 'rgba(93, 164, 51, 0.4)',
     accentColor: '#88e33e',
@@ -127,7 +134,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
     tagline: 'High-heat crucible. Mission-critical systems and zero-latency engineering.',
     description:
       'Take on complex, high-stakes challenges that push you to think beyond the obvious. The Nether challenges you to design bold, resilient, fault-tolerant solutions for real-world enterprise and high-pressure domains.',
-    image: '/picsel/clean-nether.jpg',
+    image: assetPath('/picsel/clean-nether.jpg'),
     themeColor: '#e64326',
     glowColor: 'rgba(230, 67, 38, 0.45)',
     accentColor: '#ff773d',
@@ -186,7 +193,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
     tagline: 'The outer void. Autonomous swarms, spatial frontiers, and uncharted ideas.',
     description:
       "Take on open-ended, future-focused challenges that push you to reimagine what's possible. The End challenges you to think beyond limits and build solutions for a brighter tomorrow.",
-    image: '/picsel/clean-the-end.jpg',
+    image: assetPath('/picsel/clean-the-end.jpg'),
     themeColor: '#9c38cf',
     glowColor: 'rgba(156, 56, 207, 0.45)',
     accentColor: '#d670ff',
@@ -365,28 +372,40 @@ export const SPECIAL_BOUNTIES = [
 
 export const FAQS = [
   {
-    q: 'What is PICSEL and who can participate?',
-    a: 'PICSEL is an original Minecraft-themed student hackathon platform presented by VESIT-MCA in collaboration with the SPICE student enhancement committee. It is open to undergraduate and postgraduate students from colleges across India who love to code, build, and innovate.',
+    tag: 'SPAWN RULES',
+    item: 'compass',
+    q: 'How do I spawn into PICSEL? (Who can participate?)',
+    a: 'PICSEL is an original Minecraft-themed student hackathon presented by VESIT-MCA in collaboration with the SPICE student enhancement committee. Any undergraduate or postgraduate student across India ready to code, craft, and ship can enter the server.',
   },
   {
-    q: 'How many adventurers can form a team / party?',
-    a: 'Teams can consist of 2 to 4 members. You can also enlist as a solo adventurer during registration, and we will help you find a party in the Discord / WhatsApp guild lounge before the opening ceremony.',
+    tag: 'PARTY SIZE',
+    item: 'banner',
+    q: 'How many adventurers can form a guild party?',
+    a: 'Parties can hold 2 to 4 builders. If you spawn solo during registration, our Guild Lounge (Discord / WhatsApp) helps you team up with fellow adventurers before the opening bell.',
   },
   {
-    q: 'Do I have to build a Minecraft game or mod?',
-    a: 'No! The Minecraft theme is the gamified narrative framework and spirit of the hackathon (Three Worlds: Overworld = Real-World Web/Mobile, Nether = High-Stakes FinTech & Systems, The End = DeepTech & AI). Your project can be a web app, mobile app, AI system, or hardware prototype addressing any of the three dimensional tracks.',
+    tag: 'CRAFTING STACK',
+    item: 'redstone',
+    q: 'Do we have to craft a Minecraft mod, or can we use any tech stack?',
+    a: 'No Minecraft mod required! The Three Worlds (Overworld = Real-World Web/Mobile, Nether = High-Stakes FinTech & Security, The End = DeepTech & AI) are your quest tracks. Craft with React, Python, AI agents, hardware, or any stack you love.',
   },
   {
-    q: 'Is the event online or on-campus at VESIT?',
-    a: 'PICSEL is an on-campus, in-person 24-hour sprint at the Vivekanand Education Society’s Institute of Technology (VESIT) campus in Chembur, Mumbai. High-speed Wi-Fi, power outlets, meals, energy drinks, and rest lounges are fully provided.',
+    tag: 'SERVER COORDS',
+    item: 'map',
+    q: 'Where are the server coordinates? (Online or on-campus?)',
+    a: 'PICSEL is an in-person, 24-hour LAN-style sprint hosted on-campus at Vivekanand Education Society’s Institute of Technology (VESIT), Chembur, Mumbai. Fast Wi-Fi, power, food chests, and rest zones are all provided.',
   },
   {
-    q: 'What are the judging criteria?',
-    a: 'Projects will be evaluated by an esteemed jury of industry veterans, founders, and VESIT alumni across: (1) Working Prototype (30%), (2) Innovation & Creativity (25%), (3) Architectural Polish & Code Quality (25%), and (4) Real-World Utility & Pitch (20%).',
+    tag: 'BOSS RUBRIC',
+    item: 'star',
+    q: 'How do the Council of Elders judge our final builds?',
+    a: 'Industry veterans, founders, and VESIT alumni score builds across four pillars: Working Prototype (30%), Innovation & Creativity (25%), Redstone Architecture & Code Quality (25%), and Real-World Impact & Pitch (20%).',
   },
   {
-    q: 'Is there a registration fee to enter the realm?',
-    a: 'No! Participation in PICSEL is 100% free for all shortlisted teams. Food, swag packs, Wi-Fi, and workshops are fully sponsored by VESIT-MCA and our partner guilds.',
+    tag: 'EMERALD COST',
+    item: 'emerald',
+    q: 'Does stepping through the portal cost emeralds? (Entry fee)',
+    a: 'Zero emeralds! Participation in PICSEL is 100% free for all shortlisted teams—meals, swag loot, Wi-Fi, and mentor workshops are covered by VESIT-MCA and our guild partners.',
   },
 ]
 

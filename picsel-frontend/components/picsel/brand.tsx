@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
+import { assetPath } from '@/lib/site'
 
 /** VESIT-MCA Logo (Flame inside square/diamond with VES label) */
 export function VesitLogo({ className }: { className?: string }) {
@@ -58,7 +59,7 @@ export function SpiceLogo({ className }: { className?: string }) {
   return (
     <div className={`flex items-center gap-2.5 ${className || ''}`}>
       <Image
-        src="/picsel/spice-logo.png"
+        src={assetPath('/picsel/spice-logo.png')}
         alt="SPICE logo"
         width={48}
         height={48}
@@ -80,39 +81,91 @@ export function SpiceLogo({ className }: { className?: string }) {
 export function Picsel3DLogo({ className }: { className?: string }) {
   return (
     <div className={`relative inline-flex flex-col items-center select-none ${className || ''}`}>
-      {/* Logo Typography with 3D block text effect */}
+      {/* Blocky 3D PICSEL Wordmark with Creeper Face embedded in the 'P' */}
       <div className="relative flex items-center justify-center">
-        {/* Shadow layer */}
-        <h1
+        <svg
+          viewBox="0 0 640 128"
+          role="img"
           aria-label="PICSEL"
-          className="font-pixel text-[clamp(2.5rem,8vw,5.5rem)] font-bold tracking-wider text-[#1e1308] absolute top-[4px] left-[4px] sm:top-[6px] sm:left-[6px] pointer-events-none select-none opacity-85"
+          className="h-auto w-[min(86vw,500px)] drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
         >
-          PICSEL
-        </h1>
-        {/* Mid 3D Extrusion Layer */}
-        <h1
-          aria-hidden="true"
-          className="font-pixel text-[clamp(2.5rem,8vw,5.5rem)] font-bold tracking-wider text-[#633a18] absolute top-[2px] left-[2px] sm:top-[3px] sm:left-[3px] pointer-events-none select-none"
-        >
-          PICSEL
-        </h1>
-        {/* Front Textured Layer: Grass Green Top, Dirt Brown Bottom */}
-        <h1
-          aria-hidden="true"
-          className="font-pixel text-[clamp(2.5rem,8vw,5.5rem)] font-bold tracking-wider relative"
-          style={{
-            background: 'linear-gradient(180deg, #74bf34 0%, #5ba826 42%, #855328 43%, #683e1c 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.8))',
-          }}
-        >
-          PICSEL
-        </h1>
+          <defs>
+            <linearGradient id="mc-grass-dirt" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#8be23e" />
+              <stop offset="36%" stopColor="#5aa624" />
+              <stop offset="44%" stopColor="#46831c" />
+              <stop offset="46%" stopColor="#945b2b" />
+              <stop offset="100%" stopColor="#5f3616" />
+            </linearGradient>
+          </defs>
+
+          {/* 3D Extrusion Depth Shadow */}
+          <g transform="translate(8, 10)" fill="#1d1107" opacity="0.95">
+            {/* P */}
+            <path d="M16 12h76v72H44v32H16V12z" />
+            {/* I */}
+            <path d="M114 12h64v24h-18v56h18v24h-64V92h18V36h-18V12z" />
+            {/* C */}
+            <path d="M198 12h80v26h-52v52h52v26h-80V12z" />
+            {/* S */}
+            <path d="M298 12h80v26h-52v14h52v64h-80V90h52V74h-52V12z" />
+            {/* E */}
+            <path d="M398 12h80v24h-52v16h44v24h-44v16h52v24h-80V12z" />
+            {/* L */}
+            <path d="M498 12h28v80h54v24h-82V12z" />
+          </g>
+
+          {/* Mid Dirt Bevel */}
+          <g transform="translate(4, 5)" fill="#4c2b11">
+            <path d="M16 12h76v72H44v32H16V12z" />
+            <path d="M114 12h64v24h-18v56h18v24h-64V92h18V36h-18V12z" />
+            <path d="M198 12h80v26h-52v52h52v26h-80V12z" />
+            <path d="M298 12h80v26h-52v14h52v64h-80V90h52V74h-52V12z" />
+            <path d="M398 12h80v24h-52v16h44v24h-44v16h52v24h-80V12z" />
+            <path d="M498 12h28v80h54v24h-82V12z" />
+          </g>
+
+          {/* Main Grass & Dirt Letters */}
+          <g fill="url(#mc-grass-dirt)" stroke="#231408" strokeWidth="3" strokeLinejoin="miter">
+            {/* P (Solid block head for Creeper face!) */}
+            <path d="M16 12h76v72H44v32H16V12z" />
+            {/* I */}
+            <path d="M114 12h64v24h-18v56h18v24h-64V92h18V36h-18V12z" />
+            {/* C */}
+            <path d="M198 12h80v26h-52v52h52v26h-80V12z" />
+            {/* S */}
+            <path d="M298 12h80v26h-52v14h52v64h-80V90h52V74h-52V12z" />
+            {/* E */}
+            <path d="M398 12h80v24h-52v16h44v24h-44v16h52v24h-80V12z" />
+            {/* L */}
+            <path d="M498 12h28v80h54v24h-82V12z" />
+          </g>
+
+          {/* Grass Overhang Pixel Accents */}
+          <g fill="#74bf34">
+            <rect x="20" y="54" width="10" height="8" />
+            <rect x="68" y="52" width="12" height="10" />
+            <rect x="134" y="52" width="10" height="8" />
+            <rect x="200" y="52" width="12" height="9" />
+            <rect x="302" y="52" width="10" height="8" />
+            <rect x="402" y="52" width="12" height="9" />
+            <rect x="502" y="52" width="10" height="8" />
+          </g>
+
+          {/* Creeper Face inside 'P' */}
+          <g fill="#10180e">
+            <rect x="33" y="24" width="14" height="14" />
+            <rect x="61" y="24" width="14" height="14" />
+            <rect x="47" y="38" width="14" height="10" />
+            <rect x="40" y="46" width="28" height="12" />
+            <rect x="40" y="56" width="8" height="10" />
+            <rect x="60" y="56" width="8" height="10" />
+          </g>
+        </svg>
       </div>
 
       {/* Subtitle Badge: THREE WORLDS. ONE BIG IDEA. */}
-      <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 bg-black/60 backdrop-blur-md rounded border border-white/15">
+      <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-black/65 backdrop-blur-md rounded border border-white/15">
         <span className="font-pixel text-[10px] sm:text-[13px] tracking-[0.25em] text-[#ffdd59] mc-text-shadow">
           THREE WORLDS. ONE BIG IDEA.
         </span>

@@ -46,12 +46,14 @@ function Character({
   bubblePosition = 'top',
   sourceBounds,
   mobileObjectPositionX = 0.5,
+  idlePrompt,
 }: {
   kind: CharacterKind
   className?: string
   bubblePosition?: 'top' | 'top-left' | 'below' | 'left'
   sourceBounds?: { x: number; y: number; width: number; height: number }
   mobileObjectPositionX?: number
+  idlePrompt?: string
 }) {
   const [dialogueIndex, setDialogueIndex] = useState(0)
   const [isTalking, setIsTalking] = useState(false)
@@ -146,6 +148,17 @@ function Character({
           }}
         />
         <AnimatePresence mode="wait">
+          {!isTalking && idlePrompt && (
+            <motion.span
+              key="idle-prompt"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="pointer-events-none absolute bottom-full left-0 z-30 mb-1.5 hidden whitespace-nowrap rounded border border-white/25 bg-black/90 px-2.5 py-1 font-sans text-[11px] font-medium text-white shadow-lg sm:block"
+            >
+              {idlePrompt}
+            </motion.span>
+          )}
           {isTalking && (
             <motion.div
               key={dialogueIndex}
@@ -206,6 +219,8 @@ export function OpenWorldNpcs({ dimension }: OpenWorldNpcsProps) {
     return (
       <Character
         kind="creeper"
+        bubblePosition="top-left"
+        idlePrompt="Ready to explore? 👀"
         className="bottom-[7%] left-[8%] h-[11%] min-h-12 w-[clamp(40px,5vw,64px)]"
       />
     )

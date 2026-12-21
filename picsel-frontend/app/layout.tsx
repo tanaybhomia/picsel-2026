@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { assetPath } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    icon: [{ url: assetPath('/icon.svg'), type: 'image/svg+xml' }],
   },
 }
 

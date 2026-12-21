@@ -3,6 +3,8 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import {
   CalendarDays,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Flame,
   Hammer,
@@ -10,10 +12,12 @@ import {
   Sparkles,
   Swords,
   Trophy,
+  X,
 } from 'lucide-react'
 import Image from 'next/image'
 import { useRef, useState } from 'react'
-import { TIMELINE_STAGES } from '@/lib/site'
+import { assetPath, TIMELINE_STAGES } from '@/lib/site'
+import { EndBlockIcon, GrassBlockIcon, NetherBlockIcon } from './brand'
 
 const STAGE_ICONS = [Compass, Hammer, Flame, Moon, Sparkles, Trophy]
 const CREEPER_TAUNTS = [
@@ -29,17 +33,17 @@ const WORLD_STYLES: Record<string, { accent: string; tint: string; image: string
   Overworld: {
     accent: '#a5ed75',
     tint: 'rgba(93, 164, 51, 0.2)',
-    image: '/picsel/clean-overworld.jpg',
+    image: assetPath('/picsel/clean-overworld.jpg'),
   },
   Nether: {
     accent: '#ff8865',
     tint: 'rgba(230, 67, 38, 0.2)',
-    image: '/picsel/clean-nether.jpg',
+    image: assetPath('/picsel/clean-nether.jpg'),
   },
   'The End': {
     accent: '#d8a0ff',
     tint: 'rgba(156, 56, 207, 0.22)',
-    image: '/picsel/clean-the-end.jpg',
+    image: assetPath('/picsel/clean-the-end.jpg'),
   },
 }
 
@@ -61,7 +65,7 @@ function SteveRider() {
   )
 }
 
-function CreeperModel({ exploding }: { exploding: boolean }) {
+function CreeperModel({ exploding, walkingTilt }: { exploding: boolean; walkingTilt?: number }) {
   return (
     <div className="relative h-12 w-10 sm:h-14 sm:w-12">
       <AnimatePresence>
@@ -83,9 +87,12 @@ function CreeperModel({ exploding }: { exploding: boolean }) {
             key="creeper"
             viewBox="0 0 64 80"
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: [0, -2, 0] }}
+            animate={{ opacity: 1, y: [0, -3, 0], rotate: walkingTilt ?? 0 }}
             exit={{ opacity: 0, scale: 0.45, rotate: 15 }}
-            transition={{ y: { duration: 0.8, repeat: Infinity, ease: 'easeInOut' } }}
+            transition={{
+              y: { duration: 0.65, repeat: Infinity, ease: 'easeInOut' },
+              rotate: { duration: 0.18 },
+            }}
             aria-hidden="true"
             className="relative z-10 h-full w-full drop-shadow-[0_0_16px_rgba(123,255,101,0.55)]"
           >
@@ -176,7 +183,7 @@ function CinematicJourney({
           className="absolute right-[-5%] top-[3%] h-[88%] w-[61%]"
         >
           <Image
-            src="/picsel/ender-dragon-boss.jpg"
+            src={assetPath('/picsel/ender-dragon-boss.jpg')}
             alt=""
             fill
             sizes="(max-width: 768px) 60vw, 700px"
@@ -264,6 +271,9 @@ function CinematicJourney({
 export function Timeline() {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [tauntIndex, setTauntIndex] = useState(0)
+  const [walkingTilt, setWalkingTilt] = useState(0)
+  const [summaryDismissed, setSummaryDismissed] = useState(false)
+  const [summaryExpanded, setSummaryExpanded] = useState(true)
   const timelinePathRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: timelinePathRef,
@@ -281,6 +291,10 @@ export function Timeline() {
       Math.round(progress * (TIMELINE_STAGES.length - 1)),
     )
     setSelectedIndex((currentIndex) => (currentIndex === nextIndex ? currentIndex : nextIndex))
+    setWalkingTilt(Math.sin(progress * Math.PI * 16) * 7)
+    if (nextIndex < TIMELINE_STAGES.length - 1 && summaryDismissed) {
+      setSummaryDismissed(false)
+    }
   })
 
   const advanceTaunt = () => {
@@ -299,7 +313,7 @@ export function Timeline() {
     >
       <div className="pointer-events-none absolute inset-0">
         <Image
-          src="/picsel/clean-hub-portals.jpg"
+          src={assetPath('/picsel/clean-hub-portals.jpg')}
           alt=""
           fill
           sizes="100vw"
@@ -353,7 +367,12 @@ export function Timeline() {
             style={{ top: creeperTop }}
             className="pointer-events-none absolute left-[17px] z-20 -translate-x-1/2 -translate-y-1/2 sm:left-1/2"
           >
-            <CreeperModel exploding={isJourneyComplete} />
+            <div className="relative flex flex-col items-center">
+              <CreeperModel exploding={isJourneyComplete} walkingTilt={walkingTilt} />
+              <span className="mt-1 hidden whitespace-nowrap rounded border border-[#77c73a]/40 bg-black/85 px-2 py-0.5 font-mono text-[9px] text-[#a5ed75] shadow-md sm:block">
+                {selectedStage.day}
+              </span>
+            </div>
           </motion.div>
 
           <ol className="space-y-5 sm:space-y-8">
@@ -443,20 +462,70 @@ export function Timeline() {
       </div>
 
       <AnimatePresence>
-        {isJourneyComplete && (
+        {isJourneyComplete && !summaryDismissed && (
           <motion.aside
-            initial={{ opacity: 0, y: 12, scale: 0.95 }}
+            initial={{ opacity: 0, y: 16, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.95 }}
+            exit={{ opacity: 0, y: 16, scale: 0.95 }}
             role="status"
-            className="fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)] rounded-lg border border-[#d8a0ff]/40 bg-[#11101a]/95 p-3 shadow-2xl backdrop-blur sm:bottom-6 sm:right-6 sm:p-4"
+            className="fixed bottom-4 right-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-xl border-2 border-[#d8a0ff]/45 bg-[#10121b]/95 p-3.5 shadow-[0_18px_45px_rgba(0,0,0,0.8)] backdrop-blur-md sm:bottom-6 sm:right-6"
           >
-            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#d8a0ff]">
-              Quest log complete
-            </span>
-            <span className="mt-1 block text-xs font-semibold text-white">
-              All {TIMELINE_STAGES.length} milestones explored
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#d8a0ff]">
+                  Full timeline unlocked
+                </span>
+                <span className="mt-0.5 block font-pixel text-[10px] text-white">
+                  24-Hour Quest Summary
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setSummaryExpanded((prev) => !prev)}
+                  aria-label={summaryExpanded ? 'Collapse timeline summary' : 'Expand timeline summary'}
+                  className="rounded border border-white/15 bg-black/50 p-1 text-white/70 hover:text-white cursor-pointer"
+                >
+                  {summaryExpanded ? <ChevronDown className="size-3.5" /> : <ChevronUp className="size-3.5" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSummaryDismissed(true)}
+                  aria-label="Close timeline summary"
+                  className="rounded border border-white/15 bg-black/50 p-1 text-white/70 hover:text-white cursor-pointer"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {summaryExpanded && (
+              <ul className="mt-3 space-y-1.5 border-t border-white/10 pt-2.5">
+                {TIMELINE_STAGES.map((stage, idx) => (
+                  <li key={stage.phase}>
+                    <button
+                      type="button"
+                      onClick={() => selectStage(idx)}
+                      className={`flex w-full items-center gap-2.5 rounded px-2 py-1 text-left transition cursor-pointer ${
+                        selectedIndex === idx ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'
+                      }`}
+                    >
+                      {stage.world === 'Overworld' ? (
+                        <GrassBlockIcon className="size-3.5 shrink-0" />
+                      ) : stage.world === 'Nether' ? (
+                        <NetherBlockIcon className="size-3.5 shrink-0" />
+                      ) : (
+                        <EndBlockIcon className="size-3.5 shrink-0" />
+                      )}
+                      <span className="min-w-0 flex-1 truncate text-[11px] font-medium">{stage.name}</span>
+                      <span className="shrink-0 font-mono text-[9px] text-[#ffdd59]">
+                        {stage.day.replace('Day ', 'D')}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </motion.aside>
         )}
       </AnimatePresence>
