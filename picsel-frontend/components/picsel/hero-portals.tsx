@@ -145,7 +145,7 @@ export function HeroPortals({
   const activeSlateTrack = activeSlateWorld ? activeSlateWorld.tracks[slateTrackIndex] ?? activeSlateWorld.tracks[0] : null
 
   return (
-    <section id="home" className="relative isolate w-full bg-[#07090d] select-none sm:h-[160vh]">
+    <section id="home" className="relative isolate w-full bg-[#07090d] select-none sm:h-[210vh]">
       <AnimatePresence>
         {isWarping && (
           <motion.div
@@ -398,7 +398,13 @@ export function HeroPortals({
 
                   <a
                     href="#timeline"
-                    onClick={() => sound.playClick()}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      sound.playClick()
+                      const el = document.getElementById('timeline')
+                      const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
+                      target?.scrollIntoView({ behavior: 'smooth' })
+                    }}
                     className="w-full sm:w-auto min-w-[190px] mc-btn-dark py-2.5 px-4 rounded font-pixel text-xs tracking-wider flex items-center justify-center gap-2 text-center cursor-pointer shadow-lg active:scale-95 transition-transform"
                   >
                     <span>HOW TO PARTICIPATE</span>

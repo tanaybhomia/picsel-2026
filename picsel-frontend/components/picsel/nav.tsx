@@ -15,6 +15,7 @@ interface NavProps {
 
 export function Nav({ onOpenMap, onOpenRegister, onReplayCutscene }: NavProps) {
   const [scrolled, setScrolled] = useState(false)
+  const [inWelcome, setInWelcome] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [isMuted, setIsMuted] = useState(false)
@@ -23,9 +24,17 @@ export function Nav({ onOpenMap, onOpenRegister, onReplayCutscene }: NavProps) {
     setIsMuted(sound.isMuted())
     const onScroll = () => {
       setScrolled(window.scrollY > 20)
+      const homeEl = document.getElementById('home')
+      const threshold = homeEl ? Math.max(200, homeEl.offsetTop - 96) : window.innerHeight * 0.75
+      setInWelcome(window.scrollY < threshold)
     }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   useEffect(() => {
@@ -34,7 +43,8 @@ export function Nav({ onOpenMap, onOpenRegister, onReplayCutscene }: NavProps) {
       const scrollPos = window.scrollY + 200
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i])
-        if (el && el.offsetTop <= scrollPos) {
+        const anchor = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
+        if (anchor && anchor.offsetTop <= scrollPos) {
           setActiveSection(sectionIds[i])
           break
         }
@@ -53,14 +63,18 @@ export function Nav({ onOpenMap, onOpenRegister, onReplayCutscene }: NavProps) {
     sound.playClick()
     setMobileOpen(false)
     const el = document.querySelector(href)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+    const anchor = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
+    if (anchor) {
+      anchor.scrollIntoView({ behavior: 'smooth' })
     }
   }
 
   return (
     <header
+      aria-hidden={inWelcome && !mobileOpen}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        inWelcome && !mobileOpen ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+      } ${
         scrolled || mobileOpen
           ? 'bg-[#0f121a]/90 backdrop-blur-md border-b-2 border-black shadow-lg py-2.5 sm:py-3'
           : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent py-3 sm:py-4'

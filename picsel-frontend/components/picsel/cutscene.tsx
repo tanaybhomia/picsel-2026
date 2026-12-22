@@ -1,7 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowRight, Compass } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/site'
@@ -13,129 +13,228 @@ interface WelcomePreludeProps {
   onExploreWorlds?: () => void
 }
 
-interface BoardData {
+interface SignMessage {
   id: number
   checkpoint: string
+  shortLabel: string
   title: string
   body: string
   accent: string
-  leftPercent: string
-  scrollTarget: number
 }
 
-const MINECRAFT_BOARDS: BoardData[] = [
+const SIGN_MESSAGES: SignMessage[] = [
   {
     id: 0,
-    checkpoint: 'BOARD 01 · SPAWN POINT',
+    checkpoint: '01 · SPAWN',
+    shortLabel: 'Spawn',
     title: 'Are you ready to explore new worlds?',
-    body: 'Welcome to PICSEL 2026 — VESIT-MCA & SPICE’s inaugural flagship 24-hour hackathon. Scroll gently to walk the valley path.',
+    body: 'Welcome to PICSEL 2026 — VESIT-MCA & SPICE’s inaugural flagship 24-hour hackathon at VESIT Campus, Mumbai.',
     accent: '#8be23e',
-    leftPercent: '12%',
-    scrollTarget: 0.14,
   },
   {
     id: 1,
-    checkpoint: 'BOARD 02 · THE VISION',
+    checkpoint: '02 · THE VISION',
+    shortLabel: 'Vision',
     title: 'Flagship Engineering, Not Slide Decks.',
-    body: 'Built for MCA & student innovators ready to leave textbooks behind, architect real systems, and ship live working software.',
+    body: 'Built for MCA and student innovators ready to leave passive theory behind, architect real systems, and ship live prototypes.',
     accent: '#ffdd59',
-    leftPercent: '45%',
-    scrollTarget: 0.5,
   },
   {
     id: 2,
-    checkpoint: 'BOARD 03 · THE GATEWAYS',
+    checkpoint: '03 · THE GATEWAYS',
+    shortLabel: 'Gateways',
     title: 'Three Worlds Await Ahead.',
-    body: 'Overworld (Real-World Impact), Nether (High-Stakes Systems), and The End (Frontier AI). Step ahead to spawn into the Portal Sanctuary!',
+    body: 'Overworld (Real-World Impact), Nether (High-Stakes Systems), and The End (Frontier AI). Scroll once more to step into the Portal Sanctuary.',
     accent: '#4dedf4',
-    leftPercent: '74%',
-    scrollTarget: 0.84,
   },
 ]
 
+const PLACEMENT_CHIPS = [
+  { x: -130, y: -42, delay: 0.42 },
+  { x: 135, y: -38, delay: 0.44 },
+  { x: -165, y: 18, delay: 0.45 },
+  { x: 170, y: 22, delay: 0.43 },
+  { x: -95, y: 65, delay: 0.46 },
+  { x: 100, y: 62, delay: 0.47 },
+]
+
 export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePreludeProps) {
-  const containerRef = useRef<HTMLElement>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [direction, setDirection] = useState<1 | -1>(1)
+  const [worldLoaded, setWorldLoaded] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
-  const [activeBoard, setActiveBoard] = useState<0 | 1 | 2>(0)
-  const [facing, setFacing] = useState<1 | -1>(1)
-  const [landed, setLanded] = useState(false)
-  const [portalHandoff, setPortalHandoff] = useState(false)
-  const prevProgressRef = useRef(0)
+
+  const activeIndexRef = useRef(0)
+  const gestureConsumedRef = useRef(false)
+  const lastStepTimeRef = useRef(0)
+  const handoffLockUntilRef = useRef(0)
+  const wheelIdleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const touchStartYRef = useRef<number | null>(null)
+
+  activeIndexRef.current = activeIndex
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setReducedMotion(prefersReduced)
-    const impactTimer = window.setTimeout(() => setLanded(true), prefersReduced ? 50 : 480)
-    return () => window.clearTimeout(impactTimer)
+    const timer = window.setTimeout(() => setWorldLoaded(true), prefersReduced ? 40 : 620)
+    return () => window.clearTimeout(timer)
   }, [])
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  })
-
-  // Crisp, responsive smoothing without laggy mushiness
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 210,
-    damping: 30,
-    restDelta: 0.001,
-  })
-
-  // Determine active board (generous ~1/3 plateau per board!) and walk direction
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const delta = latest - prevProgressRef.current
-    if (Math.abs(delta) > 0.002) {
-      setFacing(delta > 0 ? 1 : -1)
-    }
-    prevProgressRef.current = latest
-
-    const nextBoard: 0 | 1 | 2 = latest < 0.34 ? 0 : latest < 0.68 ? 1 : 2
-    setActiveBoard((prev) => {
-      if (prev !== nextBoard) {
+  // Strict 1-gesture = 1-slide stepping while viewing the Welcome screen
+  useEffect(() => {
+    const stepSlide = (deltaDir: 1 | -1) => {
+      const idx = activeIndexRef.current
+      if (deltaDir > 0) {
+        if (idx < SIGN_MESSAGES.length - 1) {
+          sound.playClick()
+          setDirection(1)
+          setActiveIndex(idx + 1)
+        } else {
+          // Lock momentum for ~950ms so Slide 3 lands cleanly on Portals without overshooting
+          handoffLockUntilRef.current = Date.now() + 950
+          sound.playPortalWarp()
+          onEnterPortals?.()
+        }
+      } else if (idx > 0) {
         sound.playClick()
+        setDirection(-1)
+        setActiveIndex(idx - 1)
       }
-      return nextBoard
-    })
-    setPortalHandoff(latest >= 0.88)
-  })
+    }
 
-  // Gentle side-scrolling valley pan as Steve advances left -> right
-  const valleyX = useTransform(smoothProgress, [0, 1], ['0%', '-6%'])
+    const handleWheel = (event: WheelEvent) => {
+      const now = Date.now()
+      // Absorb trailing trackpad/wheel momentum right after Slide 3 triggers Portals
+      if (now < handoffLockUntilRef.current) {
+        event.preventDefault()
+        return
+      }
 
-  // Steve's horizontal travel across the cobblestone terrace
-  const steveLeft = useTransform(smoothProgress, [0, 0.34, 0.68, 0.94], ['9%', '36%', '65%', '76%'])
+      // Only intercept when docked at the Welcome screen
+      if (window.scrollY > 24) return
 
-  // Parabolic Minecraft jump arcs while scrolling forward OR backward!
-  const steveHopY = useTransform(smoothProgress, (p) => {
-    if (reducedMotion) return 0
-    // 6 full parabolic hops across the path; each hop rises up to -66px
-    const wave = Math.abs(Math.sin(p * Math.PI * 6))
-    // Damping near resting plateaus so Steve stands cleanly at the center of each board
-    return -wave * 64
-  })
+      const idx = activeIndexRef.current
+      const scrollingDown = event.deltaY > 4
+      const scrollingUp = event.deltaY < -4
 
-  // Slight forward lean while hopping
-  const steveTilt = useTransform(smoothProgress, (p) => {
-    if (reducedMotion) return 0
-    return Math.sin(p * Math.PI * 12) * 5 * facing
-  })
+      if (!scrollingDown && !scrollingUp) return
+      // Let upward scroll at slide 0 behave normally
+      if (scrollingUp && idx === 0) return
 
-  // Twilight / portal-gate handoff vignette at the very end of the welcome path
-  const handoffOverlayOpacity = useTransform(smoothProgress, [0.85, 1], [0, 0.72])
-  const progressBarScaleX = useTransform(smoothProgress, [0, 1], [0.05, 1])
+      // Block native scroll so one trackpad fling never blasts past slides
+      event.preventDefault()
 
-  const jumpToCheckpoint = (targetProgress: number) => {
-    const el = containerRef.current
-    if (!el) return
+      // Keep resetting idle timer during continuous trackpad momentum of the same gesture
+      if (wheelIdleTimerRef.current) {
+        clearTimeout(wheelIdleTimerRef.current)
+      }
+      wheelIdleTimerRef.current = setTimeout(() => {
+        gestureConsumedRef.current = false
+      }, 160)
+
+      if (gestureConsumedRef.current || now - lastStepTimeRef.current < 500) {
+        return
+      }
+
+      gestureConsumedRef.current = true
+      lastStepTimeRef.current = now
+      stepSlide(scrollingDown ? 1 : -1)
+    }
+
+    const handleTouchStart = (event: TouchEvent) => {
+      if (window.scrollY > 24) {
+        touchStartYRef.current = null
+        return
+      }
+      touchStartYRef.current = event.touches[0]?.clientY ?? null
+    }
+
+    const handleTouchMove = (event: TouchEvent) => {
+      if (Date.now() < handoffLockUntilRef.current) {
+        event.preventDefault()
+        return
+      }
+      if (window.scrollY > 24 || touchStartYRef.current === null) return
+      const currentY = event.touches[0]?.clientY
+      if (currentY === undefined) return
+      const diff = touchStartYRef.current - currentY
+      const idx = activeIndexRef.current
+
+      if (diff > 36) {
+        event.preventDefault()
+        touchStartYRef.current = null
+        const now = Date.now()
+        if (now - lastStepTimeRef.current >= 480) {
+          lastStepTimeRef.current = now
+          stepSlide(1)
+        }
+      } else if (diff < -36 && idx > 0) {
+        event.preventDefault()
+        touchStartYRef.current = null
+        const now = Date.now()
+        if (now - lastStepTimeRef.current >= 480) {
+          lastStepTimeRef.current = now
+          stepSlide(-1)
+        }
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (window.scrollY > 24) return
+      const target = event.target as HTMLElement | null
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
+
+      const idx = activeIndexRef.current
+      if (event.key === 'ArrowRight' || (event.key === 'ArrowDown' && idx < SIGN_MESSAGES.length - 1)) {
+        event.preventDefault()
+        stepSlide(1)
+      } else if (event.key === 'ArrowLeft' || (event.key === 'ArrowUp' && idx > 0)) {
+        event.preventDefault()
+        stepSlide(-1)
+      }
+    }
+
+    window.addEventListener('wheel', handleWheel, { passive: false })
+    window.addEventListener('touchstart', handleTouchStart, { passive: true })
+    window.addEventListener('touchmove', handleTouchMove, { passive: false })
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      if (wheelIdleTimerRef.current) clearTimeout(wheelIdleTimerRef.current)
+      window.removeEventListener('wheel', handleWheel)
+      window.removeEventListener('touchstart', handleTouchStart)
+      window.removeEventListener('touchmove', handleTouchMove)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [onEnterPortals])
+
+  const current = SIGN_MESSAGES[activeIndex]
+
+  const goToIndex = (nextIndex: number) => {
+    const clamped = Math.max(0, Math.min(SIGN_MESSAGES.length - 1, nextIndex))
+    if (clamped === activeIndex) return
     sound.playClick()
-    const maxScroll = el.offsetHeight - window.innerHeight
-    const targetY = el.offsetTop + maxScroll * targetProgress
-    window.scrollTo({ top: targetY, behavior: 'smooth' })
+    setDirection(clamped > activeIndex ? 1 : -1)
+    setActiveIndex(clamped)
   }
 
-  const handleJumpToPortals = () => {
-    sound.playPortalWarp()
-    onEnterPortals?.()
+  const handlePrev = () => {
+    if (activeIndex === 0) return
+    sound.playClick()
+    setDirection(-1)
+    setActiveIndex((prev) => prev - 1)
+  }
+
+  const handleNext = () => {
+    if (activeIndex === SIGN_MESSAGES.length - 1) {
+      handoffLockUntilRef.current = Date.now() + 950
+      sound.playPortalWarp()
+      onEnterPortals?.()
+      return
+    }
+    sound.playClick()
+    setDirection(1)
+    setActiveIndex((prev) => prev + 1)
   }
 
   const handleJumpToWorlds = () => {
@@ -143,257 +242,256 @@ export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePrelu
     onExploreWorlds?.()
   }
 
-  const currentBoard = MINECRAFT_BOARDS[activeBoard]
-
   return (
     <section
-      ref={containerRef}
       id="welcome"
       aria-label="PICSEL cinematic introduction"
-      className={`relative bg-[#070a10] text-white ${reducedMotion ? 'min-h-screen' : 'h-[540vh]'}`}
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#070a10] pt-8 pb-6 text-white sm:pt-12 sm:pb-8"
     >
-      <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden pt-20 pb-5 sm:pt-24 sm:pb-7">
-        {/* Lively Dedicated Welcome Valley Backdrop with Side-Scrolling Parallax */}
-        <motion.div
-          style={reducedMotion ? undefined : { x: valleyX }}
-          className="pointer-events-none absolute -inset-x-[6%] inset-y-0"
-        >
-          <Image
-            src={assetPath('/picsel/welcome-valley.jpg')}
-            alt="Lively sunlit Minecraft spawn valley with floating islands and cobblestone terrace"
-            fill
-            priority
-            sizes="115vw"
-            className="object-cover object-bottom"
-          />
-        </motion.div>
+      {/* Dedicated Lively Valley Backdrop */}
+      <motion.div
+        initial={reducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0.2, scale: 1.05 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: reducedMotion ? 0.1 : 0.85, ease: 'easeOut' }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <Image
+          src={assetPath('/picsel/welcome-valley.jpg')}
+          alt="Lively sunlit Minecraft spawn valley with floating islands and cobblestone terrace"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      </motion.div>
 
-        {/* Live Floating Spores / Cherry & Sunbeam Particles */}
-        <DimensionParticles dimension="overworld" className="opacity-85" />
+      <DimensionParticles dimension="overworld" className="opacity-70" />
 
-        {/* Subtle Top/Bottom Gradient for Crisp HUD & Board Legibility */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,10,16,0.72)_0%,rgba(7,10,16,0.12)_32%,rgba(7,10,16,0.18)_68%,rgba(7,10,16,0.86)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,10,16,0.45)_0%,rgba(7,10,16,0.14)_45%,rgba(7,10,16,0.78)_100%)]" />
 
-        {/* Portal Sanctuary Handoff Dimmer at end of path */}
-        {!reducedMotion && (
+      {/* Brief Minecraft World Chunk Loading Overlay */}
+      <AnimatePresence>
+        {!worldLoaded && !reducedMotion && (
           <motion.div
-            aria-hidden="true"
-            style={{ opacity: handoffOverlayOpacity }}
-            className="pointer-events-none absolute inset-0 z-10 bg-[#07090d]"
-          />
-        )}
-
-        {/* Top Bar: SPICE × VESIT-MCA Badge + Skip */}
-        <div className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2.5 rounded-lg border border-white/20 bg-black/70 px-3.5 py-1.5 backdrop-blur-md shadow-lg">
-            <Image
-              src={assetPath('/picsel/spice-logo.png')}
-              alt="SPICE — Students' Personality, Intellect and Creativity Enhancement"
-              width={22}
-              height={22}
-              priority
-              className="size-5 rounded-sm bg-white object-contain p-0.5"
-            />
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/90">
-              VESIT-MCA × SPICE · Flagship Hackathon
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleJumpToPortals}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-black/75 px-3.5 py-1.5 font-pixel text-[9px] uppercase tracking-wider text-[#ffdd59] backdrop-blur-md transition hover:border-[#ffdd59] hover:text-white cursor-pointer shadow-lg"
+            key="chunk-loader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.32, ease: 'easeOut' }}
+            className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0b0e14]/92 backdrop-blur-sm"
           >
-            <span>Skip to Portals</span>
-            <ArrowDown aria-hidden="true" className="size-3" />
-          </button>
-        </div>
-
-        {/* Middle Stage: Spawned Minecraft Signboards + Landing/Hopping Steve */}
-        <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pt-4 sm:px-6 lg:px-8">
-          {/* Upper/Mid Area: Spawned Minecraft Wooden Signboard */}
-          <div className="my-auto flex w-full justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentBoard.id}
-                initial={{ opacity: 0, y: 56, scale: 0.86 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -26, scale: 0.94 }}
-                transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-                className="relative flex w-full max-w-2xl flex-col items-center"
-              >
-                {/* Minecraft Wooden Board Plaque */}
-                <div className="w-full rounded-xl border-4 border-[#3a220c] bg-[#b5874c] p-5 text-[#221305] shadow-[inset_3px_3px_0_rgba(255,234,194,0.42),inset_-3px_-3px_0_rgba(74,42,14,0.45),0_20px_50px_rgba(0,0,0,0.72)] sm:p-7"
-                  style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(0deg, transparent, transparent 22px, rgba(58,34,12,0.09) 22px, rgba(58,34,12,0.09) 24px), linear-gradient(180deg, #c89c61 0%, #a97a40 100%)',
-                  }}
-                >
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#6e451c]/40 pb-2.5">
-                    <span className="inline-flex items-center gap-1.5 rounded bg-[#231407] px-2.5 py-1 font-pixel text-[9px] tracking-wider" style={{ color: currentBoard.accent }}>
-                      <Compass aria-hidden="true" className="size-3" />
-                      {currentBoard.checkpoint}
-                    </span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#3b220b]">
-                      {activeBoard + 1} / {MINECRAFT_BOARDS.length}
-                    </span>
-                  </div>
-
-                  <h1 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[#1a0e04] sm:text-4xl">
-                    {currentBoard.title}
-                  </h1>
-
-                  <p className="mt-3 text-sm font-medium leading-6 text-[#2c1908] sm:text-base sm:leading-7">
-                    {currentBoard.body}
-                  </p>
-
-                  {activeBoard === 2 && (
-                    <div className="mt-4 flex flex-wrap items-center gap-3 pt-1">
-                      <button
-                        type="button"
-                        onClick={handleJumpToPortals}
-                        className="mc-btn-wood inline-flex items-center gap-2 rounded px-5 py-2.5 font-pixel text-[10px] uppercase tracking-wider cursor-pointer"
-                      >
-                        <span>Spawn Portal Sanctuary</span>
-                        <ArrowDown aria-hidden="true" className="size-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleJumpToWorlds}
-                        className="mc-btn-dark inline-flex items-center gap-2 rounded px-4 py-2.5 font-pixel text-[10px] uppercase tracking-wider cursor-pointer"
-                      >
-                        <span>Problem Statements</span>
-                        <ArrowRight aria-hidden="true" className="size-3.5" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Wooden Signpost Stem anchored down toward the path */}
-                <div
-                  aria-hidden="true"
-                  className="h-7 w-5 border-x-2 border-b-2 border-[#3a220c] bg-gradient-to-r from-[#8f6232] via-[#ab7942] to-[#714920] shadow-lg sm:h-9"
+            <div className="w-64 rounded-lg border-2 border-black bg-[#151922] p-4 text-center shadow-2xl">
+              <span className="block font-pixel text-[10px] tracking-wider text-[#ffdd59]">
+                GENERATING WORLD...
+              </span>
+              <div className="mt-3 h-2.5 w-full overflow-hidden rounded-sm border border-black bg-[#080a0f]">
+                <motion.div
+                  initial={{ width: '8%' }}
+                  animate={{ width: '100%' }}
+                  transition={{ duration: 0.56, ease: 'easeInOut' }}
+                  className="h-full bg-gradient-to-r from-[#5da433] via-[#8be23e] to-[#ffdd59] shadow-[0_0_10px_#8be23e]"
                 />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Foreground Cobblestone Terrace Track where Steve Drops & Hops */}
-          <div className="relative h-44 w-full sm:h-52">
-            {/* Checkpoint Flag Markers along the ground */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-5">
-              {MINECRAFT_BOARDS.map((board, idx) => (
-                <div
-                  key={board.id}
-                  style={{ left: board.leftPercent }}
-                  className="absolute bottom-0 -translate-x-1/2 flex flex-col items-center"
-                >
-                  <span
-                    className={`size-3 rotate-45 border border-black transition-all duration-300 ${
-                      activeBoard === idx
-                        ? 'scale-125 shadow-[0_0_12px_currentColor]'
-                        : 'opacity-45'
-                    }`}
-                    style={{ backgroundColor: board.accent, color: board.accent }}
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* Real 3D Steve: Gravity Drop on Load + Parabolic Scroll Jumps Forward/Backward */}
-            <motion.div
-              style={
-                reducedMotion
-                  ? { left: '12%' }
-                  : { left: steveLeft, y: steveHopY, rotate: steveTilt }
-              }
-              className="pointer-events-none absolute bottom-3 -translate-x-1/2"
-            >
-              {/* Gravity Drop-In Wrapper (accelerates down like real Minecraft gravity, then squashes on impact!) */}
-              <motion.div
-                initial={
-                  reducedMotion
-                    ? { y: 0, scaleX: 1, scaleY: 1 }
-                    : { y: '-68vh', scaleX: 0.92, scaleY: 1.08 }
-                }
-                animate={{
-                  y: 0,
-                  scaleX: landed ? [1.14, 0.97, 1] : 1,
-                  scaleY: landed ? [0.84, 1.04, 1] : 1,
-                }}
-                transition={{
-                  y: { duration: reducedMotion ? 0.05 : 0.48, ease: [0.55, 0.0, 0.95, 0.98] },
-                  scaleX: { duration: 0.28, ease: 'easeOut' },
-                  scaleY: { duration: 0.28, ease: 'easeOut' },
-                }}
-                className="relative flex flex-col items-center"
-              >
-                <div
-                  style={{ transform: `scaleX(${facing})` }}
-                  className="relative h-36 w-28 transition-transform duration-150 sm:h-44 sm:w-36"
-                >
-                  <Image
-                    src={assetPath('/picsel/steve-hero.png')}
-                    alt="Steve exploring the PICSEL valley path"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 112px, 144px"
-                    className="object-contain drop-shadow-[0_14px_18px_rgba(0,0,0,0.85)]"
-                  />
-                </div>
-
-                {/* Ground Impact Dust Burst when Steve lands */}
-                {landed && !reducedMotion && (
-                  <motion.div
-                    aria-hidden="true"
-                    initial={{ opacity: 0.95, scale: 0.4 }}
-                    animate={{ opacity: 0, scale: 1.7 }}
-                    transition={{ duration: 0.55, ease: 'easeOut' }}
-                    className="absolute -bottom-1 h-4 w-28 rounded-full border-2 border-[#d9c198]/70 bg-[#b89b65]/30 blur-[1px]"
-                  />
-                )}
-
-                {/* Ground Shadow */}
-                <div aria-hidden="true" className="-mt-2 h-2.5 w-20 rounded-full bg-black/65 blur-[2px]" />
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Bottom Game HUD: Checkpoint Selector + Slow Scroll Progress */}
-        <div className="relative z-30 mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-xl border-2 border-black bg-[#10141c]/90 px-4 py-2.5 shadow-2xl backdrop-blur-md">
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                {MINECRAFT_BOARDS.map((board, idx) => (
-                  <button
-                    key={board.id}
-                    type="button"
-                    onClick={() => jumpToCheckpoint(board.scrollTarget)}
-                    className={`rounded px-2.5 py-1 font-pixel text-[8px] uppercase tracking-wider transition cursor-pointer sm:text-[9px] ${
-                      activeBoard === idx
-                        ? 'bg-white/15 text-white border border-white/30'
-                        : 'text-white/55 hover:text-white'
-                    }`}
-                  >
-                    0{idx + 1} · {idx === 0 ? 'Spawn' : idx === 1 ? 'Vision' : 'Gateways'}
-                  </button>
-                ))}
               </div>
-              <span className="font-mono text-[10px] text-[#ffdd59]">
-                {portalHandoff ? 'Portal Sanctuary Ready ↓' : 'Scroll slowly to hop forward · Scroll up to hop back'}
+              <span className="mt-2 block font-mono text-[9px] uppercase tracking-[0.2em] text-white/55">
+                Loading spawn chunks
               </span>
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-            <div className="h-2 w-full overflow-hidden rounded-sm border border-black bg-[#07090d]">
-              <motion.div
-                style={reducedMotion ? { scaleX: 1 } : { scaleX: progressBarScaleX }}
-                className="h-full w-full origin-left bg-gradient-to-r from-[#8be23e] via-[#ffdd59] to-[#4dedf4] shadow-[0_0_10px_#8be23e]"
+      {/* Center Stage: Planted Minecraft Oak Sign + Bottom Pole rising from below */}
+      <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-1 items-center justify-center px-4 py-6 sm:px-6">
+        <div className="relative flex w-full flex-col items-center">
+          {/* Pixel Wood-Chip Burst on Board Placement */}
+          {!reducedMotion &&
+            PLACEMENT_CHIPS.map((chip, idx) => (
+              <motion.span
+                key={idx}
+                aria-hidden="true"
+                initial={{ opacity: 0, x: 0, y: 20, scale: 0.5 }}
+                animate={{ opacity: [0, 1, 0], x: chip.x, y: chip.y, scale: [0.6, 1.1, 0.3] }}
+                transition={{ duration: 0.55, delay: chip.delay, ease: 'easeOut' }}
+                className="pointer-events-none absolute left-1/2 top-1/2 z-30 size-2.5 border border-[#2a1707] bg-[#b7874b]"
               />
+            ))}
+
+          {/* Rising Minecraft Oak Sign Plaque + Planted Bottom Pole */}
+          <motion.div
+            initial={
+              reducedMotion
+                ? { opacity: 1, y: 0, scale: 1 }
+                : { opacity: 0, y: '58vh', scale: 0.88 }
+            }
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{
+              type: 'spring',
+              stiffness: 275,
+              damping: 22,
+              delay: reducedMotion ? 0 : 0.25,
+            }}
+            className="relative w-full"
+          >
+            {/* Oak Sign Board */}
+            <div
+              className="relative z-20 w-full overflow-hidden border-[4px] border-[#3d2814] p-6 text-[#1a0e04] shadow-[inset_3px_3px_0_#cfa668,inset_-3px_-3px_0_#6c4c26,0_24px_55px_rgba(0,0,0,0.78)] sm:p-8"
+              style={{
+                backgroundColor: '#9c7849',
+                backgroundImage: `
+                  repeating-linear-gradient(90deg,
+                    rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 12px,
+                    rgba(0,0,0,0.04) 12px, rgba(0,0,0,0.04) 24px,
+                    rgba(255,255,255,0.02) 24px, rgba(255,255,255,0.02) 40px
+                  ),
+                  linear-gradient(180deg,
+                    #ab844f 0%, #ab844f 23%, #6e4e26 23%, #6e4e26 25%,
+                    #9b7644 25%, #9b7644 48%, #684923 48%, #684923 50%,
+                    #a57f4b 50%, #a57f4b 73%, #654621 73%, #654621 75%,
+                    #916d3d 75%, #916d3d 100%
+                  )
+                `,
+              }}
+            >
+              {/* Sign Header */}
+              <div className="mb-4 flex items-center justify-between border-b-2 border-[#4d3214]/45 pb-2.5">
+                <span
+                  className="border-2 border-[#231306] bg-[#1e1207] px-2.5 py-1 font-pixel text-[9px] tracking-wider"
+                  style={{ color: current.accent }}
+                >
+                  {current.checkpoint}
+                </span>
+                <span className="font-pixel text-[9px] text-[#281506]">
+                  0{activeIndex + 1} / 0{SIGN_MESSAGES.length}
+                </span>
+              </div>
+
+              {/* Slideable Message Content */}
+              <div className="flex min-h-[155px] flex-col justify-center sm:min-h-[165px]">
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.div
+                    key={current.id}
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction * 36 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: direction * -36 }}
+                    transition={{ duration: 0.24, ease: 'easeOut' }}
+                  >
+                    <h1 className="font-pixel text-base leading-relaxed text-[#140a02] [text-shadow:0_1px_0_rgba(255,234,196,0.45)] sm:text-xl">
+                      {current.title}
+                    </h1>
+                    <p className="mt-3.5 font-sans text-sm font-semibold leading-6 text-[#1e1005] sm:text-base sm:leading-7">
+                      {current.body}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Bottom Controls inside Sign: Left/Right Arrows + Portal CTA */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#4d3214]/45 pt-4">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    disabled={activeIndex === 0}
+                    aria-label="Previous sign message"
+                    className="mc-btn-stone inline-flex size-10 items-center justify-center rounded disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                  >
+                    <ArrowLeft aria-hidden="true" className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label={activeIndex === SIGN_MESSAGES.length - 1 ? 'Enter portal sanctuary' : 'Next sign message'}
+                    className="mc-btn-wood inline-flex h-10 items-center justify-center gap-2 rounded px-4 font-pixel text-[10px] uppercase tracking-wider cursor-pointer"
+                  >
+                    <span>{activeIndex === SIGN_MESSAGES.length - 1 ? 'Enter Portals' : 'Next'}</span>
+                    {activeIndex === SIGN_MESSAGES.length - 1 ? (
+                      <ArrowDown aria-hidden="true" className="size-3.5" />
+                    ) : (
+                      <ArrowRight aria-hidden="true" className="size-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleJumpToWorlds}
+                  className="mc-btn-dark inline-flex h-10 items-center gap-2 rounded px-4 font-pixel text-[9px] uppercase tracking-wider cursor-pointer sm:text-[10px]"
+                >
+                  <span>Problem Statements</span>
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </button>
+              </div>
             </div>
-          </div>
+
+            {/* Planted Minecraft Oak Signpost Pole reaching straight into the ground */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-full z-10 h-[36vh] w-8 -translate-x-1/2 border-x-[4px] border-[#3d2814] shadow-[0_12px_24px_rgba(0,0,0,0.65)] sm:w-9"
+              style={{
+                backgroundImage:
+                  'linear-gradient(90deg, #b58d57 0%, #9b7442 30%, #7d572c 68%, #5e3f1d 100%)',
+              }}
+            >
+              <span className="absolute inset-y-0 left-[30%] w-[2px] bg-[#4d3214]/45" />
+              <span className="absolute inset-y-0 left-[68%] w-[2px] bg-[#361f0a]/45" />
+              <span className="absolute inset-x-0 top-0 h-3 bg-black/35" />
+            </div>
+          </motion.div>
         </div>
       </div>
+
+      {/* Bottom Jewel Bar rising gently after board placement */}
+      <motion.div
+        initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: reducedMotion ? 0 : 0.45, ease: 'easeOut' }}
+        className="relative z-20 mx-auto w-full max-w-xl px-4"
+      >
+        <div className="relative rounded-xl border-2 border-black bg-[#10141c]/92 px-6 py-3 shadow-2xl backdrop-blur-md">
+          <div
+            aria-hidden="true"
+            className="absolute left-[16.666%] right-[16.666%] top-[18px] h-0.5 bg-white/15"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute left-[16.666%] top-[18px] h-0.5 bg-gradient-to-r from-[#8be23e] via-[#ffdd59] to-[#4dedf4] transition-all duration-300"
+            style={{ width: `${activeIndex * 33.333}%` }}
+          />
+
+          <div className="relative grid grid-cols-3 items-start text-center">
+            {SIGN_MESSAGES.map((item, idx) => {
+              const isReached = idx <= activeIndex
+              const isCurrent = idx === activeIndex
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => goToIndex(idx)}
+                  className="group flex flex-col items-center gap-2 focus-visible:outline-none cursor-pointer"
+                >
+                  <span
+                    className={`size-3.5 rotate-45 border-2 transition-all duration-300 ${
+                      isCurrent ? 'scale-125' : 'scale-100'
+                    }`}
+                    style={{
+                      backgroundColor: isReached ? item.accent : '#181c26',
+                      borderColor: isReached ? '#000000' : 'rgba(255,255,255,0.28)',
+                      boxShadow: isCurrent ? `0 0 12px ${item.accent}` : undefined,
+                    }}
+                  />
+                  <span
+                    className={`font-pixel text-[8px] uppercase tracking-wider transition-colors sm:text-[9px] ${
+                      isCurrent ? 'text-white' : 'text-white/55 group-hover:text-white/85'
+                    }`}
+                  >
+                    0{idx + 1} · {item.shortLabel}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </motion.div>
     </section>
   )
 }

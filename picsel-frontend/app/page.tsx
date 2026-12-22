@@ -20,8 +20,15 @@ import { ProblemStatements } from '@/components/picsel/problem-statements'
 import { Prizes } from '@/components/picsel/prizes'
 import { RegistrationDialog } from '@/components/picsel/registration-dialog'
 import { Sponsors } from '@/components/picsel/sponsors'
+import { StickyPage } from '@/components/picsel/sticky-page'
 import { Timeline } from '@/components/picsel/timeline'
 import { Workshops } from '@/components/picsel/workshops'
+
+function scrollToSectionRoot(id: string) {
+  const el = document.getElementById(id)
+  const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
+  target?.scrollIntoView({ behavior: 'smooth' })
+}
 
 export default function Page() {
   const [mapOpen, setMapOpen] = useState(false)
@@ -34,19 +41,16 @@ export default function Page() {
   }, [])
 
   const scrollToPortals = useCallback(() => {
-    document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
+    scrollToSectionRoot('home')
   }, [])
 
   const handleExploreWorlds = useCallback(() => {
-    document.getElementById('worlds')?.scrollIntoView({ behavior: 'smooth' })
+    scrollToSectionRoot('worlds')
   }, [])
 
   const handleOpenProblemStatement = (worldId: 'overworld' | 'nether' | 'the-end') => {
     setSelectedWorld(worldId)
-    const el = document.getElementById('worlds')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
+    scrollToSectionRoot('worlds')
   }
 
   const handleSelectTrack = (trackTitle: string) => {
@@ -72,36 +76,76 @@ export default function Page() {
       />
 
       <main id="main-content">
-        <WelcomePrelude
-          onEnterPortals={scrollToPortals}
-          onExploreWorlds={handleExploreWorlds}
-        />
-        <HeroPortals
-          onOpenProblemStatement={handleOpenProblemStatement}
-          onOpenRegister={() => setRegisterOpen(true)}
-          onReplayCutscene={scrollToPrelude}
-          onSelectTrack={handleSelectTrack}
-        />
-        <EventCountdown />
-        <About />
-        <ProblemStatements
-          initialWorld={selectedWorld}
-          onSelectTrack={handleSelectTrack}
-          onWorldChange={setSelectedWorld}
-        />
-        <Sponsors />
-        <Prizes />
-        <Timeline />
-        <Workshops />
-        <Judging />
-        <AdventureCallout onOpenRegister={() => setRegisterOpen(true)} />
-        <Faq />
-        <MeetTheTeam />
-        <EventGallery />
-        <WallOfLove />
-      </main>
+        <StickyPage zIndex={1} passThrough>
+          <WelcomePrelude
+            onEnterPortals={scrollToPortals}
+            onExploreWorlds={handleExploreWorlds}
+          />
+        </StickyPage>
 
-      <Footer />
+        <StickyPage zIndex={2} passThrough>
+          <HeroPortals
+            onOpenProblemStatement={handleOpenProblemStatement}
+            onOpenRegister={() => setRegisterOpen(true)}
+            onReplayCutscene={scrollToPrelude}
+            onSelectTrack={handleSelectTrack}
+          />
+        </StickyPage>
+
+        <StickyPage zIndex={3}>
+          <EventCountdown />
+          <About />
+        </StickyPage>
+
+        <StickyPage zIndex={4}>
+          <ProblemStatements
+            initialWorld={selectedWorld}
+            onSelectTrack={handleSelectTrack}
+            onWorldChange={setSelectedWorld}
+          />
+        </StickyPage>
+
+        <StickyPage zIndex={5}>
+          <Sponsors />
+        </StickyPage>
+
+        <StickyPage zIndex={6}>
+          <Prizes />
+        </StickyPage>
+
+        <StickyPage zIndex={7}>
+          <Timeline />
+        </StickyPage>
+
+        <StickyPage zIndex={8}>
+          <Workshops />
+        </StickyPage>
+
+        <StickyPage zIndex={9}>
+          <Judging />
+        </StickyPage>
+
+        <StickyPage zIndex={10}>
+          <AdventureCallout onOpenRegister={() => setRegisterOpen(true)} />
+        </StickyPage>
+
+        <StickyPage zIndex={11}>
+          <Faq />
+        </StickyPage>
+
+        <StickyPage zIndex={12}>
+          <MeetTheTeam />
+        </StickyPage>
+
+        <StickyPage zIndex={13}>
+          <EventGallery />
+        </StickyPage>
+
+        <StickyPage zIndex={14}>
+          <WallOfLove />
+          <Footer />
+        </StickyPage>
+      </main>
 
       <MapModal
         open={mapOpen}

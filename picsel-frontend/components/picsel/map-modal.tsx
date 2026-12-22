@@ -35,9 +35,10 @@ export function MapModal({ open, onClose, onTeleportToWorld }: MapModalProps) {
     }
 
     const el = document.querySelector(pin.href)
-    if (el) {
+    const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
+    if (target) {
       setTimeout(() => {
-        el.scrollIntoView({ behavior: 'smooth' })
+        target.scrollIntoView({ behavior: 'smooth' })
       }, 100)
     }
   }

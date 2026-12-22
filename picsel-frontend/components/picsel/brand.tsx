@@ -60,7 +60,7 @@ export function SpiceLogo({ className }: { className?: string }) {
     <div className={`flex items-center gap-2.5 ${className || ''}`}>
       <Image
         src={assetPath('/picsel/spice-logo.png')}
-        alt="SPICE logo"
+        alt="SPICE — Students' Personality, Intellect and Creativity Enhancement"
         width={48}
         height={48}
         className="size-10 shrink-0 rounded bg-white object-contain p-0.5 shadow-sm"

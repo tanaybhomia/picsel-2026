@@ -69,7 +69,13 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={() => sound.playClick()}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      sound.playClick()
+                      const el = document.querySelector(link.href)
+                      const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
+                      target?.scrollIntoView({ behavior: 'smooth' })
+                    }}
                     className="text-white/70 hover:text-white transition-colors flex items-center gap-1.5"
                   >
                     <span className="text-[#77c73a] font-pixel text-[10px]">▸</span>
