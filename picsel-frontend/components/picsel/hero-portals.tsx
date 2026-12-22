@@ -145,7 +145,7 @@ export function HeroPortals({
   const activeSlateTrack = activeSlateWorld ? activeSlateWorld.tracks[slateTrackIndex] ?? activeSlateWorld.tracks[0] : null
 
   return (
-    <section id="home" className="relative isolate w-full bg-[#07090d] select-none overflow-hidden">
+    <section id="home" className="relative isolate w-full bg-[#07090d] select-none sm:h-[160vh]">
       <AnimatePresence>
         {isWarping && (
           <motion.div
@@ -233,8 +233,15 @@ export function HeroPortals({
         )}
       </AnimatePresence>
 
-      {/* Main 16:9 Viewport Container */}
-      <div className="relative mx-auto aspect-[16/9] min-h-[580px] max-h-[94vh] w-full overflow-hidden bg-[#07090d] shadow-2xl">
+      {/* Sticky Worlds Selection Stage (pins cleanly after Welcome Prelude) */}
+      <div className="sm:sticky sm:top-0 overflow-hidden bg-[#07090d]">
+        <motion.div
+          initial={{ opacity: 0.85, scale: 0.98 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="relative mx-auto min-h-[600px] h-[100svh] w-full overflow-hidden bg-[#07090d] shadow-2xl"
+        >
         <DimensionParticles dimension={currentView} />
 
         {/* ========================================================================= */}
@@ -771,6 +778,7 @@ export function HeroPortals({
             </div>
           </div>
         )}
+        </motion.div>
       </div>
 
       {/* Minecraft Deepslate Problem Statement Modal (opens & closes from any world view) */}
