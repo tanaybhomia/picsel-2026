@@ -1,9 +1,8 @@
 'use client'
 
-import { AnimatePresence } from 'framer-motion'
 import { useCallback, useState } from 'react'
 import { About } from '@/components/picsel/about'
-import { Cutscene } from '@/components/picsel/cutscene'
+import { WelcomePrelude } from '@/components/picsel/cutscene'
 import {
   AdventureCallout,
   EventCountdown,
@@ -27,21 +26,19 @@ import { Workshops } from '@/components/picsel/workshops'
 export default function Page() {
   const [mapOpen, setMapOpen] = useState(false)
   const [registerOpen, setRegisterOpen] = useState(false)
-  const [cutsceneOpen, setCutsceneOpen] = useState(true)
-  const [cutsceneKey, setCutsceneKey] = useState(0)
   const [selectedWorld, setSelectedWorld] = useState<'overworld' | 'nether' | 'the-end'>('overworld')
   const [selectedTrack, setSelectedTrack] = useState<string | undefined>(undefined)
 
-  const closeCutscene = useCallback(() => setCutsceneOpen(false), [])
-  const replayCutscene = useCallback(() => {
-    setCutsceneKey((key) => key + 1)
-    setCutsceneOpen(true)
+  const scrollToPrelude = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
+  const scrollToPortals = useCallback(() => {
+    document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
   }, [])
 
   const handleExploreWorlds = useCallback(() => {
-    window.setTimeout(() => {
-      document.getElementById('worlds')?.scrollIntoView({ behavior: 'smooth' })
-    }, 650)
+    document.getElementById('worlds')?.scrollIntoView({ behavior: 'smooth' })
   }, [])
 
   const handleOpenProblemStatement = (worldId: 'overworld' | 'nether' | 'the-end') => {
@@ -71,14 +68,18 @@ export default function Page() {
       <Nav
         onOpenMap={() => setMapOpen(true)}
         onOpenRegister={() => setRegisterOpen(true)}
-        onReplayCutscene={replayCutscene}
+        onReplayCutscene={scrollToPrelude}
       />
 
       <main id="main-content">
+        <WelcomePrelude
+          onEnterPortals={scrollToPortals}
+          onExploreWorlds={handleExploreWorlds}
+        />
         <HeroPortals
           onOpenProblemStatement={handleOpenProblemStatement}
           onOpenRegister={() => setRegisterOpen(true)}
-          onReplayCutscene={replayCutscene}
+          onReplayCutscene={scrollToPrelude}
           onSelectTrack={handleSelectTrack}
         />
         <EventCountdown />
@@ -113,16 +114,6 @@ export default function Page() {
         onClose={() => setRegisterOpen(false)}
         selectedTrack={selectedTrack}
       />
-
-      <AnimatePresence mode="wait">
-        {cutsceneOpen && (
-          <Cutscene
-            key={cutsceneKey}
-            onComplete={closeCutscene}
-            onExploreWorlds={handleExploreWorlds}
-          />
-        )}
-      </AnimatePresence>
     </div>
   )
 }

@@ -1,433 +1,290 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, FastForward, Play, RotateCcw } from 'lucide-react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { ArrowDown, ArrowRight, Compass } from 'lucide-react'
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/site'
 import { sound } from '@/lib/sound'
 import { Picsel3DLogo } from './brand'
 
-interface CutsceneProps {
-  onComplete: () => void
+interface WelcomePreludeProps {
+  onEnterPortals?: () => void
   onExploreWorlds?: () => void
 }
 
-type CutsceneStep = 'spice' | 'ready' | 'logo' | 'vision' | 'steve-leap' | 'steve-end' | 'title'
-
-const BACKGROUNDS = {
-  opening: assetPath('/picsel/clean-hub-portals.jpg'),
-  overworld: assetPath('/picsel/clean-overworld.jpg'),
-  nether: assetPath('/picsel/clean-nether.jpg'),
-  end: assetPath('/picsel/clean-the-end.jpg'),
-}
-
-const PANORAMA_BACKGROUNDS = [
-  BACKGROUNDS.opening,
-  BACKGROUNDS.overworld,
-  BACKGROUNDS.nether,
-  BACKGROUNDS.end,
-]
-
-function SteveSprite() {
+function SteveHeroFigure() {
   return (
-    <svg viewBox="0 0 32 48" aria-hidden="true" className="size-full drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)]">
-      <path fill="#513323" d="M5 2h22v15H5z" />
-      <path fill="#d9a47c" d="M7 7h18v15H7z" />
-      <path fill="#26333d" d="M7 21h18v16H7z" />
-      <path fill="#315c8a" d="M8 22h16v13H8z" />
-      <path fill="#b78059" d="M3 23h5v14H3zm21 0h5v14h-5z" />
-      <path fill="#28303b" d="M8 36h7v10H8zm9 0h7v10h-7z" />
-      <path fill="#1c222b" d="M6 44h10v3H6zm10 0h10v3H16z" />
-      <path fill="#26333d" d="M10 12h4v3h-4zm9 0h4v3h-4z" />
+    <svg viewBox="0 0 48 72" aria-hidden="true" className="size-full drop-shadow-[0_18px_32px_rgba(0,0,0,0.85)]">
+      {/* Hair */}
+      <path fill="#4a2e1d" d="M12 4h24v8H12z" />
+      <path fill="#3a2315" d="M12 4h5v11h-5zm19 0h5v8h-5z" />
+      {/* Face */}
+      <path fill="#d8a27a" d="M14 11h20v14H14z" />
+      <path fill="#c48a62" d="M14 21h20v4H14z" />
+      {/* Eyes */}
+      <path fill="#ffffff" d="M17 16h4v2h-4zm10 0h4v2h-4z" />
+      <path fill="#3c5291" d="M19 16h2v2h-2zm10 0h2v2h-2z" />
+      {/* Beard / Smile */}
+      <path fill="#6d452e" d="M20 21h8v3h-8z" />
+      {/* Cyan Tunic */}
+      <path fill="#1d8594" d="M12 25h24v20H12z" />
+      <path fill="#14636f" d="M12 25h5v20h-5zm19 0h5v20h-5z" />
+      {/* Arms */}
+      <path fill="#1d8594" d="M5 25h7v7H5zm31 0h7v7h-7z" />
+      <path fill="#d8a27a" d="M5 32h7v12H5zm31 0h7v12h-7z" />
+      {/* Legs */}
+      <path fill="#2c3572" d="M14 45h9v19h-9zm11 0h9v19h-9z" />
+      {/* Boots */}
+      <path fill="#3b3e47" d="M14 63h9v5h-9zm11 0h9v5h-9z" />
     </svg>
   )
 }
 
-export function Cutscene({ onComplete, onExploreWorlds }: CutsceneProps) {
-  const [step, setStep] = useState<CutsceneStep>('spice')
+export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePreludeProps) {
+  const containerRef = useRef<HTMLElement>(null)
   const [reducedMotion, setReducedMotion] = useState(false)
-  const [panoramaIndex, setPanoramaIndex] = useState(0)
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setReducedMotion(prefersReducedMotion)
+    setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
 
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  })
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        sound.playClick()
-        onComplete()
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
+  // Ambient sanctuary backdrop rises gently as the user scrolls toward the portals
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.45, 0.9], [0.1, 0.28, 0.55])
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1])
 
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [onComplete])
+  // Steve leaps forward and descends toward the portals as the user scrolls
+  const steveY = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [0, -18, 28, 80])
+  const steveScale = useTransform(scrollYProgress, [0, 0.35, 0.85], [1, 1.06, 0.82])
+  const steveOpacity = useTransform(scrollYProgress, [0, 0.72, 0.98], [1, 0.95, 0.15])
 
-  useEffect(() => {
-    const schedule: { delay: number; next: CutsceneStep; sfx?: 'warp' | 'xp' | 'level' }[] = reducedMotion
-      ? [
-          { delay: 950, next: 'ready', sfx: 'xp' },
-          { delay: 1900, next: 'logo', sfx: 'warp' },
-          { delay: 2900, next: 'vision' },
-          { delay: 4200, next: 'steve-leap', sfx: 'warp' },
-          { delay: 5400, next: 'steve-end', sfx: 'warp' },
-          { delay: 6700, next: 'title', sfx: 'level' },
-        ]
-      : [
-          // 1. SPICE logo swirls on load for ~1 sec
-          { delay: 1100, next: 'ready', sfx: 'xp' },
-          // 2. "Are you ready to explore new worlds?"
-          { delay: 3000, next: 'logo', sfx: 'warp' },
-          // 3. PICSEL Logo for this year
-          { delay: 5100, next: 'vision' },
-          // 4-5. Fades to the back + small vision message
-          { delay: 8000, next: 'steve-leap', sfx: 'warp' },
-          // 10. Steve jumps between worlds
-          { delay: 10600, next: 'steve-end', sfx: 'warp' },
-          // 11. Gets stopped inside The End
-          { delay: 13200, next: 'title', sfx: 'level' },
-        ]
+  // Beat 1: Opening flagship call fades out smoothly as Beat 2 enters
+  const beat1Opacity = useTransform(scrollYProgress, [0, 0.24, 0.4], [1, 1, 0])
+  const beat1Y = useTransform(scrollYProgress, [0, 0.38], [0, -36])
 
-    const timers = schedule.map(({ delay, next, sfx }) =>
-      window.setTimeout(() => {
-        if (sfx === 'warp') sound.playPortalWarp()
-        else if (sfx === 'xp') sound.playXpOrb()
-        else if (sfx === 'level') sound.playLevelUp()
-        setStep(next)
-      }, delay),
-    )
+  // Beat 2: Flagship vision message & PICSEL mark glide in as user scrolls
+  const beat2Opacity = useTransform(scrollYProgress, [0.28, 0.44, 0.78, 0.94], [0, 1, 1, 0.15])
+  const beat2Y = useTransform(scrollYProgress, [0.28, 0.46, 0.94], [42, 0, -24])
 
-    return () => timers.forEach(window.clearTimeout)
-  }, [reducedMotion])
+  // Dimensional portal beams brighten toward the landing threshold
+  const beamOpacity = useTransform(scrollYProgress, [0.35, 0.75, 1], [0.05, 0.42, 0.75])
 
-  // Continuous Minecraft panorama video-feel loop on the Title Card
-  useEffect(() => {
-    if (step !== 'title' || reducedMotion) return
-    const interval = window.setInterval(() => {
-      setPanoramaIndex((index) => (index + 1) % PANORAMA_BACKGROUNDS.length)
-    }, 5200)
-    return () => window.clearInterval(interval)
-  }, [reducedMotion, step])
-
-  const handlePlay = () => {
-    sound.playClick()
-    onComplete()
+  const handleJumpToPortals = () => {
+    sound.playPortalWarp()
+    onEnterPortals?.()
   }
 
-  const handleExplore = () => {
+  const handleJumpToWorlds = () => {
     sound.playClick()
     onExploreWorlds?.()
-    onComplete()
   }
 
-  const background =
-    step === 'title'
-      ? PANORAMA_BACKGROUNDS[panoramaIndex]
-      : step === 'steve-leap'
-        ? BACKGROUNDS.nether
-        : step === 'steve-end'
-          ? BACKGROUNDS.end
-          : BACKGROUNDS.opening
-
-  const showFloatingLogoBackdrop = step === 'logo' || step === 'vision'
-
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      role="dialog"
-      aria-modal="true"
+    <section
+      ref={containerRef}
+      id="welcome"
       aria-label="PICSEL cinematic introduction"
-      className="fixed inset-0 z-[200] flex flex-col overflow-hidden bg-black text-white"
+      className={`relative bg-[#06080d] text-white ${reducedMotion ? 'min-h-screen' : 'h-[225vh]'}`}
     >
-      {/* Dynamic Minecraft Panorama / Video-like Panning Background */}
-      <AnimatePresence mode="wait">
+      <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden pt-20 pb-8 sm:pt-24 sm:pb-10">
+        {/* Subtle Emerging Portal Sanctuary Backdrop */}
         <motion.div
-          key={background}
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{
-            opacity: step === 'spice' ? 0.14 : step === 'title' ? 0.48 : 0.85,
-            scale: reducedMotion ? 1 : step === 'title' ? [1.02, 1.1] : 1.03,
-            x: reducedMotion ? 0 : step === 'title' ? ['-1.5%', '1.5%'] : 0,
-          }}
-          exit={{ opacity: 0 }}
-          transition={{
-            opacity: { duration: reducedMotion ? 0.2 : 0.9 },
-            scale: { duration: step === 'title' ? 5.2 : 2.2, ease: 'easeInOut' },
-            x: { duration: 5.2, ease: 'easeInOut' },
-          }}
-          className="absolute inset-0"
+          style={reducedMotion ? { opacity: 0.25 } : { opacity: bgOpacity, scale: bgScale }}
+          className="pointer-events-none absolute inset-0"
         >
-          <Image src={background} alt="" fill priority sizes="100vw" className="object-cover" />
+          <Image
+            src={assetPath('/picsel/clean-hub-portals.jpg')}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
         </motion.div>
-      </AnimatePresence>
 
-      {/* Atmospheric Vignette */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.28)_45%,rgba(0,0,0,0.9)_100%)]" />
+        {/* Flagship Dark Vignette & Architectural Grid */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,8,13,0.92)_0%,rgba(6,8,13,0.55)_48%,rgba(6,8,13,0.96)_100%)]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
 
-      {/* PICSEL Logo Rising Then Fading Into the Back for the Vision Message */}
-      <AnimatePresence>
-        {showFloatingLogoBackdrop && (
-          <motion.div
-            key="picsel-logo-backdrop"
-            initial={{ opacity: 0, scale: 0.78, y: 20, filter: 'blur(8px)' }}
-            animate={{
-              opacity: step === 'vision' ? 0.18 : 1,
-              scale: step === 'vision' ? 0.88 : 1,
-              y: step === 'vision' ? -24 : 0,
-              filter: step === 'vision' ? 'blur(3px)' : 'blur(0px)',
-            }}
-            exit={{ opacity: 0, scale: 0.85, filter: 'blur(8px)' }}
-            transition={{ duration: reducedMotion ? 0.2 : 0.95, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center px-4"
-          >
-            <div className="relative aspect-[16/9] w-[min(86vw,560px)] overflow-hidden rounded-2xl border border-[#ffdd59]/45 bg-white/95 p-2 shadow-[0_0_80px_rgba(255,221,89,0.25)]">
-              <Image
-                src={assetPath('/picsel/picsel-floating-island.jpg')}
-                alt="PICSEL floating island logo — Three Worlds. One Big Idea."
-                fill
-                priority
-                sizes="(max-width: 640px) 86vw, 560px"
-                className="object-contain"
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Steve Jumping Between Worlds -> Stopped in The End */}
-      {step === 'steve-leap' && (
+        {/* Subtle Three-World Light Beams at Bottom Threshold */}
         <motion.div
           aria-hidden="true"
-          initial={{ x: '-10vw', y: 0 }}
-          animate={{ x: ['10vw', '46vw', '74vw'], y: [0, -48, 0, -34, 0] }}
-          transition={{ duration: reducedMotion ? 0.3 : 2.3, ease: 'easeInOut' }}
-          className="pointer-events-none absolute bottom-[24%] left-0 z-10 size-14 sm:size-20"
+          style={reducedMotion ? { opacity: 0.3 } : { opacity: beamOpacity }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56"
         >
-          <SteveSprite />
+          <div className="mx-auto grid h-full max-w-4xl grid-cols-3 gap-6 px-8 blur-2xl">
+            <div className="bg-gradient-to-t from-[#5da433]/40 via-[#4dedf4]/15 to-transparent" />
+            <div className="bg-gradient-to-t from-[#e64326]/45 via-[#ff773d]/15 to-transparent" />
+            <div className="bg-gradient-to-t from-[#9c38cf]/45 via-[#d670ff]/15 to-transparent" />
+          </div>
         </motion.div>
-      )}
 
-      {step === 'steve-end' && (
-        <>
-          <motion.div
-            aria-hidden="true"
-            initial={{ x: '68vw', y: 0, scale: 1 }}
-            animate={{ x: '68vw', y: 0, scale: [1, 1.04, 1] }}
-            transition={{ duration: 0.8, repeat: Infinity }}
-            className="pointer-events-none absolute bottom-[24%] left-0 z-10 size-14 sm:size-20"
-          >
-            <SteveSprite />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 40, scale: 0.9 }}
-            animate={{ opacity: 0.82, x: 0, scale: 1 }}
-            transition={{ duration: reducedMotion ? 0.2 : 0.9 }}
-            className="pointer-events-none absolute right-[4%] top-[14%] h-[42%] w-[52%] max-w-2xl"
-          >
+        {/* Top Prestige Organizer Bar */}
+        <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-md">
             <Image
-              src={assetPath('/picsel/ender-dragon-boss.jpg')}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 60vw, 700px"
-              className="object-contain mix-blend-screen"
+              src={assetPath('/picsel/spice-logo.png')}
+              alt="SPICE — Students' Personality, Intellect and Creativity Enhancement"
+              width={22}
+              height={22}
+              priority
+              className="size-5 rounded-sm bg-white object-contain p-0.5"
             />
-          </motion.div>
-        </>
-      )}
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
+              VESIT-MCA × SPICE · Flagship Edition
+            </span>
+          </div>
 
-      {/* Top Header */}
-      <header className="relative z-20 flex h-14 shrink-0 items-center justify-between border-b border-white/10 bg-black/50 px-4 sm:px-8">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
-          PICSEL 2026 · A VESIT-MCA × SPICE adventure
-        </span>
-        <div className="flex items-center gap-2">
-          {step === 'title' && (
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick()
-                setStep('spice')
-              }}
-              className="inline-flex items-center gap-1.5 rounded border border-white/20 bg-black/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white/75 transition hover:border-white/50 hover:text-white"
-            >
-              <RotateCcw aria-hidden="true" className="size-3" />
-              Replay
-            </button>
-          )}
           <button
             type="button"
-            onClick={() => {
-              sound.playClick()
-              if (step !== 'title') setStep('title')
-              else onComplete()
-            }}
-            className="inline-flex items-center gap-2 rounded border border-white/20 bg-black/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white/80 transition hover:border-white/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffdd59]"
+            onClick={handleJumpToPortals}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white/75 transition hover:border-[#ffdd59]/60 hover:text-white cursor-pointer"
           >
-            {step === 'title' ? 'Enter Hub' : 'Skip to Title'}
-            <FastForward aria-hidden="true" className="size-3" />
+            <span>Skip to Portals</span>
+            <ArrowDown aria-hidden="true" className="size-3" />
           </button>
         </div>
-      </header>
 
-      {/* Center Stage */}
-      <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center px-4 py-8 text-center sm:px-8">
-        <AnimatePresence mode="wait">
-          {/* 1. SPICE logo swirls on load for 1 sec */}
-          {step === 'spice' && (
-            <motion.div
-              key="spice-splash"
-              initial={{ opacity: 0, scale: 0.35, rotate: -360 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0, scale: 1.15, rotate: 90 }}
-              transition={{ duration: reducedMotion ? 0.2 : 0.95, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-2xl bg-white p-3 shadow-[0_0_80px_rgba(180,224,110,0.45)]"
-            >
-              <Image
-                src={assetPath('/picsel/spice-logo.png')}
-                alt="SPICE — Students' Personality, Intellect and Creativity Enhancement"
-                width={260}
-                height={260}
-                priority
-                className="size-[min(55vw,260px)] object-contain"
+        {/* Center Stage: Steve Drop-In + Scroll-Driven Flagship Narrative */}
+        <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-1 items-center px-4 sm:px-6 lg:px-8">
+          <div className="grid w-full items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+            {/* Left Column: Layered Scroll Choreography */}
+            <div className="relative min-h-[280px] sm:min-h-[320px] flex items-center">
+              {/* Beat 1: Initial Load (Steve Lands + Opening Question) */}
+              <motion.div
+                style={reducedMotion ? undefined : { opacity: beat1Opacity, y: beat1Y }}
+                className="w-full"
+              >
+                <span className="inline-flex items-center gap-2 rounded border border-[#4dedf4]/30 bg-[#4dedf4]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#9beff5]">
+                  <Compass aria-hidden="true" className="size-3.5" />
+                  Inaugural MCA Hackathon · Nov 2026
+                </span>
+
+                <h1 className="mt-5 font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+                  Are you ready to explore <span className="text-[#ffdd59]">new worlds?</span>
+                </h1>
+
+                <p className="mt-5 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
+                  For the first time, VESIT-MCA and SPICE open a 24-hour engineering arena built for builders who ship
+                  working software—not slide decks.
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleJumpToPortals}
+                    className="mc-btn-wood inline-flex items-center gap-2 rounded px-6 py-3 font-pixel text-[11px] uppercase tracking-wider cursor-pointer"
+                  >
+                    <span>Enter Portal Hub</span>
+                    <ArrowDown aria-hidden="true" className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleJumpToWorlds}
+                    className="mc-btn-stone inline-flex items-center gap-2 rounded px-5 py-3 font-pixel text-[11px] uppercase tracking-wider cursor-pointer"
+                  >
+                    <span>Explore Tracks</span>
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </button>
+                </div>
+              </motion.div>
+
+              {/* Beat 2: Revealed as User Scrolls (Flagship Vision & PICSEL Title) */}
+              {!reducedMotion && (
+                <motion.div
+                  style={{ opacity: beat2Opacity, y: beat2Y }}
+                  className="pointer-events-none absolute inset-0 flex flex-col justify-center"
+                >
+                  <Picsel3DLogo className="items-start" />
+                  <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
+                    <strong className="text-white">One flagship stage. Three proving grounds.</strong> Gather real-world
+                    utility in the <span className="text-[#88e33e] font-semibold">Overworld</span>, forge resilient
+                    systems in the <span className="text-[#ff773d] font-semibold">Nether</span>, and pioneer frontier
+                    intelligence in <span className="text-[#d670ff] font-semibold">The End</span>.
+                  </p>
+                  <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ffdd59]">
+                    Keep scrolling to step into the Portal Sanctuary ↓
+                  </p>
+                </motion.div>
+              )}
+            </div>
+
+            {/* Right Column: Steve Dropping In From Top of Screen */}
+            <div className="relative flex flex-col items-center justify-center">
+              {/* Vertical Descent Trail Line */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-28 h-32 w-px bg-gradient-to-b from-transparent via-[#4dedf4]/60 to-transparent"
               />
-            </motion.div>
-          )}
 
-          {/* 2. Are you ready to explore new worlds? */}
-          {step === 'ready' && (
-            <motion.div
-              key="ready-prompt"
-              initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }}
-              transition={{ duration: reducedMotion ? 0.2 : 0.65 }}
-              className="flex max-w-3xl flex-col items-center gap-5"
-              aria-live="polite"
-            >
-              <span className="rounded-full border border-[#4dedf4]/35 bg-black/60 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.26em] text-[#4dedf4]">
-                VESIT-MCA × SPICE present
-              </span>
-              <p className="font-pixel text-base leading-relaxed text-[#ffdd59] mc-text-shadow sm:text-2xl">
-                Are you ready to explore new worlds?
-              </p>
-            </motion.div>
-          )}
+              <motion.div
+                initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: '-55vh', scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 155,
+                  damping: 18,
+                  mass: 0.9,
+                  delay: 0.12,
+                }}
+                style={reducedMotion ? undefined : { y: steveY, scale: steveScale, opacity: steveOpacity }}
+                className="relative flex flex-col items-center"
+              >
+                <div className="size-36 sm:size-44 lg:size-48">
+                  <SteveHeroFigure />
+                </div>
 
-          {/* 3. PICSEL Logo for this year (rendered via floating backdrop above) */}
-          {step === 'logo' && (
-            <motion.div
-              key="logo-label"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.5 }}
-              className="mt-[min(54vh,360px)] rounded-full border border-white/15 bg-black/70 px-5 py-2 backdrop-blur-md"
-            >
-              <span className="font-pixel text-[10px] uppercase tracking-[0.24em] text-[#ffdd59] sm:text-xs">
-                PICSEL 2026 · Three Worlds. One Big Idea.
-              </span>
-            </motion.div>
-          )}
+                {/* Landing Shockwave Ring */}
+                <motion.div
+                  aria-hidden="true"
+                  initial={reducedMotion ? { opacity: 0.3, scale: 1 } : { opacity: 0, scale: 0.3 }}
+                  animate={reducedMotion ? { opacity: 0.3, scale: 1 } : { opacity: [0, 0.85, 0.28], scale: [0.3, 1.3, 1] }}
+                  transition={{ delay: 0.45, duration: 0.75, ease: 'easeOut' }}
+                  className="-mt-3 h-5 w-36 rounded-[100%] border border-[#4dedf4]/60 bg-[#4dedf4]/15 blur-[1px] sm:w-44"
+                />
+              </motion.div>
 
-          {/* 4 & 5. Logo fades to the back + Vision message */}
-          {step === 'vision' && (
-            <motion.div
-              key="vision-message"
-              initial={{ opacity: 0, y: 20, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: reducedMotion ? 0.2 : 0.7 }}
-              className="max-w-2xl rounded-2xl border border-[#ffdd59]/30 bg-black/75 px-6 py-7 shadow-2xl backdrop-blur-md sm:px-10"
-              aria-live="polite"
-            >
-              <span className="mb-3 block font-mono text-[10px] uppercase tracking-[0.26em] text-[#a7e875]">
-                The Hackathon Vision
-              </span>
-              <h2 className="font-pixel text-sm leading-relaxed text-white sm:text-xl">
-                Turn curiosity into working reality.
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-xs leading-6 text-white/80 sm:text-sm sm:leading-7">
-                For 24 hours at VESIT, builders leave passive slides behind—gathering real problems in the{' '}
-                <span className="text-[#88e33e]">Overworld</span>, stress-testing resilient systems in the{' '}
-                <span className="text-[#ff773d]">Nether</span>, and crafting uncharted frontiers in{' '}
-                <span className="text-[#d670ff]">The End</span>.
-              </p>
-            </motion.div>
-          )}
-
-          {/* 10 & 11. Steve moves between worlds -> gets stopped in The End */}
-          {(step === 'steve-leap' || step === 'steve-end') && (
-            <motion.div
-              key={step}
-              initial={{ opacity: 0, y: 20, filter: 'blur(7px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -12, filter: 'blur(5px)' }}
-              transition={{ duration: reducedMotion ? 0.2 : 0.6 }}
-              className="mt-[min(36vh,250px)] max-w-2xl rounded-xl border border-white/15 bg-black/70 px-5 py-5 shadow-2xl backdrop-blur-md sm:px-8"
-              aria-live="polite"
-            >
-              <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.24em] text-[#ffdd59]">
-                {step === 'steve-leap' ? 'Overworld → Nether' : 'The End · Final Checkpoint'}
-              </span>
-              <h2 className="font-pixel text-sm leading-relaxed text-white sm:text-xl">
-                {step === 'steve-leap' ? 'Steve leaps between worlds.' : 'Stopped inside The End.'}
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-white/80 sm:text-sm">
-                {step === 'steve-leap'
-                  ? 'Every portal unlocks a tougher challenge. Gather your party and carry your idea across.'
-                  : 'The Ender Dragon guards the final frontier. Now it is your turn to step in and build.'}
-              </p>
-            </motion.div>
-          )}
-
-          {/* 6. Title Card (Minecraft panorama bg + Play button + Explore Worlds button) */}
-          {step === 'title' && (
-            <motion.div
-              key="title-card"
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: reducedMotion ? 0.2 : 0.65, ease: 'easeOut' }}
-              className="flex max-w-4xl flex-col items-center gap-5 rounded-2xl border border-white/20 bg-black/60 px-5 py-7 shadow-2xl backdrop-blur-md sm:px-12 sm:py-10"
-            >
-              <span className="rounded-full border border-[#77c73a]/45 bg-[#77c73a]/15 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.25em] text-[#b4ee85]">
-                First week of November 2026 · VESIT, Mumbai
-              </span>
-              <Picsel3DLogo />
-              <p className="max-w-xl text-xs leading-6 text-white/85 sm:text-base">
-                A 24-hour student hackathon where practical problems, bold engineering, and future-facing ideas meet.
-              </p>
-              <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-                <button
-                  type="button"
-                  onClick={handlePlay}
-                  className="mc-btn-wood inline-flex items-center justify-center gap-2 rounded px-8 py-3.5 font-pixel text-xs uppercase tracking-wider cursor-pointer"
-                >
-                  <Play aria-hidden="true" className="size-4 text-[#ffdd59]" />
-                  Play
-                </button>
-                <button
-                  type="button"
-                  onClick={handleExplore}
-                  className="mc-btn-stone inline-flex items-center justify-center gap-2 rounded px-7 py-3.5 font-pixel text-xs uppercase tracking-wider cursor-pointer"
-                >
-                  Explore worlds
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </button>
+              {/* Obsidian / Deepslate Pedestal */}
+              <div className="mt-1 w-48 rounded-lg border border-white/15 bg-[#121621]/90 px-4 py-2 text-center shadow-[0_12px_30px_rgba(0,0,0,0.7)] backdrop-blur-md sm:w-56">
+                <span className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#4dedf4]">
+                  Checkpoint 00 · Spawn
+                </span>
+                <span className="mt-0.5 block font-pixel text-[9px] text-white/85">
+                  VESIT CAMPUS, MUMBAI
+                </span>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Scroll Cue */}
+        <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-center px-4">
+          <div className="flex flex-col items-center gap-2 text-white/55">
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em]">
+              Scroll to descend
+            </span>
+            <motion.span
+              aria-hidden="true"
+              animate={reducedMotion ? undefined : { y: [0, 7, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="h-5 w-px bg-gradient-to-b from-[#ffdd59] to-transparent"
+            />
+          </div>
+        </div>
       </div>
-    </motion.div>
+    </section>
   )
 }
