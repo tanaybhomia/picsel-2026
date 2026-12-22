@@ -52,31 +52,46 @@ const SPLASH_TEXTS = [
 
 const WORLD_TRANSITIONS: Record<
   WorldId,
-  { title: string; subtitle: string; image: string; accent: string }
+  {
+    title: string;
+    subtitle: string;
+    loadingText: string;
+    image: string;
+    accent: string;
+    shimmer: string;
+  }
 > = {
   hub: {
     title: "PORTAL SANCTUARY",
-    subtitle: "THE JOURNEY BEGINS",
+    subtitle: "RETURNING TO SPAWN HUB",
+    loadingText: "Building spawn terrain...",
     image: assetPath("/picsel/clean-hub-portals.jpg"),
     accent: "#d670ff",
+    shimmer: "rgba(182, 92, 255, 0.34)",
   },
   overworld: {
     title: "OVERWORLD",
-    subtitle: "A NEW WORLD AWAKENS",
+    subtitle: "WORLD 1 · EXPLORE REAL-WORLD CHALLENGES",
+    loadingText: "Generating Overworld chunks...",
     image: assetPath("/picsel/clean-overworld.jpg"),
     accent: "#8de34d",
+    shimmer: "rgba(93, 184, 62, 0.32)",
   },
   nether: {
-    title: "NETHER",
-    subtitle: "CROSSING INTO THE CRUCIBLE",
+    title: "THE NETHER",
+    subtitle: "WORLD 2 · BUILD BOLDER SOLUTIONS",
+    loadingText: "Loading Nether crucible...",
     image: assetPath("/picsel/clean-nether.jpg"),
     accent: "#ff7043",
+    shimmer: "rgba(255, 92, 43, 0.34)",
   },
   "the-end": {
     title: "THE END",
-    subtitle: "BEYOND THE EDGE OF THE KNOWN",
+    subtitle: "WORLD 3 · INNOVATE BEYOND BOUNDARIES",
+    loadingText: "Entering The End void...",
     image: assetPath("/picsel/clean-the-end.jpg"),
     accent: "#d58aff",
+    shimmer: "rgba(176, 84, 255, 0.34)",
   },
 };
 
@@ -102,6 +117,185 @@ function SteveCompanionBadge({ world }: { world: PlayableWorld }) {
   );
 }
 
+function WorldAtmosphere({
+  dimension,
+  reducedMotion,
+}: {
+  dimension: WorldId;
+  reducedMotion: boolean;
+}) {
+  if (reducedMotion) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-[5] overflow-hidden"
+    >
+      {dimension === "hub" && (
+        <>
+          <motion.div
+            animate={{ opacity: [0.16, 0.4, 0.16] }}
+            transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute left-[20%] top-[28%] h-[36%] w-[16%] mix-blend-screen blur-2xl"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(77,237,244,0.45) 0%, transparent 72%)",
+            }}
+          />
+          <motion.div
+            animate={{ opacity: [0.18, 0.42, 0.18] }}
+            transition={{
+              duration: 3.8,
+              delay: 0.7,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute left-[42%] top-[24%] h-[40%] w-[16%] mix-blend-screen blur-2xl"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(255,112,67,0.48) 0%, transparent 72%)",
+            }}
+          />
+          <motion.div
+            animate={{ opacity: [0.16, 0.44, 0.16] }}
+            transition={{
+              duration: 4.8,
+              delay: 1.2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute left-[64%] top-[28%] h-[36%] w-[16%] mix-blend-screen blur-2xl"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(192,132,252,0.5) 0%, transparent 72%)",
+            }}
+          />
+        </>
+      )}
+
+      {dimension === "overworld" && (
+        <motion.div
+          animate={{ opacity: [0.2, 0.38, 0.2] }}
+          transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -right-[10%] -top-[12%] h-[70%] w-[65%] mix-blend-screen"
+          style={{
+            background:
+              "radial-gradient(ellipse at top right, rgba(255,244,196,0.28) 0%, rgba(255,224,140,0.08) 45%, transparent 72%)",
+          }}
+        />
+      )}
+
+      {dimension === "nether" && (
+        <>
+          <motion.div
+            animate={{ opacity: [0.28, 0.62, 0.28] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-x-0 bottom-0 h-[42%] mix-blend-screen"
+            style={{
+              background:
+                "linear-gradient(180deg, transparent 0%, rgba(255,94,36,0.16) 58%, rgba(255,140,42,0.34) 100%)",
+            }}
+          />
+          <motion.div
+            animate={{ opacity: [0.16, 0.42, 0.16] }}
+            transition={{
+              duration: 2.9,
+              delay: 0.4,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute right-[6%] top-[28%] h-[38%] w-[15%] mix-blend-screen blur-2xl"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(192,88,255,0.45) 0%, transparent 72%)",
+            }}
+          />
+        </>
+      )}
+
+      {dimension === "the-end" && (
+        <>
+          <motion.div
+            animate={{ opacity: [0.16, 0.42, 0.16] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-x-0 top-0 h-[55%] mix-blend-screen"
+            style={{
+              background:
+                "radial-gradient(ellipse at 50% 18%, rgba(196,112,255,0.28) 0%, rgba(132,68,214,0.1) 48%, transparent 74%)",
+            }}
+          />
+          <motion.div
+            animate={{ opacity: [0.12, 0.36, 0.12] }}
+            transition={{
+              duration: 5.6,
+              delay: 1.1,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute left-[22%] top-[10%] h-[58%] w-24 -rotate-6 mix-blend-screen blur-2xl"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(226,158,255,0.36) 0%, transparent 88%)",
+            }}
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+function LivingWorldStage({
+  dimension,
+  src,
+  alt,
+  imageClassName,
+  reducedMotion,
+  children,
+}: {
+  dimension: WorldId;
+  src: string;
+  alt: string;
+  imageClassName: string;
+  reducedMotion: boolean;
+  children?: React.ReactNode;
+}) {
+  return (
+    <motion.div
+      animate={
+        reducedMotion
+          ? { scale: 1, x: "0%", y: "0%" }
+          : {
+              scale: [1.03, 1.06, 1.03],
+              x: ["-0.65%", "0.65%", "-0.65%"],
+              y: ["-0.25%", "0.25%", "-0.25%"],
+            }
+      }
+      transition={
+        reducedMotion
+          ? { duration: 0 }
+          : {
+              duration: 24,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }
+      }
+      style={{ transformOrigin: "50% 50%" }}
+      className="relative size-full will-change-transform"
+    >
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority
+        sizes="100vw"
+        className={imageClassName}
+      />
+      <WorldAtmosphere dimension={dimension} reducedMotion={reducedMotion} />
+      {children}
+    </motion.div>
+  );
+}
+
 interface PortalSlotConfig {
   id: PlayableWorld;
   label: string;
@@ -124,7 +318,7 @@ const HUB_PORTAL_SLOTS: PortalSlotConfig[] = [
     badgeBorder: "border-[#4dedf4]",
     badgeText: "text-[#9ef6fa]",
     badgeHoverBg: "bg-[#0b2329]/95",
-    bounds: { x: 0.175, y: 0.255, width: 0.165, height: 0.425 },
+    bounds: { x: 0.21, y: 0.275, width: 0.145, height: 0.345 },
   },
   {
     id: "nether",
@@ -135,7 +329,7 @@ const HUB_PORTAL_SLOTS: PortalSlotConfig[] = [
     badgeBorder: "border-[#ff5722]",
     badgeText: "text-[#ffb08f]",
     badgeHoverBg: "bg-[#2d100a]/95",
-    bounds: { x: 0.41, y: 0.355, width: 0.18, height: 0.305 },
+    bounds: { x: 0.425, y: 0.23, width: 0.15, height: 0.39 },
   },
   {
     id: "the-end",
@@ -146,7 +340,7 @@ const HUB_PORTAL_SLOTS: PortalSlotConfig[] = [
     badgeBorder: "border-[#d670ff]",
     badgeText: "text-[#e8b8ff]",
     badgeHoverBg: "bg-[#210d2e]/95",
-    bounds: { x: 0.655, y: 0.26, width: 0.19, height: 0.415 },
+    bounds: { x: 0.64, y: 0.275, width: 0.155, height: 0.345 },
   },
 ];
 
@@ -165,11 +359,12 @@ function HubPortalOverlays({
     if (!root) return;
 
     const updateSlots = () => {
-      const { width, height } = root.getBoundingClientRect();
+      const width = root.clientWidth;
+      const height = root.clientHeight;
       if (!width || !height) return;
 
-      const imageWidth = 1376;
-      const imageHeight = 768;
+      const imageWidth = 1344;
+      const imageHeight = 756;
       const scale = Math.max(width / imageWidth, height / imageHeight);
       const renderedWidth = imageWidth * scale;
       const renderedHeight = imageHeight * scale;
@@ -248,10 +443,29 @@ export function HeroPortals({
   const [particlesEnabled, setParticlesEnabled] = useState(true);
   const [npcsEnabled, setNpcsEnabled] = useState(true);
   const [splashIndex, setSplashIndex] = useState(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const warpTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     setSoundMuted(sound.isMuted());
+
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+    mediaQuery.addEventListener("change", handleMotionChange);
+
+    // Preload all upscaled dimension backdrops upfront so traveling between
+    // worlds and back to the hub reveals instantly without a two-step image flash.
+    Object.values(WORLD_TRANSITIONS).forEach((entry) => {
+      const preloaded = new window.Image();
+      preloaded.src = entry.image;
+    });
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleMotionChange);
+    };
   }, []);
 
   const { scrollYProgress: homeScroll } = useScroll({
@@ -286,15 +500,16 @@ export function HeroPortals({
   const handleTravelTo = (worldId: WorldId) => {
     if (worldId === currentView || isWarping) return;
 
+    warpTimers.current.forEach(clearTimeout);
     sound.playPortalWarp();
     setWarpTarget(worldId);
     setIsWarping(true);
 
-    const prefersReducedMotion = window.matchMedia(
+    const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const transitionDuration = prefersReducedMotion ? 0 : 1450;
-    const revealDuration = Math.round(transitionDuration * 0.64);
+    const transitionDuration = reducedMotion ? 0 : 1080;
+    const swapViewDelay = reducedMotion ? 0 : 320;
 
     warpTimers.current = [
       setTimeout(() => {
@@ -315,7 +530,7 @@ export function HeroPortals({
             return next;
           });
         }
-      }, revealDuration),
+      }, swapViewDelay),
       setTimeout(() => setIsWarping(false), transitionDuration),
     ];
   };
@@ -334,115 +549,85 @@ export function HeroPortals({
       className="relative isolate w-full bg-[#07090d] select-none sm:h-[145vh]"
     >
       <AnimatePresence>
-        {isWarping && (
+        {isWarping && warpTarget && (
           <motion.div
             key="world-transition"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{
               opacity: 0,
-              transition: { duration: 0.4, ease: "easeInOut" },
+              transition: { duration: 0.36, ease: "easeOut" },
             }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#07050d]"
+            transition={{ duration: 0.22, ease: "easeIn" }}
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#140d09]"
             role="status"
             aria-live="assertive"
           >
-            {warpTarget && (
-              <>
-                <motion.div
-                  initial={{ clipPath: "circle(0% at 50% 50%)", scale: 0.72 }}
-                  animate={{ clipPath: "circle(150% at 50% 50%)", scale: 1.08 }}
-                  transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={WORLD_TRANSITIONS[warpTarget].image}
-                    alt=""
-                    fill
-                    priority
-                    sizes="100vw"
-                    className={`world-background object-cover ${
-                      warpTarget === "hub"
-                        ? ""
-                        : `world-background--${warpTarget}`
-                    }`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/70" />
-                </motion.div>
+            {/* Classic Minecraft dirt/deepslate tiled chunk-loading surface */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-95"
+              style={{
+                backgroundColor: "#1a110b",
+                backgroundImage:
+                  "linear-gradient(45deg, rgba(0,0,0,0.22) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,0,0,0.22) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%)",
+                backgroundSize: "32px 32px",
+                backgroundPosition: "0 0, 0 16px, 16px -16px, -16px 0",
+              }}
+            />
 
+            {/* Blocky Nether-portal shimmer sweep */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0.65 }}
+              animate={{ opacity: [0.65, 0.25, 0.4] }}
+              transition={{ duration: 0.9, ease: "easeInOut" }}
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background: `radial-gradient(ellipse at center, ${WORLD_TRANSITIONS[warpTarget].shimmer} 0%, rgba(16, 10, 22, 0.6) 65%, rgba(8, 6, 10, 0.92) 100%)`,
+              }}
+            />
+
+            {/* Centered Minecraft Loading Terrain card + chunky XP chunk bar */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="relative z-10 mx-4 flex w-full max-w-md flex-col items-center border-2 border-[#3b2f28] bg-[#16100d]/90 px-6 py-7 text-center shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+            >
+              <span
+                className="mb-2 font-mono text-[10px] font-bold tracking-[0.26em] uppercase sm:text-xs"
+                style={{ color: WORLD_TRANSITIONS[warpTarget].accent }}
+              >
+                {WORLD_TRANSITIONS[warpTarget].subtitle}
+              </span>
+
+              <p className="font-pixel text-lg tracking-[0.12em] text-white mc-text-shadow-thick sm:text-2xl">
+                {WORLD_TRANSITIONS[warpTarget].title}
+              </p>
+
+              <p className="mt-3 font-pixel text-[10px] tracking-wider text-white/80 sm:text-xs">
+                {WORLD_TRANSITIONS[warpTarget].loadingText}
+              </p>
+
+              {/* Classic pixelated green chunk/XP loading bar */}
+              <div className="mt-5 h-3 w-full border-2 border-black bg-[#101014] p-0.5 shadow-inner">
                 <motion.div
-                  aria-hidden="true"
-                  initial={{ scale: 0.08, opacity: 0, rotate: -35 }}
-                  animate={{
-                    scale: [0.08, 0.72, 1.45],
-                    opacity: [0, 1, 0],
-                    rotate: 145,
-                  }}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
                   transition={{
-                    duration: 1.05,
-                    times: [0, 0.45, 1],
-                    ease: "easeInOut",
+                    delay: 0.12,
+                    duration: 0.68,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="pointer-events-none absolute aspect-square w-[min(76vw,76vh)] rounded-full border-[3px] border-white/80"
-                  style={{
-                    boxShadow: `0 0 22px ${WORLD_TRANSITIONS[warpTarget].accent}, inset 0 0 34px ${WORLD_TRANSITIONS[warpTarget].accent}99, 0 0 110px ${WORLD_TRANSITIONS[warpTarget].accent}88`,
-                  }}
-                >
-                  <div
-                    className="absolute inset-[7%] rounded-full border-2 border-dashed border-white/60"
-                    style={{
-                      boxShadow: `inset 0 0 28px ${WORLD_TRANSITIONS[warpTarget].accent}`,
-                    }}
-                  />
-                </motion.div>
-
-                <motion.div
-                  aria-hidden="true"
-                  initial={{ opacity: 0.85, scale: 0.2 }}
-                  animate={{ opacity: [0.85, 0.22, 0], scale: [0.2, 1.4, 2.1] }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                  className="pointer-events-none absolute size-32 rounded-full blur-2xl"
+                  className="h-full w-full origin-left"
                   style={{
                     backgroundColor: WORLD_TRANSITIONS[warpTarget].accent,
+                    boxShadow: `0 0 12px ${WORLD_TRANSITIONS[warpTarget].accent}`,
                   }}
                 />
-
-                <motion.div
-                  initial={{ opacity: 0, y: 22, scale: 0.94 }}
-                  animate={{
-                    opacity: [0, 1, 1],
-                    y: [22, 0, 0],
-                    scale: [0.94, 1, 1],
-                  }}
-                  transition={{
-                    duration: 1.15,
-                    times: [0, 0.55, 1],
-                    ease: "easeOut",
-                  }}
-                  className="absolute inset-x-4 bottom-[16%] z-10 text-center sm:bottom-[13%]"
-                >
-                  <span
-                    className="mb-3 block font-mono text-[10px] font-bold tracking-[0.35em] sm:text-xs"
-                    style={{ color: WORLD_TRANSITIONS[warpTarget].accent }}
-                  >
-                    {WORLD_TRANSITIONS[warpTarget].subtitle}
-                  </span>
-                  <p className="font-pixel text-xl tracking-[0.12em] text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.9)] sm:text-4xl">
-                    {WORLD_TRANSITIONS[warpTarget].title}
-                  </p>
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ delay: 0.45, duration: 0.5, ease: "easeOut" }}
-                    className="mx-auto mt-5 h-px w-28 origin-center sm:w-40"
-                    style={{
-                      backgroundColor: WORLD_TRANSITIONS[warpTarget].accent,
-                    }}
-                  />
-                </motion.div>
-              </>
-            )}
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -457,25 +642,18 @@ export function HeroPortals({
           {/* ========================================================================= */}
           {currentView === "hub" && (
             <div className="relative size-full">
-              <motion.div
-                initial={{ scale: 1.04 }}
-                animate={{ scale: 1.0 }}
-                transition={{ duration: 1.8, ease: "easeOut" }}
-                className="relative size-full"
+              <LivingWorldStage
+                dimension="hub"
+                src={assetPath("/picsel/clean-hub-portals.jpg")}
+                alt="PICSEL Portal Sanctuary - Overworld, Nether, and The End"
+                imageClassName="object-cover object-center"
+                reducedMotion={prefersReducedMotion}
               >
-                <Image
-                  src={assetPath("/picsel/clean-hub-portals.jpg")}
-                  alt="PICSEL Portal Sanctuary - Overworld, Nether, and The End"
-                  fill
-                  priority
-                  className="object-cover object-center"
-                />
-              </motion.div>
+                {npcsEnabled && <OpenWorldNpcs dimension="hub" />}
+                <HubPortalOverlays onTravel={handleTravelTo} />
+              </LivingWorldStage>
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/45 pointer-events-none" />
-
-              {npcsEnabled && <OpenWorldNpcs dimension="hub" />}
-              <HubPortalOverlays onTravel={handleTravelTo} />
 
               <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-5 pt-24 sm:pt-28 lg:pt-30 max-w-[1440px] mx-auto pointer-events-none">
                 {/* Top Center: 3D PICSEL Logo, Non-Overlapping Tilted Splash & Dimension Pills */}
@@ -625,16 +803,16 @@ export function HeroPortals({
           {/* ========================================================================= */}
           {currentView === "overworld" && (
             <div className="relative size-full">
-              <Image
+              <LivingWorldStage
+                dimension="overworld"
                 src={assetPath("/picsel/clean-overworld.jpg")}
                 alt="World 1 - Overworld - Explore Real-World Challenges"
-                fill
-                priority
-                className="world-background world-background--overworld object-cover"
-              />
+                imageClassName="world-background world-background--overworld object-cover"
+                reducedMotion={prefersReducedMotion}
+              >
+                {npcsEnabled && <OpenWorldNpcs dimension="overworld" />}
+              </LivingWorldStage>
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 pointer-events-none" />
-
-              {npcsEnabled && <OpenWorldNpcs dimension="overworld" />}
 
               <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-6 pt-20 sm:pt-22 max-w-[1440px] mx-auto pointer-events-none">
                 <div className="flex flex-wrap items-center justify-between gap-2 w-full pointer-events-auto">
@@ -744,16 +922,16 @@ export function HeroPortals({
           {/* ========================================================================= */}
           {currentView === "nether" && (
             <div className="relative size-full">
-              <Image
+              <LivingWorldStage
+                dimension="nether"
                 src={assetPath("/picsel/clean-nether.jpg")}
                 alt="World 2 - Nether - Build Bolder Solutions"
-                fill
-                priority
-                className="world-background world-background--nether object-cover"
-              />
+                imageClassName="world-background world-background--nether object-cover"
+                reducedMotion={prefersReducedMotion}
+              >
+                {npcsEnabled && <OpenWorldNpcs dimension="nether" />}
+              </LivingWorldStage>
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 pointer-events-none" />
-
-              {npcsEnabled && <OpenWorldNpcs dimension="nether" />}
 
               <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-6 pt-20 sm:pt-22 max-w-[1440px] mx-auto pointer-events-none">
                 <div className="flex flex-wrap items-center justify-between gap-2 w-full pointer-events-auto">
@@ -851,16 +1029,16 @@ export function HeroPortals({
           {/* ========================================================================= */}
           {currentView === "the-end" && (
             <div className="relative size-full">
-              <Image
+              <LivingWorldStage
+                dimension="the-end"
                 src={assetPath("/picsel/clean-the-end.jpg")}
                 alt="World 3 - The End - Innovate Beyond Boundaries"
-                fill
-                priority
-                className="world-background world-background--the-end object-cover"
-              />
+                imageClassName="world-background world-background--the-end object-cover"
+                reducedMotion={prefersReducedMotion}
+              >
+                {npcsEnabled && <OpenWorldNpcs dimension="the-end" />}
+              </LivingWorldStage>
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 pointer-events-none" />
-
-              {npcsEnabled && <OpenWorldNpcs dimension="the-end" />}
 
               <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-6 pt-20 sm:pt-22 max-w-[1440px] mx-auto pointer-events-none">
                 <div className="flex flex-wrap items-center justify-between gap-2 w-full pointer-events-auto">

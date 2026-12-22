@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { sound } from '@/lib/sound'
 
-type CharacterKind = 'creeper' | 'iron-golem' | 'piglin' | 'enderman'
+type CharacterKind = 'creeper' | 'sniffer' | 'piglin' | 'enderman'
 
 const DIALOGUE: Record<CharacterKind, string[]> = {
   creeper: [
@@ -13,11 +13,11 @@ const DIALOGUE: Record<CharacterKind, string[]> = {
     'You clicked twice? Braver than the average coder.',
     'Okay, okay. That idea is lit. 💥',
   ],
-  'iron-golem': [
-    'Welcome, builder. The Overworld is yours to shape.',
-    'Strong ideas protect the people who need them most.',
-    'Find a real-world problem and build a solution that lasts.',
-    'The village believes in your team. Now go make an impact.',
+  sniffer: [
+    'Sniff sniff... I smell a fresh Overworld hackathon idea blooming!',
+    'Dig deeper into everyday student problems—that is where gems hide.',
+    'Build practical software that grows and lasts beyond demo day.',
+    'The Cherry Grove awaits your first prototype, builder.',
   ],
   piglin: [
     'A bold idea? Now that is worth more than gold.',
@@ -35,7 +35,7 @@ const DIALOGUE: Record<CharacterKind, string[]> = {
 
 const CHARACTER_DETAILS: Record<CharacterKind, { name: string; accent: string }> = {
   creeper: { name: 'CREEPER', accent: '#7dff65' },
-  'iron-golem': { name: 'IRON GOLEM', accent: '#d8ddd5' },
+  sniffer: { name: 'SNIFFER', accent: '#f472b6' },
   piglin: { name: 'PIGLIN', accent: '#ff9a55' },
   enderman: { name: 'ENDERMAN', accent: '#d58aff' },
 }
@@ -77,11 +77,12 @@ function Character({
     ) return
 
     const updateTargetPosition = () => {
-      const { width, height } = root.getBoundingClientRect()
+      const width = root.clientWidth
+      const height = root.clientHeight
       if (!width || !height) return
 
-      const imageWidth = 1360
-      const imageHeight = 768
+      const imageWidth = 1344
+      const imageHeight = 756
       const scale = Math.max(width / imageWidth, height / imageHeight)
       const renderedWidth = imageWidth * scale
       const renderedHeight = imageHeight * scale
@@ -220,7 +221,7 @@ export function OpenWorldNpcs({ dimension }: OpenWorldNpcsProps) {
       <Character
         kind="creeper"
         bubblePosition="top-left"
-        className="bottom-[7%] left-[8%] h-[11%] min-h-12 w-[clamp(40px,5vw,64px)]"
+        sourceBounds={{ x: 0.092, y: 0.77, width: 0.045, height: 0.145 }}
       />
     )
   }
@@ -228,10 +229,10 @@ export function OpenWorldNpcs({ dimension }: OpenWorldNpcsProps) {
   if (dimension === 'overworld') {
     return (
       <Character
-        kind="iron-golem"
+        kind="sniffer"
         bubblePosition="top"
-        sourceBounds={{ x: 0.86, y: 0.43, width: 0.065, height: 0.22 }}
-        mobileObjectPositionX={1}
+        sourceBounds={{ x: 0.548, y: 0.785, width: 0.135, height: 0.165 }}
+        mobileObjectPositionX={0.62}
       />
     )
   }
@@ -241,7 +242,7 @@ export function OpenWorldNpcs({ dimension }: OpenWorldNpcsProps) {
       <Character
         kind="piglin"
         bubblePosition="top"
-        sourceBounds={{ x: 0.64, y: 0.58, width: 0.09, height: 0.27 }}
+        sourceBounds={{ x: 0.605, y: 0.47, width: 0.12, height: 0.275 }}
         mobileObjectPositionX={0.72}
       />
     )
@@ -252,7 +253,7 @@ export function OpenWorldNpcs({ dimension }: OpenWorldNpcsProps) {
       <Character
         kind="enderman"
         bubblePosition="top-left"
-        sourceBounds={{ x: 0.005, y: 0.51, width: 0.045, height: 0.2 }}
+        sourceBounds={{ x: 0.048, y: 0.37, width: 0.064, height: 0.18 }}
         mobileObjectPositionX={0}
       />
     )

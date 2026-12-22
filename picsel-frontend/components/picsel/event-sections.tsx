@@ -72,12 +72,6 @@ const VILLAGE_TEAMS = [
 
 const GALLERY_FRAMES = [
   {
-    src: assetPath('/picsel/picsel-floating-island.jpg'),
-    alt: 'The PICSEL floating island logo',
-    title: 'PICSEL Floating Island',
-    tag: '2026 Key Art',
-  },
-  {
     src: assetPath('/picsel/clean-hub-portals.jpg'),
     alt: 'PICSEL Portal Sanctuary with Overworld, Nether, and The End gateways',
     title: 'The Portal Sanctuary',
@@ -85,27 +79,51 @@ const GALLERY_FRAMES = [
   },
   {
     src: assetPath('/picsel/clean-overworld.jpg'),
-    alt: 'PICSEL World 1 — The Overworld village and river',
-    title: 'World 1 · Overworld',
+    alt: 'PICSEL World 1 — Overworld Cherry Blossom Grove with Sniffers',
+    title: 'World 1 · Cherry Overworld',
     tag: 'Dimension I',
   },
   {
     src: assetPath('/picsel/clean-nether.jpg'),
-    alt: 'PICSEL World 2 — The Nether fortress and lava falls',
-    title: 'World 2 · Nether',
+    alt: 'PICSEL World 2 — The Nether fortress, lava lake, and portal terrace',
+    title: 'World 2 · Nether Crucible',
     tag: 'Dimension II',
   },
   {
     src: assetPath('/picsel/clean-the-end.jpg'),
     alt: 'PICSEL World 3 — The End obsidian pillars and Ender Dragon',
-    title: 'World 3 · The End',
+    title: 'World 3 · The End Void',
     tag: 'Dimension III',
   },
   {
-    src: assetPath('/picsel/ender-dragon-boss.jpg'),
-    alt: 'The Ender Dragon guardian of the final pitch stage',
-    title: 'Final Boss · Ender Dragon',
-    tag: 'Pitch Finale',
+    src: assetPath('/picsel/scene-beach.jpg'),
+    alt: 'Minecraft Sunset Beach campfire and wooden shore outpost',
+    title: 'Sunset Campfire Coast',
+    tag: '4K Biome',
+  },
+  {
+    src: assetPath('/picsel/scene-fireplace.jpg'),
+    alt: 'Cozy stone hearth fireplace with sleeping Minecraft fox',
+    title: 'Guild Hearth & Library',
+    tag: '4K Biome',
+  },
+  {
+    src: assetPath('/picsel/scene-mangrove.jpg'),
+    alt: 'Misty Mangrove Swamp lit by glowing violet froglights',
+    title: 'Froglight Mangrove Swamp',
+    tag: '4K Biome',
+  },
+  {
+    src: assetPath('/picsel/scene-ocean.jpg'),
+    alt: 'Sunlit Warm Ocean coral reef biome',
+    title: 'Warm Ocean Coral Reef',
+    tag: '4K Biome',
+  },
+  {
+    src: assetPath('/picsel/scene-snow.jpg'),
+    alt: 'Starlit snowy spruce hills with warm lanterns and signpost',
+    title: 'Starlit Snowy Foothills',
+    tag: '4K Biome',
   },
 ]
 

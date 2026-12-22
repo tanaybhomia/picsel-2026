@@ -11,7 +11,7 @@
 
 @media (max-aspect-ratio: 4/3) {
   .world-background--overworld {
-    object-position: 100% center;
+    object-position: 62% center;
   }
 
   .world-background--nether {
