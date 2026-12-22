@@ -293,7 +293,7 @@ export function BossWidget({ currentPhase }: BossWidgetProps) {
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1.1, opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute z-20 bg-black/90 text-[#d670ff] font-pixel text-xs px-4 py-2 rounded-lg border-2 border-[#d670ff] shadow-[0_0_20px_#d670ff] animate-bounce"
+            className="absolute z-20 bg-black/90 text-[#d670ff] font-pixel text-xs px-4 py-2 rounded-lg border-2 border-[#d670ff] shadow-[0_0_20px_#d670ff]"
           >
             🐲 ROAAAR! +500 BOSS SLAYER EXP!
           </motion.div>

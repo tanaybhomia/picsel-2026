@@ -111,18 +111,21 @@ export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePrelu
       }
 
       // Only intercept when docked at the Welcome screen
-      if (window.scrollY > 24) return
+      if (window.scrollY > 80) return
 
       const idx = activeIndexRef.current
-      const scrollingDown = event.deltaY > 4
-      const scrollingUp = event.deltaY < -4
+      const isDown = event.deltaY > 0
+      const isUp = event.deltaY < 0
+      if (!isDown && !isUp) return
 
-      if (!scrollingDown && !scrollingUp) return
-      // Let upward scroll at slide 0 behave normally
-      if (scrollingUp && idx === 0) return
+      // Let upward scroll at slide 0 behave normally when already at top
+      if (isUp && idx === 0 && window.scrollY === 0) return
 
-      // Block native scroll so one trackpad fling never blasts past slides
+      // Always block native scroll (even tiny 1-3px deltaY!) so Welcome never leaks past Slide 1 or Slide 2
       event.preventDefault()
+      if (window.scrollY > 0) {
+        window.scrollTo({ top: 0 })
+      }
 
       // Keep resetting idle timer during continuous trackpad momentum of the same gesture
       if (wheelIdleTimerRef.current) {
@@ -130,19 +133,21 @@ export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePrelu
       }
       wheelIdleTimerRef.current = setTimeout(() => {
         gestureConsumedRef.current = false
-      }, 160)
+      }, 200)
 
-      if (gestureConsumedRef.current || now - lastStepTimeRef.current < 500) {
+      // Ignore tiny sub-threshold jitter or events belonging to an already-handled gesture
+      if (Math.abs(event.deltaY) < 6) return
+      if (gestureConsumedRef.current || now - lastStepTimeRef.current < 600) {
         return
       }
 
       gestureConsumedRef.current = true
       lastStepTimeRef.current = now
-      stepSlide(scrollingDown ? 1 : -1)
+      stepSlide(isDown ? 1 : -1)
     }
 
     const handleTouchStart = (event: TouchEvent) => {
-      if (window.scrollY > 24) {
+      if (window.scrollY > 80) {
         touchStartYRef.current = null
         return
       }
@@ -154,7 +159,7 @@ export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePrelu
         event.preventDefault()
         return
       }
-      if (window.scrollY > 24 || touchStartYRef.current === null) return
+      if (window.scrollY > 80 || touchStartYRef.current === null) return
       const currentY = event.touches[0]?.clientY
       if (currentY === undefined) return
       const diff = touchStartYRef.current - currentY
@@ -164,7 +169,7 @@ export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePrelu
         event.preventDefault()
         touchStartYRef.current = null
         const now = Date.now()
-        if (now - lastStepTimeRef.current >= 480) {
+        if (now - lastStepTimeRef.current >= 600) {
           lastStepTimeRef.current = now
           stepSlide(1)
         }
@@ -172,7 +177,7 @@ export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePrelu
         event.preventDefault()
         touchStartYRef.current = null
         const now = Date.now()
-        if (now - lastStepTimeRef.current >= 480) {
+        if (now - lastStepTimeRef.current >= 600) {
           lastStepTimeRef.current = now
           stepSlide(-1)
         }
@@ -180,17 +185,30 @@ export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePrelu
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (window.scrollY > 24) return
+      if (window.scrollY > 80) return
       const target = event.target as HTMLElement | null
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
 
       const idx = activeIndexRef.current
-      if (event.key === 'ArrowRight' || (event.key === 'ArrowDown' && idx < SIGN_MESSAGES.length - 1)) {
+      if (
+        event.key === 'ArrowRight' ||
+        event.key === 'ArrowDown' ||
+        event.key === 'PageDown' ||
+        event.key === ' '
+      ) {
         event.preventDefault()
-        stepSlide(1)
-      } else if (event.key === 'ArrowLeft' || (event.key === 'ArrowUp' && idx > 0)) {
+        const now = Date.now()
+        if (now - lastStepTimeRef.current >= 320) {
+          lastStepTimeRef.current = now
+          stepSlide(1)
+        }
+      } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowUp' || event.key === 'PageUp') && idx > 0) {
         event.preventDefault()
-        stepSlide(-1)
+        const now = Date.now()
+        if (now - lastStepTimeRef.current >= 320) {
+          lastStepTimeRef.current = now
+          stepSlide(-1)
+        }
       }
     }
 
@@ -346,7 +364,7 @@ export function WelcomePrelude({ onEnterPortals, onExploreWorlds }: WelcomePrelu
                     #ab844f 0%, #ab844f 23%, #6e4e26 23%, #6e4e26 25%,
                     #9b7644 25%, #9b7644 48%, #684923 48%, #684923 50%,
                     #a57f4b 50%, #a57f4b 73%, #654621 73%, #654621 75%,
-                    #916d3d 75%, #916d3d 100%
+or                    #916d3d 75%, #916d3d 100%
                   )
                 `,
               }}

@@ -119,7 +119,7 @@ export function MapModal({ open, onClose, onTeleportToWorld }: MapModalProps) {
                 className="absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center focus:outline-none cursor-pointer"
               >
                 <div
-                  className="size-8 rounded-full border-2 border-black flex items-center justify-center text-sm shadow-md transition-transform group-hover:scale-125"
+                  className="size-8 rounded-full border-2 border-black flex items-center justify-center text-sm shadow-md transition-colors group-hover:ring-2 group-hover:ring-white"
                   style={{ backgroundColor: pin.color }}
                 >
                   <span>{pin.icon}</span>

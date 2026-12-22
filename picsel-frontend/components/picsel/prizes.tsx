@@ -287,7 +287,7 @@ export function Prizes() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className={`relative rounded-xl mc-panel p-6 sm:p-8 flex flex-col justify-between border-2 transition-transform hover:-translate-y-2 shadow-2xl ${
+                className={`relative rounded-xl mc-panel p-6 sm:p-8 flex flex-col justify-between border-2 transition-colors shadow-2xl ${
                   isFirst
                     ? 'border-[#4dedf4] bg-[#0c1a24] shadow-[0_0_30px_rgba(77,237,244,0.25)] md:-translate-y-4'
                     : prize.rank === '02'

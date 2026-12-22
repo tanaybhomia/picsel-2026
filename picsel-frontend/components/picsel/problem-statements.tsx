@@ -80,7 +80,7 @@ export function ProblemStatements({
             onClick={() => handleWorldTab('overworld')}
             className={`flex items-center gap-2.5 px-5 py-3 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
               selectedWorld === 'overworld'
-                ? 'mc-btn-wood scale-105 border-2 border-[#77c73a]'
+                ? 'mc-btn-wood border-2 border-[#77c73a]'
                 : 'bg-[#151922] text-white/70 hover:text-white border border-white/10'
             }`}
           >
@@ -94,7 +94,7 @@ export function ProblemStatements({
             onClick={() => handleWorldTab('nether')}
             className={`flex items-center gap-2.5 px-5 py-3 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
               selectedWorld === 'nether'
-                ? 'mc-btn-wood scale-105 border-2 border-[#ff5722]'
+                ? 'mc-btn-wood border-2 border-[#ff5722]'
                 : 'bg-[#151922] text-white/70 hover:text-white border border-white/10'
             }`}
           >
@@ -108,7 +108,7 @@ export function ProblemStatements({
             onClick={() => handleWorldTab('the-end')}
             className={`flex items-center gap-2.5 px-5 py-3 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
               selectedWorld === 'the-end'
-                ? 'mc-btn-wood scale-105 border-2 border-[#c084fc]'
+                ? 'mc-btn-wood border-2 border-[#c084fc]'
                 : 'bg-[#151922] text-white/70 hover:text-white border border-white/10'
             }`}
           >
@@ -187,7 +187,7 @@ export function ProblemStatements({
             return (
               <div
                 key={track.code}
-                className="group relative rounded-xl mc-panel p-6 sm:p-7 flex flex-col justify-between transition-all hover:-translate-y-1 hover:border-white/40 shadow-xl"
+                className="group relative rounded-xl mc-panel p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-white/40 shadow-xl"
               >
                 <div>
                   {/* Top Bar: Code & Difficulty */}
@@ -244,7 +244,7 @@ export function ProblemStatements({
                     className="w-full mc-btn-stone py-2.5 px-4 rounded font-pixel text-[11px] tracking-wider flex items-center justify-center gap-2 group-hover:mc-btn-wood cursor-pointer"
                   >
                     <span>READ FULL STATEMENT</span>
-                    <ChevronRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    <ChevronRight className="size-3.5" />
                   </button>
                 </div>
               </div>

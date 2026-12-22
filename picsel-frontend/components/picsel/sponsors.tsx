@@ -146,7 +146,7 @@ export function Sponsors() {
                         item.confirmed
                           ? 'bg-[#192120] border-[#77c73a]/60 shadow-[inset_2px_2px_0_#0b0e0d,0_0_16px_rgba(119,199,58,0.2)]'
                           : 'mc-slot hover:border-white/40'
-                      } ${isSelected ? 'ring-2 ring-[#ffdd59] scale-[1.03]' : ''}`}
+                      } ${isSelected ? 'ring-2 ring-[#ffdd59]' : ''}`}
                     >
                       {item.confirmed && (
                         <span

@@ -443,7 +443,7 @@ export function MeetTheTeam() {
                   aria-pressed={isSelected}
                   className={`group relative flex flex-col items-center rounded-xl border-2 p-5 text-center transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#1a2218] shadow-[0_0_28px_rgba(119,199,58,0.18)] -translate-y-1'
+                      ? 'bg-[#1a2218] shadow-[0_0_28px_rgba(119,199,58,0.18)]'
                       : 'border-white/10 bg-black/45 hover:border-white/25 hover:bg-black/65'
                   }`}
                   style={isSelected ? { borderColor: house.accent } : undefined}
@@ -532,7 +532,7 @@ export function EventGallery() {
                 sound.playClick()
                 setLightboxIndex(index)
               }}
-              className="group relative overflow-hidden rounded-xl border-4 border-[#5a391b] bg-[#8f5d32] p-2.5 text-left shadow-[inset_2px_2px_0_#b9834d,0_12px_28px_rgba(0,0,0,0.6)] transition-transform hover:-translate-y-1 cursor-pointer"
+              className="group relative overflow-hidden rounded-xl border-4 border-[#5a391b] bg-[#8f5d32] p-2.5 text-left shadow-[inset_2px_2px_0_#b9834d,0_12px_28px_rgba(0,0,0,0.6)] transition-colors hover:border-[#ffdd59]/80 cursor-pointer"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded border-2 border-[#3a220e] bg-[#0b0d13]">
                 <Image
@@ -540,7 +540,7 @@ export function EventGallery() {
                   alt={photo.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <span className="absolute left-2.5 top-2.5 rounded border border-white/20 bg-black/75 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#ffdd59]">

@@ -204,7 +204,7 @@ export function About() {
                         : 'mc-slot border-black hover:border-[#ffdd59]'
                     }`}
                   >
-                    <span className="text-4xl animate-bounce">🏆</span>
+                    <span className="text-4xl">🏆</span>
                     <span className="font-pixel text-[9px] text-[#ffdd59] mt-1 text-center">
                       {crafted ? 'ENCHANTED!' : 'CRAFT!'}
                     </span>

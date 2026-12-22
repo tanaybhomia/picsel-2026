@@ -231,9 +231,9 @@ export function Nav({ onOpenMap, onOpenRegister }: NavProps) {
             }}
             aria-label="Open Realm Map"
             title="Open Realm Map"
-            className="group flex items-center gap-2.5 rounded-xl border-2 border-[#704b20] bg-[#161922]/95 px-3.5 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.75)] backdrop-blur-md transition-transform hover:-translate-y-0.5 hover:border-[#ffdd59] active:translate-y-0 cursor-pointer"
+            className="group flex items-center gap-2.5 rounded-xl border-2 border-[#704b20] bg-[#161922]/95 px-3.5 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.75)] backdrop-blur-md transition-colors hover:border-[#ffdd59] cursor-pointer"
           >
-            <MinecraftMapIcon className="size-6 transition-transform group-hover:scale-110" />
+            <MinecraftMapIcon className="size-6" />
             <span className="font-pixel text-[10px] tracking-wider text-[#ffdd59]">MAP</span>
           </button>
         </div>

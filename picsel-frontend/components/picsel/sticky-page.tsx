@@ -54,9 +54,13 @@ export function StickyPage({ children, zIndex, className = '', passThrough = fal
     <div data-sticky-root="true" className={`relative ${className}`} style={{ zIndex }}>
       <div
         ref={panelRef}
-        className="sm:sticky min-h-[100svh] bg-[#0b0d13] shadow-[0_-24px_60px_rgba(0,0,0,0.85)]"
+        className="sm:sticky transform-gpu will-change-transform min-h-[100svh] bg-[#0b0d13] shadow-[0_-28px_70px_rgba(0,0,0,0.88)]"
         style={{ top: stickyTop }}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-12 h-12 bg-gradient-to-b from-transparent to-[#0b0d13]/90"
+        />
         {children}
       </div>
     </div>
