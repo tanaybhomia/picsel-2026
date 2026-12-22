@@ -468,7 +468,7 @@ export function Timeline() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             role="status"
-            className="fixed bottom-4 right-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-xl border-2 border-[#d8a0ff]/45 bg-[#10121b]/95 p-3.5 shadow-[0_18px_45px_rgba(0,0,0,0.8)] backdrop-blur-md sm:bottom-6 sm:right-6"
+            className="fixed bottom-20 right-5 z-40 w-[min(22rem,calc(100vw-2.5rem))] rounded-xl border-2 border-[#d8a0ff]/45 bg-[#10121b]/95 p-3.5 shadow-[0_18px_45px_rgba(0,0,0,0.8)] backdrop-blur-md"
           >
             <div className="flex items-center justify-between gap-2">
               <div>

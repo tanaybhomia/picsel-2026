@@ -233,15 +233,9 @@ export function HeroPortals({
         )}
       </AnimatePresence>
 
-      {/* Sticky Worlds Selection Stage (pins cleanly after Welcome Prelude) */}
+      {/* Sticky Worlds Selection Stage (pins cleanly flush with viewport after Welcome) */}
       <div className="sm:sticky sm:top-0 overflow-hidden bg-[#07090d]">
-        <motion.div
-          initial={{ opacity: 0.85, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, ease: 'easeOut' }}
-          className="relative mx-auto min-h-[600px] h-[100svh] w-full overflow-hidden bg-[#07090d] shadow-2xl"
-        >
+        <div className="relative mx-auto min-h-[600px] h-[100svh] w-full overflow-hidden bg-[#07090d] shadow-2xl">
         <DimensionParticles dimension={currentView} />
 
         {/* ========================================================================= */}
@@ -268,7 +262,7 @@ export function HeroPortals({
 
             <OpenWorldNpcs dimension="hub" />
 
-            <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:p-8 pt-16 sm:pt-20 lg:pt-24 max-w-[1440px] mx-auto pointer-events-none">
+            <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-6 pt-20 sm:pt-22 max-w-[1440px] mx-auto pointer-events-none">
               {/* Top Center: 3D PICSEL Logo & Dimension Pills */}
               <div className="flex flex-col items-center pointer-events-auto">
                 <Picsel3DLogo />
@@ -461,7 +455,7 @@ export function HeroPortals({
 
             <OpenWorldNpcs dimension="overworld" />
 
-            <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:p-8 pt-16 sm:pt-20 lg:pt-24 max-w-[1440px] mx-auto pointer-events-none">
+            <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-6 pt-20 sm:pt-22 max-w-[1440px] mx-auto pointer-events-none">
               <div className="flex flex-wrap items-center justify-between gap-2 w-full pointer-events-auto">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -578,7 +572,7 @@ export function HeroPortals({
 
             <OpenWorldNpcs dimension="nether" />
 
-            <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:p-8 pt-16 sm:pt-20 lg:pt-24 max-w-[1440px] mx-auto pointer-events-none">
+            <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-6 pt-20 sm:pt-22 max-w-[1440px] mx-auto pointer-events-none">
               <div className="flex flex-wrap items-center justify-between gap-2 w-full pointer-events-auto">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -683,7 +677,7 @@ export function HeroPortals({
 
             <OpenWorldNpcs dimension="the-end" />
 
-            <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:p-8 pt-16 sm:pt-20 lg:pt-24 max-w-[1440px] mx-auto pointer-events-none">
+            <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-6 pt-20 sm:pt-22 max-w-[1440px] mx-auto pointer-events-none">
               <div className="flex flex-wrap items-center justify-between gap-2 w-full pointer-events-auto">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -784,7 +778,7 @@ export function HeroPortals({
             </div>
           </div>
         )}
-        </motion.div>
+        </div>
       </div>
 
       {/* Minecraft Deepslate Problem Statement Modal (opens & closes from any world view) */}

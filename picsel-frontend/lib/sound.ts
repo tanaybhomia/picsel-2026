@@ -6,10 +6,7 @@ class SoundEngine {
   private muted: boolean = false
 
   constructor() {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('picsel-muted')
-      this.muted = saved === 'true'
-    }
+    this.muted = false
   }
 
   private initCtx() {

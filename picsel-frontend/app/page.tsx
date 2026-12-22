@@ -24,10 +24,16 @@ import { StickyPage } from '@/components/picsel/sticky-page'
 import { Timeline } from '@/components/picsel/timeline'
 import { Workshops } from '@/components/picsel/workshops'
 
-function scrollToSectionRoot(id: string) {
+function scrollToSectionRoot(id: string, flushTop = false) {
   const el = document.getElementById(id)
   const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
-  target?.scrollIntoView({ behavior: 'smooth' })
+  if (!target) return
+  if (flushTop) {
+    const top = target.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top, behavior: 'smooth' })
+  } else {
+    target.scrollIntoView({ behavior: 'smooth' })
+  }
 }
 
 export default function Page() {
@@ -41,7 +47,7 @@ export default function Page() {
   }, [])
 
   const scrollToPortals = useCallback(() => {
-    scrollToSectionRoot('home')
+    scrollToSectionRoot('home', true)
   }, [])
 
   const handleExploreWorlds = useCallback(() => {

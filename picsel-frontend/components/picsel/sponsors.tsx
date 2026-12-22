@@ -160,7 +160,7 @@ export function Sponsors() {
                           alt={item.name}
                           width={52}
                           height={52}
-                          className="size-11 rounded bg-white object-contain p-0.5 sm:size-12"
+                          className="size-11 object-contain p-0.5 sm:size-12"
                         />
                       ) : item.icon ? (
                         <span aria-hidden="true" className="text-3xl sm:text-4xl">
@@ -246,7 +246,7 @@ export function Sponsors() {
                           alt={partner.name}
                           width={48}
                           height={48}
-                          className="size-11 rounded bg-white object-contain p-0.5"
+                          className="size-11 object-contain p-0.5"
                         />
                       ) : (
                         <span aria-hidden="true" className="text-3xl">

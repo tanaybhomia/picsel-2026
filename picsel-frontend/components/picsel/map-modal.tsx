@@ -38,7 +38,11 @@ export function MapModal({ open, onClose, onTeleportToWorld }: MapModalProps) {
     const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
     if (target) {
       setTimeout(() => {
-        target.scrollIntoView({ behavior: 'smooth' })
+        if (pin.href === '#home' && target instanceof HTMLElement) {
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' })
+        } else {
+          target.scrollIntoView({ behavior: 'smooth' })
+        }
       }, 100)
     }
   }
