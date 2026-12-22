@@ -48,7 +48,6 @@ const SPLASH_TEXTS = [
   "VESIT × SPICE 2026!",
   "Build Beyond Blocks!",
   "No Slides. Ship Code!",
-  "Three Worlds. One Idea!",
 ];
 
 const WORLD_TRANSITIONS: Record<
@@ -118,35 +117,35 @@ interface PortalSlotConfig {
 const HUB_PORTAL_SLOTS: PortalSlotConfig[] = [
   {
     id: "overworld",
-    label: "EXPLORE OVERWORLD",
+    label: "OVERWORLD →",
     ariaLabel: "Enter the Overworld portal",
     title: "Step through the Overworld Portal",
     glowColor: "77,237,244",
-    badgeBorder: "border-[#4dedf4]/60 group-hover:border-[#4dedf4]",
-    badgeText: "text-[#9ef6fa] group-hover:text-white",
-    badgeHoverBg: "group-hover:bg-[#0b2329]",
+    badgeBorder: "border-[#4dedf4]",
+    badgeText: "text-[#9ef6fa]",
+    badgeHoverBg: "bg-[#0b2329]/95",
     bounds: { x: 0.175, y: 0.255, width: 0.165, height: 0.425 },
   },
   {
     id: "nether",
-    label: "ENTER NETHER",
+    label: "NETHER →",
     ariaLabel: "Enter the Nether portal",
     title: "Step through the Nether Portal",
     glowColor: "255,87,34",
-    badgeBorder: "border-[#ff773d]/60 group-hover:border-[#ff5722]",
-    badgeText: "text-[#ffb08f] group-hover:text-white",
-    badgeHoverBg: "group-hover:bg-[#2d100a]",
+    badgeBorder: "border-[#ff5722]",
+    badgeText: "text-[#ffb08f]",
+    badgeHoverBg: "bg-[#2d100a]/95",
     bounds: { x: 0.41, y: 0.355, width: 0.18, height: 0.305 },
   },
   {
     id: "the-end",
-    label: "DISCOVER THE END",
+    label: "THE END →",
     ariaLabel: "Enter The End portal",
     title: "Step through The End Portal",
     glowColor: "214,112,255",
-    badgeBorder: "border-[#d670ff]/60 group-hover:border-[#d670ff]",
-    badgeText: "text-[#e8b8ff] group-hover:text-white",
-    badgeHoverBg: "group-hover:bg-[#210d2e]",
+    badgeBorder: "border-[#d670ff]",
+    badgeText: "text-[#e8b8ff]",
+    badgeHoverBg: "bg-[#210d2e]/95",
     bounds: { x: 0.655, y: 0.26, width: 0.19, height: 0.415 },
   },
 ];
@@ -210,7 +209,7 @@ function HubPortalOverlays({
           title={slot.title}
           aria-label={slot.ariaLabel}
           style={slotStyles[slot.id]}
-          className="group pointer-events-auto absolute flex cursor-pointer flex-col items-center justify-end pb-2 focus-visible:outline-none"
+          className="group pointer-events-auto absolute flex cursor-pointer flex-col items-center justify-start pt-1 focus-visible:outline-none"
         >
           <span
             aria-hidden="true"
@@ -221,7 +220,7 @@ function HubPortalOverlays({
             }}
           />
           <span
-            className={`relative z-10 rounded border bg-black/85 px-2 py-1 text-center font-pixel text-[8px] leading-tight shadow-xl transition-colors sm:px-3 sm:py-1.5 sm:text-[10px] ${slot.badgeBorder} ${slot.badgeText} ${slot.badgeHoverBg}`}
+            className={`relative z-10 -mt-9 rounded border px-2.5 py-1 text-center font-pixel text-[8px] leading-tight opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:px-3 sm:py-1.5 sm:text-[10px] ${slot.badgeBorder} ${slot.badgeText} ${slot.badgeHoverBg}`}
           >
             {slot.label}
           </span>
@@ -490,38 +489,38 @@ export function HeroPortals({
                         setSplashIndex((i) => (i + 1) % SPLASH_TEXTS.length);
                       }}
                       title="Click to cycle splash quote"
-                      className="mt-1.5 sm:mt-0 sm:absolute sm:left-[92%] sm:top-[16%] sm:-rotate-12 whitespace-nowrap font-pixel text-[9px] sm:text-[11px] text-[#ffff55] mc-text-shadow cursor-pointer tracking-wide"
+                      className="mt-1.5 sm:mt-0 sm:absolute sm:left-[80%] sm:top-[76%] sm:origin-left sm:-rotate-[20deg] whitespace-nowrap font-pixel text-[9px] sm:text-[11px] text-[#ffff55] [text-shadow:2px_2px_0_#3f3f00] cursor-pointer tracking-wide"
                     >
                       {SPLASH_TEXTS[splashIndex]}
                     </button>
                   </div>
 
-                  <div className="mt-3.5 flex items-center justify-center gap-2 sm:gap-3 bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/15 shadow-xl">
+                  <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/15 shadow-xl">
                     <button
                       type="button"
                       onClick={() => handleTravelTo("overworld")}
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#2b4c1a]/90 hover:bg-[#3d6e24] border border-[#5da433] text-white text-[10px] sm:text-xs font-pixel transition-colors cursor-pointer shadow-md"
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#2b4c1a]/90 hover:bg-[#3d6e24] border border-[#5da433] text-white text-[9px] sm:text-[11px] font-pixel transition-colors cursor-pointer shadow-md"
                     >
                       <GrassBlockIcon className="size-3.5" />
-                      <span>EXPLORE</span>
+                      <span>OVERWORLD · EXPLORE</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleTravelTo("nether")}
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#4a1814]/90 hover:bg-[#6e221b] border border-[#e64326] text-white text-[10px] sm:text-xs font-pixel transition-colors cursor-pointer shadow-md"
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#4a1814]/90 hover:bg-[#6e221b] border border-[#e64326] text-white text-[9px] sm:text-[11px] font-pixel transition-colors cursor-pointer shadow-md"
                     >
                       <NetherBlockIcon className="size-3.5" />
-                      <span>BUILD</span>
+                      <span>NETHER · BUILD</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleTravelTo("the-end")}
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#35164d]/90 hover:bg-[#4d1f70] border border-[#9c38cf] text-white text-[10px] sm:text-xs font-pixel transition-colors cursor-pointer shadow-md"
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#35164d]/90 hover:bg-[#4d1f70] border border-[#9c38cf] text-white text-[9px] sm:text-[11px] font-pixel transition-colors cursor-pointer shadow-md"
                     >
                       <EndBlockIcon className="size-3.5" />
-                      <span>INNOVATE</span>
+                      <span>THE END · INNOVATE</span>
                     </button>
                   </div>
                 </div>

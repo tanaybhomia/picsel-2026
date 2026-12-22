@@ -220,7 +220,6 @@ export function OpenWorldNpcs({ dimension }: OpenWorldNpcsProps) {
       <Character
         kind="creeper"
         bubblePosition="top-left"
-        idlePrompt="Ready to explore? 👀"
         className="bottom-[7%] left-[8%] h-[11%] min-h-12 w-[clamp(40px,5vw,64px)]"
       />
     )
