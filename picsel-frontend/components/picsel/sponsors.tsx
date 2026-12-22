@@ -61,8 +61,8 @@ export function Sponsors() {
   }
 
   return (
-    <section id="sponsors" className="relative overflow-hidden border-t-2 border-black bg-[#0d0f14] py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-25" />
+    <section id="sponsors" className="relative flex-1 flex flex-col justify-center overflow-hidden border-t border-white/15 bg-[#1e2739] py-20 sm:py-24">
+      <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-30" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto mb-10 max-w-2xl text-center">

@@ -207,24 +207,31 @@ export function EventCountdown() {
   const weekIsUnderway = now !== null && now >= FIRST_WEEK_START && now < FIRST_WEEK_END
 
   return (
-    <section id="event-countdown" className="relative border-y border-white/10 bg-[#0b0e14] py-10 sm:py-14">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
-        <div className="flex items-center gap-4">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-[#77c73a]/35 bg-[#77c73a]/10">
+    <section
+      id="event-countdown"
+      className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-20 sm:px-6 sm:pt-22 lg:px-8"
+    >
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-4 rounded-xl border border-white/15 bg-[#222f45]/95 px-5 py-6 shadow-xl sm:flex-row sm:gap-10 sm:px-8 sm:py-7">
+        <div className="flex items-center gap-4 text-center sm:text-left">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-[#77c73a]/40 bg-[#77c73a]/15">
             <CalendarDays aria-hidden="true" className="size-5 text-[#a7e875]" />
           </span>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#a7e875]">The event window</p>
-            <h2 className="mt-1 font-pixel text-xs leading-relaxed text-white sm:text-sm">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#b4ee85]">The event window</p>
+            <h2 className="mt-1 font-pixel text-sm leading-relaxed text-white sm:text-base">
               First week of November 2026
             </h2>
-            <p className="mt-1 text-xs text-white/55">Exact event date to be announced · VESIT, Mumbai</p>
+            <p className="mt-1 text-xs sm:text-sm text-white/75">Exact event date to be announced · VESIT, Mumbai</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2" aria-live="polite" aria-label="Countdown to the announced event week">
+        <div
+          className="flex items-center justify-center gap-3"
+          aria-live="polite"
+          aria-label="Countdown to the announced event week"
+        >
           {weekIsUnderway ? (
-            <span className="rounded border border-[#77c73a]/40 bg-[#77c73a]/10 px-4 py-3 font-mono text-sm text-[#b4ee85]">
+            <span className="rounded border border-[#77c73a]/45 bg-[#77c73a]/15 px-4 py-2.5 font-mono text-sm text-[#b4ee85]">
               The event week is here
             </span>
           ) : (
@@ -234,11 +241,16 @@ export function EventCountdown() {
                 { label: 'Hours', value: countdown?.hours },
                 { label: 'Minutes', value: countdown?.minutes },
               ].map(({ label, value }) => (
-                <div key={label} className="min-w-[4.5rem] rounded border border-white/10 bg-black/30 px-3 py-2 text-center">
-                  <span className="block font-pixel text-base text-[#ffdd59]">
+                <div
+                  key={label}
+                  className="min-w-[5rem] rounded border border-white/15 bg-[#151e2e]/85 px-3.5 py-2.5 text-center shadow-inner"
+                >
+                  <span className="block font-pixel text-lg sm:text-xl text-[#ffdd59]">
                     {value === undefined ? '--' : String(value).padStart(2, '0')}
                   </span>
-                  <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-white/50">{label}</span>
+                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-white/75">
+                    {label}
+                  </span>
                 </div>
               ))}
             </>
@@ -257,11 +269,11 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
   const [beaconLit, setBeaconLit] = useState(false)
 
   return (
-    <section id="register" className="relative overflow-hidden border-y border-white/10 bg-[#11150f] py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-20" />
+    <section id="register" className="relative flex-1 flex flex-col justify-center overflow-hidden border-y border-white/15 bg-[#1b2922] py-20 sm:py-24">
+      <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-25" />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8">
         {/* Left: Beacon Pedestal Registration CTA */}
-        <div className="relative rounded-2xl border-2 border-[#4dedf4]/30 bg-black/45 p-6 shadow-2xl sm:p-8 overflow-hidden">
+        <div className="relative rounded-2xl border-2 border-[#4dedf4]/40 bg-[#15202b]/85 p-6 shadow-2xl sm:p-8 overflow-hidden">
           {/* Animated Beacon Beam */}
           <div
             aria-hidden="true"
@@ -416,8 +428,8 @@ export function MeetTheTeam() {
   const activeHouse = VILLAGE_TEAMS.find((team) => team.id === selectedHouseId) ?? VILLAGE_TEAMS[0]
 
   return (
-    <section id="team" className="relative overflow-hidden border-t border-white/10 bg-[#0a0c11] py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_15%,rgba(119,199,58,0.09),transparent_60%)]" />
+    <section id="team" className="relative flex-1 flex flex-col justify-center overflow-hidden border-t border-white/15 bg-[#182232] py-20 sm:py-24">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_15%,rgba(119,199,58,0.14),transparent_60%)]" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto mb-12 max-w-2xl text-center">
@@ -435,7 +447,7 @@ export function MeetTheTeam() {
         </header>
 
         {/* Interactive Village Houses Grid */}
-        <div className="relative rounded-2xl border-2 border-[#3e2a14] bg-[#121811]/90 p-5 shadow-2xl sm:p-8">
+        <div className="relative rounded-2xl border-2 border-[#4f361a] bg-[#1e2920]/90 p-5 shadow-2xl sm:p-8">
           {/* Cobblestone Village Path Line (Desktop) */}
           <div
             aria-hidden="true"
@@ -530,7 +542,7 @@ export function EventGallery() {
   const activePhoto = lightboxIndex !== null ? GALLERY_FRAMES[lightboxIndex] : null
 
   return (
-    <section id="gallery" className="relative border-t border-white/10 bg-[#0d1016] py-20 sm:py-28">
+    <section id="gallery" className="relative flex-1 flex flex-col justify-center border-t border-white/15 bg-[#1c2638] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto mb-12 max-w-2xl text-center">
           <Images aria-hidden="true" className="mx-auto size-5 text-[#ffdd59]" />
@@ -629,19 +641,19 @@ export function WallOfLove() {
   return (
     <section
       id="wall-of-love"
-      className="relative overflow-hidden border-t border-white/10 bg-[#120d09] py-20 sm:py-28"
+      className="relative flex-1 flex flex-col justify-center overflow-hidden border-t border-white/15 bg-[#241a13] py-20 sm:py-24"
     >
       {/* Warm Library Bookshelf Backdrop Pattern */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
+        className="pointer-events-none absolute inset-0 opacity-25"
         style={{
           backgroundImage:
             'repeating-linear-gradient(90deg, #4b2d14 0px, #4b2d14 14px, #1e1208 14px, #1e1208 18px, #8c2d2d 18px, #8c2d2d 28px, #2b5a8a 28px, #2b5a8a 38px, #3b6e2c 38px, #3b6e2c 48px, #1e1208 48px, #1e1208 54px)',
           backgroundSize: '54px 120px',
         }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090b10] via-[#120d09]/85 to-[#07090c]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#172030] via-[#241a12]/80 to-[#141a24]" />
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto mb-12 max-w-2xl text-center">

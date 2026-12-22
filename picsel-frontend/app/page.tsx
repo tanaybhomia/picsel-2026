@@ -19,6 +19,7 @@ import { Nav } from '@/components/picsel/nav'
 import { ProblemStatements } from '@/components/picsel/problem-statements'
 import { Prizes } from '@/components/picsel/prizes'
 import { RegistrationDialog } from '@/components/picsel/registration-dialog'
+import { SectionSnapController } from '@/components/picsel/section-snap'
 import { Sponsors } from '@/components/picsel/sponsors'
 import { StickyPage } from '@/components/picsel/sticky-page'
 import { Timeline } from '@/components/picsel/timeline'
@@ -65,7 +66,7 @@ export default function Page() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#0b0d13] text-[#f3f5fa] selection:bg-[#77c73a]/30 selection:text-white">
+    <div className="relative min-h-screen bg-[#172030] text-[#f8fafc] selection:bg-[#77c73a]/30 selection:text-white">
       {/* Skip to Content for Accessibility */}
       <a
         href="#main-content"
@@ -80,6 +81,8 @@ export default function Page() {
         onOpenRegister={() => setRegisterOpen(true)}
         onReplayCutscene={scrollToPrelude}
       />
+
+      <SectionSnapController />
 
       <main id="main-content">
         <StickyPage zIndex={1} passThrough>
@@ -99,8 +102,15 @@ export default function Page() {
         </StickyPage>
 
         <StickyPage zIndex={3}>
-          <EventCountdown />
-          <About />
+          <div className="relative flex flex-1 flex-col justify-between overflow-hidden bg-[#192334]">
+            <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-35" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(119,199,58,0.12),transparent_60%),radial-gradient(ellipse_at_85%_80%,rgba(77,237,244,0.08),transparent_50%)]"
+            />
+            <EventCountdown />
+            <About />
+          </div>
         </StickyPage>
 
         <StickyPage zIndex={4}>

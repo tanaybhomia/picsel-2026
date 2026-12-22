@@ -67,17 +67,17 @@
 :root {
   color-scheme: dark;
   --radius: 0.35rem;
-  --background: #0d0f14;
-  --foreground: #f3f5fa;
-  --card: #151922;
+  --background: #172030;
+  --foreground: #f8fafc;
+  --card: #243044;
   --primary: #77c73a;
-  --primary-foreground: #0d0f14;
-  --secondary: #1a1f2c;
-  --muted-foreground: #9ca6ba;
+  --primary-foreground: #111827;
+  --secondary: #222d40;
+  --muted-foreground: #b4c0d4;
   --accent: #ffaa00;
   --destructive: #ff4757;
-  --border: rgb(255 255 255 / 0.12);
-  --hairline: rgb(255 255 255 / 0.18);
+  --border: rgb(255 255 255 / 0.16);
+  --hairline: rgb(255 255 255 / 0.22);
   --ring: #77c73a;
 
   --font-pixel: 'Press Start 2P', monospace;
@@ -97,7 +97,7 @@
   body {
     @apply bg-background text-foreground font-sans;
     overflow-x: clip;
-    background-color: #0b0d13;
+    background-color: #172030;
   }
   ::selection {
     background: rgba(119, 199, 58, 0.35);
@@ -224,12 +224,12 @@
 
   /* Minecraft GUI Panel (Inventory / Dialogue) */
   .mc-panel {
-    background: #1b1e27;
-    border: 3px solid #000000;
+    background: #242f42;
+    border: 3px solid #101622;
     box-shadow: 
-      inset 3px 3px 0px #454c5e,
-      inset -3px -3px 0px #0e1015,
-      0 10px 30px rgba(0, 0, 0, 0.7);
+      inset 3px 3px 0px #596c8c,
+      inset -3px -3px 0px #151c29,
+      0 12px 30px rgba(8, 13, 24, 0.45);
   }
 
   /* Obsidian / Purpur The End panel */
@@ -267,11 +267,11 @@
 
   /* Minecraft Inset Slot */
   .mc-slot {
-    background: #141720;
+    background: #1b2435;
     box-shadow: 
-      inset 2px 2px 0px #090a0e,
-      inset -2px -2px 0px #2a3040;
-    border: 1px solid #000000;
+      inset 2px 2px 0px #101623,
+      inset -2px -2px 0px #364663;
+    border: 1px solid #0d131f;
   }
 
   /* Chat Speech Bubbles */
@@ -385,12 +385,12 @@
   }
 
   .mc-bedrock-pattern {
-    background-color: #101217;
+    background-color: #1c2536;
     background-image: 
-      radial-gradient(#1c2028 15%, transparent 16%),
-      radial-gradient(#08090c 15%, transparent 16%);
-    background-size: 14px 14px;
-    background-position: 0 0, 7px 7px;
+      radial-gradient(#28354d 15%, transparent 16%),
+      radial-gradient(#131a27 15%, transparent 16%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
   }
 }
 

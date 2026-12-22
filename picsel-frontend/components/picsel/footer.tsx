@@ -28,7 +28,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative bg-[#07090c] border-t-4 border-black text-white/80 overflow-hidden">
+    <footer className="relative bg-[#131a26] border-t-4 border-[#1f293b] text-white/85 overflow-hidden">
       {/* Top Grass Decorative Pixel Border */}
       <div className="h-2 w-full bg-[#5da433] shadow-[0_2px_8px_rgba(93,164,51,0.5)]" />
 

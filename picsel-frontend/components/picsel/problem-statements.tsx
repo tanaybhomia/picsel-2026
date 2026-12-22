@@ -50,9 +50,9 @@ export function ProblemStatements({
   }
 
   return (
-    <section id="worlds" className="relative py-24 sm:py-32 bg-[#0d0f14] border-t-2 border-black overflow-hidden">
-      {/* Background Subtle Dirt/Grid overlay */}
-      <div className="absolute inset-0 mc-bedrock-pattern opacity-30 pointer-events-none" />
+    <section id="worlds" className="relative flex-1 flex flex-col justify-center py-20 sm:py-24 bg-[#1a2333] border-t border-white/15 overflow-hidden">
+      {/* Background Subtle Grid overlay */}
+      <div className="absolute inset-0 mc-bedrock-pattern opacity-35 pointer-events-none" />
 
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

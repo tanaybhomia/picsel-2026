@@ -24,8 +24,8 @@ export function Faq() {
   }
 
   return (
-    <section id="faq" className="relative py-24 sm:py-32 bg-[#0a0c10] border-t-2 border-black overflow-hidden">
-      <div className="absolute inset-0 mc-bedrock-pattern opacity-40 pointer-events-none" />
+    <section id="faq" className="relative flex-1 flex flex-col justify-center py-20 sm:py-24 bg-[#1a2333] border-t border-white/15 overflow-hidden">
+      <div className="absolute inset-0 mc-bedrock-pattern opacity-35 pointer-events-none" />
 
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">

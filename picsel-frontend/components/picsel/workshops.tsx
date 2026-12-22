@@ -1,46 +1,61 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { BookOpen, Cpu, Sparkles, Terminal, Users, Wand2 } from 'lucide-react'
-import React from 'react'
-import { sound } from '@/lib/sound'
+import { motion } from "framer-motion";
+import { BookOpen, Cpu, Sparkles, Terminal, Users, Wand2 } from "lucide-react";
+import React from "react";
+import { sound } from "@/lib/sound";
 
 const WORKSHOPS = [
   {
-    title: 'The Enchanting Table: Autonomous Agent Swarms',
-    category: 'Artificial Intelligence',
-    icon: '🔮',
-    level: 'Advanced',
-    mentor: 'Deep Learning Engineer & VESIT Alumni',
-    timing: 'Day 1 · 02:00 PM',
-    desc: 'Master multi-agent orchestration, function tool-calling, and autonomous validation loops using modern LLM APIs.',
-    topics: ['LangGraph / AutoGen', 'Embeddings & Memory Chains', 'Agent Evaluation'],
+    title: "The Enchanting Table: Autonomous Agent Swarms",
+    category: "Artificial Intelligence",
+    icon: "🔮",
+    level: "Advanced",
+    mentor: "Deep Learning Engineer & VESIT Alumni",
+    timing: "Day 1 · 02:00 PM",
+    desc: "Master multi-agent orchestration, function tool-calling, and autonomous validation loops using modern LLM APIs.",
+    topics: [
+      "LangGraph / AutoGen",
+      "Embeddings & Memory Chains",
+      "Agent Evaluation",
+    ],
   },
   {
-    title: 'The Brewing Stand: High-Octane Next.js & WebGPU',
-    category: 'Frontend & 3D Web',
-    icon: '🧪',
-    level: 'Intermediate',
-    mentor: 'Staff Fullstack Architect',
-    timing: 'Day 1 · 03:30 PM',
-    desc: 'Brew 60fps web applications using Next.js Turbopack, WebSockets, and lightweight voxel rendering in WebGL/WebGPU.',
-    topics: ['Next.js 16 Server Actions', 'WebSockets Sync', 'Three.js / Shaders'],
+    title: "The Brewing Stand: High-Octane Next.js & WebGPU",
+    category: "Frontend & 3D Web",
+    icon: "🧪",
+    level: "Intermediate",
+    mentor: "Staff Fullstack Architect",
+    timing: "Day 1 · 03:30 PM",
+    desc: "Brew 60fps web applications using Next.js Turbopack, WebSockets, and lightweight voxel rendering in WebGL/WebGPU.",
+    topics: [
+      "Next.js 16 Server Actions",
+      "WebSockets Sync",
+      "Three.js / Shaders",
+    ],
   },
   {
-    title: 'The Anvil: Resilient Cloud & Zero-Trust Defense',
-    category: 'Cloud & Infrastructure',
-    icon: '⚒️',
-    level: 'All Levels',
-    mentor: 'DevOps & Site Reliability Engineer',
-    timing: 'Day 1 · 05:00 PM',
-    desc: 'Forge resilient serverless pipelines, Docker containerization, and automated CI/CD deployment under heavy traffic.',
-    topics: ['Docker & Container Triage', 'Edge Deployment', 'Telemetry & Healthchecks'],
+    title: "The Anvil: Resilient Cloud & Zero-Trust Defense",
+    category: "Cloud & Infrastructure",
+    icon: "⚒️",
+    level: "All Levels",
+    mentor: "DevOps & Site Reliability Engineer",
+    timing: "Day 1 · 05:00 PM",
+    desc: "Forge resilient serverless pipelines, Docker containerization, and automated CI/CD deployment under heavy traffic.",
+    topics: [
+      "Docker & Container Triage",
+      "Edge Deployment",
+      "Telemetry & Healthchecks",
+    ],
   },
-]
+];
 
 export function Workshops() {
   return (
-    <section id="workshops" className="relative py-24 sm:py-32 bg-[#0d0f14] border-t-2 border-black overflow-hidden">
+    <section
+      id="workshops"
+      className="relative flex-1 flex flex-col justify-center py-20 sm:py-24 bg-[#1c2638] border-t border-white/15 overflow-hidden"
+    >
       <div className="absolute inset-0 mc-bedrock-pattern opacity-30 pointer-events-none" />
 
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -55,7 +70,8 @@ export function Workshops() {
             WORKSHOPS & GUILDS
           </h2>
           <p className="mt-4 text-white/70 font-sans text-sm sm:text-base leading-relaxed">
-            Sharpen your weapons before the sprint. Industry mentors guide hands-on technical sessions right on campus.
+            Sharpen your weapons before the sprint. Industry mentors guide
+            hands-on technical sessions right on campus.
           </p>
         </div>
 
@@ -71,7 +87,9 @@ export function Workshops() {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl p-2 rounded bg-black/50 border border-white/10">{ws.icon}</span>
+                  <span className="text-3xl p-2 rounded bg-black/50 border border-white/10">
+                    {ws.icon}
+                  </span>
                   <span className="font-pixel text-[10px] text-[#ffdd59] bg-[#ffdd59]/10 px-2 py-1 rounded border border-[#ffdd59]/30 uppercase">
                     {ws.timing}
                   </span>
@@ -89,11 +107,18 @@ export function Workshops() {
                 </p>
 
                 <div className="mb-4">
-                  <p className="font-pixel text-[10px] text-white/50 uppercase mb-2">CURRICULUM MODULES:</p>
+                  <p className="font-pixel text-[10px] text-white/50 uppercase mb-2">
+                    CURRICULUM MODULES:
+                  </p>
                   <ul className="space-y-1.5">
                     {ws.topics.map((t) => (
-                      <li key={t} className="flex items-center gap-2 text-xs text-white/80 font-sans">
-                        <span className="text-[#c084fc] font-pixel text-[10px]">◆</span>
+                      <li
+                        key={t}
+                        className="flex items-center gap-2 text-xs text-white/80 font-sans"
+                      >
+                        <span className="text-[#c084fc] font-pixel text-[10px]">
+                          ◆
+                        </span>
                         <span>{t}</span>
                       </li>
                     ))}
@@ -105,12 +130,14 @@ export function Workshops() {
                 <span className="text-xs text-white/60 font-sans truncate max-w-[200px]">
                   Guided by: {ws.mentor}
                 </span>
-                <span className="font-pixel text-[10px] text-[#55ff55]">FREE ACCESS</span>
+                <span className="font-pixel text-[10px] text-[#55ff55]">
+                  FREE ACCESS
+                </span>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -3,8 +3,6 @@
 import {
   AnimatePresence,
   motion,
-  useScroll,
-  useTransform,
 } from "framer-motion";
 import {
   ArrowLeft,
@@ -259,22 +257,24 @@ function LivingWorldStage({
   reducedMotion: boolean;
   children?: React.ReactNode;
 }) {
+  const isStaticStage = reducedMotion || dimension === "hub";
+
   return (
     <motion.div
       animate={
-        reducedMotion
+        isStaticStage
           ? { scale: 1, x: "0%", y: "0%" }
           : {
-              scale: [1.03, 1.06, 1.03],
-              x: ["-0.65%", "0.65%", "-0.65%"],
-              y: ["-0.25%", "0.25%", "-0.25%"],
+              scale: [1.008, 1.02, 1.008],
+              x: ["-0.15%", "0.15%", "-0.15%"],
+              y: "0%",
             }
       }
       transition={
-        reducedMotion
+        isStaticStage
           ? { duration: 0 }
           : {
-              duration: 24,
+              duration: 42,
               repeat: Infinity,
               ease: "easeInOut",
             }
@@ -468,12 +468,6 @@ export function HeroPortals({
     };
   }, []);
 
-  const { scrollYProgress: homeScroll } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const exitVeilOpacity = useTransform(homeScroll, [0.55, 0.95], [0, 0.45]);
-
   useEffect(() => {
     return () => warpTimers.current.forEach(clearTimeout);
   }, []);
@@ -546,7 +540,7 @@ export function HeroPortals({
     <section
       ref={sectionRef}
       id="home"
-      className="relative isolate w-full bg-[#07090d] select-none sm:h-[145vh]"
+      className="relative isolate w-full bg-[#07090d] select-none"
     >
       <AnimatePresence>
         {isWarping && warpTarget && (
@@ -632,9 +626,9 @@ export function HeroPortals({
         )}
       </AnimatePresence>
 
-      {/* Sticky Worlds Selection Stage (pins cleanly flush with viewport after Welcome) */}
-      <div className="sm:sticky sm:top-0 overflow-hidden bg-[#07090d]">
-        <div className="relative mx-auto min-h-[600px] h-[100svh] w-full overflow-hidden bg-[#07090d] shadow-2xl">
+      {/* Full-Viewport Worlds Selection Stage */}
+      <div className="overflow-hidden bg-[#07090d]">
+        <div className="relative mx-auto min-h-[600px] h-[100svh] w-full overflow-hidden bg-[#07090d]">
           {particlesEnabled && <DimensionParticles dimension={currentView} />}
 
           {/* ========================================================================= */}
@@ -1149,12 +1143,6 @@ export function HeroPortals({
               </div>
             </div>
           )}
-          {/* Smooth scroll-exit veil for sticky transition */}
-          <motion.div
-            aria-hidden="true"
-            style={{ opacity: exitVeilOpacity }}
-            className="pointer-events-none absolute inset-0 z-30 bg-[#07090d]"
-          />
         </div>
       </div>
 

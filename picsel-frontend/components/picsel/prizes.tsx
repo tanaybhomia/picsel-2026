@@ -146,8 +146,8 @@ export function Prizes() {
   }
 
   return (
-    <section id="prizes" className="relative py-24 sm:py-32 bg-[#090b0f] border-t-2 border-black overflow-hidden">
-      <div className="absolute inset-0 mc-bedrock-pattern opacity-40 pointer-events-none" />
+    <section id="prizes" className="relative flex-1 flex flex-col justify-center py-20 sm:py-24 bg-[#172132] border-t border-white/15 overflow-hidden">
+      <div className="absolute inset-0 mc-bedrock-pattern opacity-35 pointer-events-none" />
 
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -169,7 +169,7 @@ export function Prizes() {
         {/* Scroll-Driven + Clickable Diamond Block Mining Stage */}
         <div
           ref={miningStageRef}
-          className="mx-auto mb-16 max-w-3xl rounded-2xl border-2 border-[#4dedf4]/35 bg-[#0b131b]/95 p-6 shadow-[0_0_50px_rgba(77,237,244,0.12)] sm:p-10"
+          className="mx-auto mb-16 max-w-3xl rounded-2xl border-2 border-[#4dedf4]/40 bg-[#1a293a]/95 p-6 shadow-[0_0_50px_rgba(77,237,244,0.16)] sm:p-10"
         >
           <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
             {/* Interactive Diamond Block + Swinging Pickaxe */}
