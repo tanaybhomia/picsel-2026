@@ -131,7 +131,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
     name: 'NETHER',
     badge: 'WORLD 2 · NETHER',
     subtitle: 'BUILD BOLDER SOLUTIONS',
-    tagline: 'High-heat crucible. Mission-critical systems and zero-latency engineering.',
+    tagline: 'High-heat crucible for critical zero-latency systems.',
     description:
       'Take on complex, high-stakes challenges that push you to think beyond the obvious. The Nether challenges you to design bold, resilient, fault-tolerant solutions for real-world enterprise and high-pressure domains.',
     image: assetPath('/picsel/clean-nether.jpg'),
@@ -139,7 +139,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
     glowColor: 'rgba(230, 67, 38, 0.45)',
     accentColor: '#ff773d',
     character: 'Piglin',
-    characterSpeech: 'Bold ideas thrive in the Nether. Ready to take on the challenge? EXPLORE THE CHALLENGE →',
+    characterSpeech: 'Bold ideas thrive in the Nether. Ready to forge under heat?',
     cardSubtitle: 'High stakes. Resilient engineering. Zero compromise.',
     buttonLabel: 'VIEW PROBLEM STATEMENT →',
     tracks: [
@@ -161,7 +161,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
         title: 'Zero-Trust Vaults & Automated Cyber Defense',
         category: 'Security & Infrastructure',
         difficulty: 'Hardcore',
-        summary: 'Build proactive shield mechanisms that repel DDoS and credential credential-stuffing.',
+        summary: 'Build proactive shields that repel DDoS and credential-stuffing attacks.',
         bullets: [
           'Automated honeytoken traps that quarantine malicious actors',
           'Post-quantum lightweight cryptographic signatures for internal APIs',
@@ -171,7 +171,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
       },
       {
         code: 'NTR-03',
-        title: 'Real-Time Emergency Logistics & Disaster Dispatch',
+        title: 'Emergency Logistics & Disaster Dispatch',
         category: 'Distributed Systems',
         difficulty: 'Hardcore',
         summary: 'Coordinate first-responders, hospital beds, and supply chains when networks collapse.',
@@ -190,7 +190,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
     name: 'THE END',
     badge: 'WORLD 3 · THE END',
     subtitle: 'INNOVATE BEYOND BOUNDARIES',
-    tagline: 'The outer void. Autonomous swarms, spatial frontiers, and uncharted ideas.',
+    tagline: 'Outer void for autonomous swarms and spatial frontiers.',
     description:
       "Take on open-ended, future-focused challenges that push you to reimagine what's possible. The End challenges you to think beyond limits and build solutions for a brighter tomorrow.",
     image: assetPath('/picsel/clean-the-end.jpg'),
@@ -207,7 +207,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
         title: 'Autonomous Multi-Agent AI Swarms',
         category: 'Next-Gen Intelligence',
         difficulty: 'Hardcore',
-        summary: 'Orchestrate teams of specialized autonomous agents that plan, verify, and execute complex workflows.',
+        summary: 'Orchestrate specialized autonomous agents that plan, verify, and execute workflows.',
         bullets: [
           'Self-debugging code repair swarm with continuous integration test runners',
           'Multi-perspective market and research synthesizers with cross-debate logic',
@@ -220,7 +220,7 @@ export const WORLDS: Record<'overworld' | 'nether' | 'the-end', WorldData> = {
         title: 'Spatial Web & WebGPU Immersion',
         category: 'Spatial Computing',
         difficulty: 'Hard',
-        summary: 'Bring high-performance 3D spatial experiences straight into the browser without native app downloads.',
+        summary: 'Deliver high-FPS 3D spatial experiences in the browser without native downloads.',
         bullets: [
           'Interactive 3D digital twins of university campuses and scientific instruments',
           'WebXR spatial collaborative workspace with spatial audio & hand tracking',

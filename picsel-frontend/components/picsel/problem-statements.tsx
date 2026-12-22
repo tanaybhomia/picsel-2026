@@ -50,38 +50,41 @@ export function ProblemStatements({
   }
 
   return (
-    <section id="worlds" className="relative flex-1 flex flex-col justify-center py-20 sm:py-24 bg-[#1a2333] border-t border-white/15 overflow-hidden">
+    <section
+      id="worlds"
+      className="relative flex-1 flex flex-col justify-center pt-[84px] pb-8 sm:pt-[88px] sm:pb-9 bg-[#1a2333] border-t border-white/15 overflow-hidden"
+    >
       {/* Background Subtle Grid overlay */}
       <div className="absolute inset-0 mc-bedrock-pattern opacity-35 pointer-events-none" />
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-black/60 border border-white/20 mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-4 sm:mb-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded bg-[#233047]/90 border border-white/20 mb-2">
             <Sparkles className="size-3.5 text-[#ffdd59]" />
-            <span className="font-pixel text-[10px] text-[#ffdd59] tracking-widest uppercase">
+            <span className="font-pixel text-[11px] text-[#ffdd59] tracking-widest uppercase">
               SECTOR 02 · DIMENSIONAL TRACKS
             </span>
           </div>
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow tracking-wide leading-tight">
             PROBLEM STATEMENTS
           </h2>
-          <p className="mt-4 text-white/70 font-sans text-sm sm:text-base leading-relaxed">
+          <p className="mt-2 text-white/85 font-sans text-sm sm:text-base leading-relaxed">
             Choose your proving ground. Build practical utilities in the Overworld, withstand the heat of the Nether,
             or pierce the veil of the unknown in The End.
           </p>
         </div>
 
         {/* 3 Dimension Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5">
           {/* Overworld Tab */}
           <button
             type="button"
             onClick={() => handleWorldTab('overworld')}
-            className={`flex items-center gap-2.5 px-5 py-3 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
+            className={`flex items-center gap-2.5 px-5 py-2 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
               selectedWorld === 'overworld'
                 ? 'mc-btn-wood border-2 border-[#77c73a]'
-                : 'bg-[#151922] text-white/70 hover:text-white border border-white/10'
+                : 'bg-[#212c40] text-white/80 hover:bg-[#27354e] hover:text-white border border-white/15'
             }`}
           >
             <GrassBlockIcon className="size-4" />
@@ -92,10 +95,10 @@ export function ProblemStatements({
           <button
             type="button"
             onClick={() => handleWorldTab('nether')}
-            className={`flex items-center gap-2.5 px-5 py-3 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
+            className={`flex items-center gap-2.5 px-5 py-2 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
               selectedWorld === 'nether'
                 ? 'mc-btn-wood border-2 border-[#ff5722]'
-                : 'bg-[#151922] text-white/70 hover:text-white border border-white/10'
+                : 'bg-[#212c40] text-white/80 hover:bg-[#27354e] hover:text-white border border-white/15'
             }`}
           >
             <NetherBlockIcon className="size-4" />
@@ -106,10 +109,10 @@ export function ProblemStatements({
           <button
             type="button"
             onClick={() => handleWorldTab('the-end')}
-            className={`flex items-center gap-2.5 px-5 py-3 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
+            className={`flex items-center gap-2.5 px-5 py-2 rounded-md font-pixel text-xs tracking-wider transition-all cursor-pointer ${
               selectedWorld === 'the-end'
                 ? 'mc-btn-wood border-2 border-[#c084fc]'
-                : 'bg-[#151922] text-white/70 hover:text-white border border-white/10'
+                : 'bg-[#212c40] text-white/80 hover:bg-[#27354e] hover:text-white border border-white/15'
             }`}
           >
             <EndBlockIcon className="size-4" />
@@ -117,12 +120,12 @@ export function ProblemStatements({
           </button>
         </div>
 
-        {/* Dimension Hero Card Banner */}
-        <div className="relative mb-12 rounded-xl overflow-hidden border-2 border-black mc-panel p-6 sm:p-8 lg:p-10 shadow-2xl">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
+        {/* Dimension Hero Card Banner (fixed desktop height + generous top/bottom padding) */}
+        <div className="relative mb-5 rounded-xl overflow-hidden border-2 border-[#101622] mc-panel px-5 py-6 sm:px-7 sm:py-6 lg:h-[224px] flex items-center shadow-2xl">
+          <div className="grid w-full lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Column: World Overview */}
-            <div className="lg:col-span-8 flex flex-col gap-4">
-              <div className="flex items-center gap-3">
+            <div className="lg:col-span-8 flex flex-col justify-center gap-2">
+              <div className="flex flex-wrap items-center gap-3">
                 <span
                   className="px-3 py-1 rounded text-[11px] font-pixel tracking-wider"
                   style={{
@@ -133,40 +136,40 @@ export function ProblemStatements({
                 >
                   {currentWorldData.badge}
                 </span>
-                <span className="font-pixel text-[11px] text-white/60">
+                <span className="font-pixel text-[11px] text-white/75">
                   {currentWorldData.subtitle}
                 </span>
               </div>
 
-              <h3 className="font-pixel text-2xl sm:text-3xl text-white mc-text-shadow">
+              <h3 className="font-pixel text-xl sm:text-2xl text-white mc-text-shadow leading-tight">
                 {currentWorldData.name}
               </h3>
 
-              <p className="text-white/80 font-sans text-sm sm:text-base leading-relaxed max-w-2xl">
+              <p className="text-white/85 font-sans text-sm sm:text-[15px] leading-snug max-w-2xl lg:h-[3.9rem]">
                 {currentWorldData.description}
               </p>
 
               {/* Character Speech Quote */}
-              <div className="mt-2 flex items-center gap-3 p-3 bg-black/60 rounded-lg border border-white/10 w-fit">
-                <span className="text-xl">
+              <div className="flex items-center gap-3 px-3.5 h-9 bg-[#161e2e]/85 rounded-lg border border-white/15 w-fit max-w-full">
+                <span className="text-base shrink-0">
                   {selectedWorld === 'overworld' ? '🌾' : selectedWorld === 'nether' ? '🔥' : '🌌'}
                 </span>
-                <span className="text-xs sm:text-sm text-[#ffdd59] font-medium font-sans italic">
+                <span className="text-xs sm:text-[13px] text-[#ffdd59] font-medium font-sans italic truncate">
                   &ldquo;{currentWorldData.characterSpeech}&rdquo;
                 </span>
               </div>
             </div>
 
             {/* Right Column: World Snapshot Preview */}
-            <div className="lg:col-span-4 relative h-48 sm:h-56 rounded-lg overflow-hidden border border-white/20 shadow-lg">
+            <div className="lg:col-span-4 relative h-40 sm:h-[172px] rounded-lg overflow-hidden border border-white/20 shadow-lg">
               <Image
                 src={currentWorldData.image}
                 alt={currentWorldData.name}
                 fill
                 className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
-                <span className="font-pixel text-[11px] text-white/90">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-3.5">
+                <span className="font-pixel text-[11px] text-white/95 leading-snug">
                   {currentWorldData.tagline}
                 </span>
               </div>
@@ -174,8 +177,8 @@ export function ProblemStatements({
           </div>
         </div>
 
-        {/* Problem Statement Track Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* Problem Statement Track Cards Grid (fixed desktop card height across all 3 worlds) */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {currentWorldData.tracks.map((track) => {
             const difficultyBadge =
               track.difficulty === 'Normal'
@@ -187,12 +190,12 @@ export function ProblemStatements({
             return (
               <div
                 key={track.code}
-                className="group relative rounded-xl mc-panel p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-white/40 shadow-xl"
+                className="group relative rounded-xl mc-panel px-5 py-5 sm:px-6 sm:py-5 flex flex-col justify-between lg:h-[340px] transition-colors hover:border-white/40 shadow-xl"
               >
                 <div>
                   {/* Top Bar: Code & Difficulty */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-pixel text-xs text-[#ffdd59] tracking-wider px-2 py-0.5 rounded bg-black/50 border border-white/10">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-pixel text-[11px] text-[#ffdd59] tracking-wider px-2.5 py-0.5 rounded bg-[#161e2e]/85 border border-white/15">
                       {track.code}
                     </span>
                     <span className={`font-pixel text-[10px] tracking-wider px-2 py-0.5 rounded border ${difficultyBadge}`}>
@@ -201,36 +204,36 @@ export function ProblemStatements({
                   </div>
 
                   {/* Title & Category */}
-                  <p className="text-[11px] font-sans font-semibold tracking-wider uppercase text-white/50 mb-1">
+                  <p className="text-[11px] font-sans font-semibold tracking-wider uppercase text-white/60 mb-1 truncate">
                     {track.category}
                   </p>
-                  <h4 className="font-pixel text-sm sm:text-base text-white tracking-wide leading-snug mb-3">
+                  <h4 className="font-pixel text-[13px] sm:text-sm text-white tracking-wide leading-snug mb-2 lg:h-[2.6rem] line-clamp-2">
                     {track.title}
                   </h4>
 
                   {/* Summary */}
-                  <p className="text-white/75 font-sans text-xs sm:text-sm leading-relaxed mb-4">
+                  <p className="text-white/85 font-sans text-xs sm:text-[13px] leading-snug mb-2 lg:h-[2.4rem] line-clamp-2">
                     {track.summary}
                   </p>
 
-                  {/* Scope Bullets */}
-                  <ul className="space-y-2 mb-6">
+                  {/* Scope Bullets (fixed 4-line reservation so 1-line & 2-line bullets align equally) */}
+                  <ul className="space-y-1.5 mb-1.5 lg:h-[4.75rem] overflow-hidden">
                     {track.bullets.slice(0, 2).map((bullet, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs text-white/80 font-sans">
-                        <span className="text-[#77c73a] font-pixel text-[10px] mt-0.5">✔</span>
-                        <span>{bullet}</span>
+                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-[13px] text-white/85 font-sans leading-snug">
+                        <span className="text-[#77c73a] font-pixel text-[10px] mt-0.5 shrink-0">✔</span>
+                        <span className="line-clamp-2">{bullet}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <div>
-                  {/* Tech Stack Pills */}
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10 mb-5">
+                  {/* Tech Stack Pills (fixed 2-row reservation) */}
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10 mb-2.5 lg:h-[3.1rem] content-start">
                     {track.techFocus.map((tech) => (
                       <span
                         key={tech}
-                        className="font-mono text-[10px] px-2 py-0.5 rounded bg-black/60 text-white/70 border border-white/5"
+                        className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#161e2e]/85 text-white/80 border border-white/10"
                       >
                         {tech}
                       </span>
@@ -241,7 +244,7 @@ export function ProblemStatements({
                   <button
                     type="button"
                     onClick={() => handleOpenDossier(track)}
-                    className="w-full mc-btn-stone py-2.5 px-4 rounded font-pixel text-[11px] tracking-wider flex items-center justify-center gap-2 group-hover:mc-btn-wood cursor-pointer"
+                    className="w-full mc-btn-stone py-2 px-4 rounded font-pixel text-[11px] tracking-wider flex items-center justify-center gap-2 group-hover:mc-btn-wood cursor-pointer"
                   >
                     <span>READ FULL STATEMENT</span>
                     <ChevronRight className="size-3.5" />
