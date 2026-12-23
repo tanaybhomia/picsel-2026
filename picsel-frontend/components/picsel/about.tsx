@@ -120,18 +120,6 @@ export function About() {
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow tracking-wide leading-tight">
             ABOUT PICSEL
           </h2>
-          <p className="mt-3 text-white/85 font-sans text-sm sm:text-base leading-relaxed">
-            Our vision is to turn student curiosity into prototypes that solve
-            real problems, push technical boundaries, and make room for ideas
-            not yet explored.
-          </p>
-          <p className="mt-1.5 text-white/75 font-sans text-xs sm:text-sm leading-relaxed">
-            Presented by{" "}
-            <span className="text-white font-semibold">VESIT-MCA</span> in joint
-            venture with the{" "}
-            <span className="text-[#ffaa4c] font-semibold">SPICE</span> student
-            enhancement committee.
-          </p>
         </div>
 
         {/* Narrative & Crafting Table Grid (equal height top & bottom aligned) */}

@@ -69,10 +69,6 @@ export function ProblemStatements({
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow tracking-wide leading-tight">
             PROBLEM STATEMENTS
           </h2>
-          <p className="mt-2 text-white/85 font-sans text-sm sm:text-base leading-relaxed">
-            Choose your proving ground. Build practical utilities in the Overworld, withstand the heat of the Nether,
-            or pierce the veil of the unknown in The End.
-          </p>
         </div>
 
         {/* 3 Dimension Navigation Tabs */}

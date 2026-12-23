@@ -135,13 +135,6 @@ export function Prizes() {
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow tracking-wide leading-tight">
             PRIZE POOL &amp; BOUNTIES
           </h2>
-          <p className="mt-2 text-white/85 font-sans text-sm sm:text-base leading-relaxed">
-            {phase === 'revealed'
-              ? 'Diamonds extracted! Inspect the podium vault and dimensional guild bounties below.'
-              : phase === 'popping'
-                ? 'Ore shattered! Diamonds dropping from the vault...'
-                : 'Strike the Deepslate Diamond Ore with your pickaxe to shatter the vault and unlock the prize pool.'}
-          </p>
         </header>
 
         <AnimatePresence mode="wait">

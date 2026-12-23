@@ -7,12 +7,9 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
-  Feather,
   Heart,
   Home,
-  Images,
   Sparkles,
-  Users,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -77,14 +74,14 @@ const VILLAGE_TEAMS: VillageHouse[] = [
   {
     id: "marketing-publicity",
     kind: "team",
-    houseName: "Marketing & Publicity",
-    teamName: "Marketing & Publicity",
+    houseName: "Marketing & Social Media",
+    teamName: "Marketing & Social Media",
     roleTag: "Publicity House",
     accent: "#ff8a4c",
     summary:
-      "Driving campus outreach, announcements, social campaigns, and builder onboarding.",
-    lead: { name: "Shruti Mohanan", role: "Team Lead · Vice President" },
-    members: ["Publicity Crew #1", "Publicity Crew #2", "Publicity Crew #3"],
+      "Driving campus outreach, announcements, social media campaigns, and builder onboarding.",
+    lead: { name: "Rushikesh", role: "Team Lead · Editor" },
+    members: ["Marketing Crew #1", "Marketing Crew #2", "Marketing Crew #3"],
     box: { left: "22%", top: "14%", width: "16%", height: "25%" },
     lights: [
       { left: "56%", top: "66%", size: "w-20 h-16", color: "#ff9e5e" },
@@ -149,13 +146,13 @@ const VILLAGE_TEAMS: VillageHouse[] = [
   {
     id: "sponsorship-outreach",
     kind: "team",
-    houseName: "Sponsorship & Outreach",
-    teamName: "Sponsorship & Outreach",
+    houseName: "Sponsors & Outreach",
+    teamName: "Sponsors & Outreach",
     roleTag: "Guild Tower",
     accent: "#d670ff",
     summary:
       "Partnering with tech sponsors, industry mentors, and external developer communities.",
-    lead: { name: "Rushikesh", role: "Team Lead · Editor" },
+    lead: { name: "Shruti Mohanan", role: "Team Head · Vice President" },
     members: ["Outreach Crew #1", "Outreach Crew #2", "Outreach Crew #3"],
     box: { left: "74%", top: "24%", width: "15%", height: "47%" },
     lights: [
@@ -166,60 +163,88 @@ const VILLAGE_TEAMS: VillageHouse[] = [
   },
 ];
 
-const GALLERY_FRAMES = [
+interface GalleryFrame {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  category: "preparation" | "event";
+  tag: string;
+  accent: string;
+}
+
+const GALLERY_FRAMES: GalleryFrame[] = [
   {
     src: assetPath("/picsel/clean-hub-portals.jpg"),
-    alt: "PICSEL Portal Sanctuary with Overworld, Nether, and The End gateways",
-    title: "The Portal Sanctuary",
-    tag: "Spawn Hub",
+    alt: "PICSEL preparation — world-building and theme blueprints",
+    title: "World Blueprints",
+    caption: "Preparation slot #1 · Drop behind-the-scenes planning & blueprint photos here.",
+    category: "preparation",
+    tag: "PREPARATION",
+    accent: "#a5ed75",
   },
   {
     src: assetPath("/picsel/clean-overworld.jpg"),
-    alt: "PICSEL World 1 — Overworld Cherry Blossom Grove with Sniffers",
-    title: "World 1 · Cherry Overworld",
-    tag: "Dimension I",
-  },
-  {
-    src: assetPath("/picsel/clean-nether.jpg"),
-    alt: "PICSEL World 2 — The Nether fortress, lava lake, and portal terrace",
-    title: "World 2 · Nether Crucible",
-    tag: "Dimension II",
-  },
-  {
-    src: assetPath("/picsel/clean-the-end.jpg"),
-    alt: "PICSEL World 3 — The End obsidian pillars and Ender Dragon",
-    title: "World 3 · The End Void",
-    tag: "Dimension III",
-  },
-  {
-    src: assetPath("/picsel/scene-beach.jpg"),
-    alt: "Minecraft Sunset Beach campfire and wooden shore outpost",
-    title: "Sunset Campfire Coast",
-    tag: "4K Biome",
+    alt: "PICSEL preparation — SPICE council sync and problem track curation",
+    title: "Council Strategy",
+    caption: "Preparation slot #2 · Drop council meetings, dry runs & track setup shots here.",
+    category: "preparation",
+    tag: "PREPARATION",
+    accent: "#a5ed75",
   },
   {
     src: assetPath("/picsel/scene-fireplace.jpg"),
-    alt: "Cozy stone hearth fireplace with sleeping Minecraft fox",
-    title: "Guild Hearth & Library",
-    tag: "4K Biome",
-  },
-  {
-    src: assetPath("/picsel/scene-mangrove.jpg"),
-    alt: "Misty Mangrove Swamp lit by glowing violet froglights",
-    title: "Froglight Mangrove Swamp",
-    tag: "4K Biome",
-  },
-  {
-    src: assetPath("/picsel/scene-ocean.jpg"),
-    alt: "Sunlit Warm Ocean coral reef biome",
-    title: "Warm Ocean Coral Reef",
-    tag: "4K Biome",
+    alt: "PICSEL preparation — stage backdrops, kits, and goodies crafting",
+    title: "Loot & Stage Craft",
+    caption: "Preparation slot #3 · Drop swag packing, posters & stage craft photos here.",
+    category: "preparation",
+    tag: "PREPARATION",
+    accent: "#a5ed75",
   },
   {
     src: assetPath("/picsel/scene-snow.jpg"),
-    alt: "Starlit snowy spruce hills with warm lanterns and signpost",
-    title: "Starlit Snowy Foothills",
-    tag: "4K Biome",
+    alt: "PICSEL preparation — VESIT campus setup and technical checks",
+    title: "Campus Prep Night",
+    caption: "Preparation slot #4 · Drop venue setup, redstone wiring & rehearsal snapshots here.",
+    category: "preparation",
+    tag: "PREPARATION",
+    accent: "#a5ed75",
+  },
+  {
+    src: assetPath("/picsel/clean-nether.jpg"),
+    alt: "PICSEL event day — opening ceremony and problem release",
+    title: "Opening Ceremony",
+    caption: "Event slot #1 · Live snapshots from the November 2026 opening spawn ceremony.",
+    category: "event",
+    tag: "EVENT DAY",
+    accent: "#ffdd59",
+  },
+  {
+    src: assetPath("/picsel/scene-mangrove.jpg"),
+    alt: "PICSEL event day — 24-hour coding sprint across squads",
+    title: "24H Build Sprint",
+    caption: "Event slot #2 · Builders locked in across the three worlds during sprint hours.",
+    category: "event",
+    tag: "EVENT DAY",
+    accent: "#ffdd59",
+  },
+  {
+    src: assetPath("/picsel/scene-beach.jpg"),
+    alt: "PICSEL event day — midnight mentor check-ins and campfire debug",
+    title: "Mentor Rounds",
+    caption: "Event slot #3 · Late-night judging feedback, coffee runs & team collaborations.",
+    category: "event",
+    tag: "EVENT DAY",
+    accent: "#ffdd59",
+  },
+  {
+    src: assetPath("/picsel/clean-the-end.jpg"),
+    alt: "PICSEL event day — final pitches, demos, and victory podium",
+    title: "Demos & Podium",
+    caption: "Event slot #4 · Grand finale pitches and winning squads taking the diamond crown.",
+    category: "event",
+    tag: "EVENT DAY",
+    accent: "#ffdd59",
   },
 ];
 
@@ -371,122 +396,282 @@ interface AdventureCalloutProps {
   onOpenRegister: () => void;
 }
 
+function PixelWhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-5 shrink-0">
+      <rect x="3" y="2" width="10" height="10" rx="1" fill="#25d366" stroke="#0b3d1e" strokeWidth="1.2" />
+      <path d="M4 12 L2 14.5 L6.5 12 Z" fill="#25d366" stroke="#0b3d1e" strokeWidth="1" />
+      <path d="M5.5 5.5 h1.5 v2 h2 v-1 h1.5 v3 h-3 l-2 -2 z" fill="#ffffff" />
+    </svg>
+  );
+}
+
 export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
-  const [beaconLit, setBeaconLit] = useState(false);
+  const [beamMode, setBeamMode] = useState<"idle" | "register" | "whatsapp">("idle");
+  const [whatsappPendingNotice, setWhatsappPendingNotice] = useState(false);
+
+  const beamColor = beamMode === "whatsapp" ? "#25d366" : "#4dedf4";
+  const beamGlow =
+    beamMode === "whatsapp"
+      ? "rgba(37, 211, 102, 0.35)"
+      : "rgba(77, 237, 244, 0.32)";
 
   return (
     <section
       id="register"
-      className="relative flex-1 flex flex-col justify-center overflow-hidden border-y border-white/15 bg-[#1b2922] py-20 sm:py-24"
+      className="relative flex flex-1 flex-col justify-start overflow-hidden border-t border-white/15 bg-[#131d29] pt-[124px] pb-8 sm:pt-[134px] sm:pb-10"
     >
-      <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-25" />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8">
-        {/* Left: Beacon Pedestal Registration CTA */}
-        <div className="relative rounded-2xl border-2 border-[#4dedf4]/40 bg-[#15202b]/85 p-6 shadow-2xl sm:p-8 overflow-hidden">
-          {/* Animated Beacon Beam */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute right-8 top-0 bottom-0 w-10 -skew-x-6 transition-opacity duration-500 ${
-              beaconLit ? "opacity-65" : "opacity-20"
-            }`}
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(77,237,244,0.85) 0%, rgba(77,237,244,0.12) 100%)",
-              filter: "blur(6px)",
-            }}
-          />
+      <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-35" />
 
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#a7e875]">
-            Activate the spawn beacon
-          </p>
-          <h2 className="mt-4 font-pixel text-xl leading-relaxed text-white sm:text-3xl">
-            Build something that matters.
-          </h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-white/75">
-            Power up the PICSEL beacon, lock in your squad, and get ready for 24
-            hours of building across three worlds. Official registration details
-            will be shared as soon as sign-ups open.
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onMouseEnter={() => setBeaconLit(true)}
-              onMouseLeave={() => setBeaconLit(false)}
-              onFocus={() => setBeaconLit(true)}
-              onBlur={() => setBeaconLit(false)}
-              onClick={() => {
-                sound.playLevelUp();
-                onOpenRegister();
-              }}
-              className="mc-btn-wood inline-flex items-center justify-center gap-2.5 rounded px-7 py-3.5 font-pixel text-xs uppercase tracking-wider cursor-pointer shadow-[0_0_24px_rgba(77,237,244,0.25)]"
-            >
-              <Sparkles aria-hidden="true" className="size-4 text-[#4dedf4]" />
-              <span>Activate Beacon · Register</span>
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </button>
-
-            {/* Mini Pixel Beacon Block */}
-            <div
-              aria-hidden="true"
-              className="hidden items-center gap-2 rounded border border-[#4dedf4]/30 bg-[#0b1922] px-3 py-2 sm:inline-flex"
-            >
-              <span className="size-4 rounded-sm border border-[#9ef6fa] bg-[#4dedf4] shadow-[0_0_10px_#4dedf4]" />
-              <span className="font-mono text-[10px] text-[#9ef6fa]">
-                {beaconLit ? "BEACON CHARGED!" : "STATUS: READY"}
-              </span>
-            </div>
-          </div>
-          {!REGISTRATION_URL && (
-            <p className="mt-3 text-xs text-white/45">
-              Official registration link coming soon.
-            </p>
-          )}
-        </div>
-
-        {/* Right: Guild Banner — Join Group */}
-        <div className="rounded-2xl border-2 border-[#ffdd59]/25 bg-black/45 p-6 shadow-xl sm:p-7">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded border border-[#ffdd59]/40 bg-[#ffdd59]/10">
-              <Users aria-hidden="true" className="size-5 text-[#ffdd59]" />
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center px-4 sm:px-6 lg:px-8">
+        {/* Consistent Section Header sitting cleanly above the beacon sky beam */}
+        <header className="relative z-20 mx-auto mb-6 sm:mb-8 max-w-2xl text-center">
+          <div className="mb-2 inline-flex items-center gap-2 rounded border border-white/25 bg-[#101826]/90 px-3.5 py-1 backdrop-blur-sm">
+            <Sparkles className="size-3.5 text-[#4dedf4]" />
+            <span className="font-pixel text-[11px] uppercase tracking-widest text-[#4dedf4]">
+              SECTOR 08 · SPAWN BEACON &amp; GUILD
             </span>
-            <div>
-              <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-[#ffdd59]">
-                Guild Banner
-              </span>
-              <h3 className="font-pixel text-xs text-white">
-                Find your party · Join group
-              </h3>
-            </div>
           </div>
-          <p className="text-xs leading-6 text-white/70">
-            Join the PICSEL adventurer community for team-finding, event
-            updates, and the official Discord / WhatsApp invite once published.
-          </p>
-          {COMMUNITY_URL ? (
-            <a
-              href={COMMUNITY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="mc-btn-stone mt-5 inline-flex items-center gap-2 rounded px-4 py-2.5 font-pixel text-[10px] uppercase tracking-wider"
-            >
-              Join group
-              <ArrowRight aria-hidden="true" className="size-3.5" />
-            </a>
-          ) : (
-            <>
+          <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow-thick tracking-wide leading-tight">
+            ENTER THE REALM
+          </h2>
+        </header>
+
+        {/* Symmetrical 3-Part Layout: Register Card · Center Beacon Altar · WhatsApp Guild Card */}
+        <div className="my-auto grid w-full max-w-7xl items-stretch gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-16 xl:gap-20">
+          {/* LEFT CARD: Hackathon Registration */}
+          <div
+            onMouseEnter={() => setBeamMode("register")}
+            onMouseLeave={() => setBeamMode("idle")}
+            className="flex flex-col justify-between rounded-xl mc-panel border-2 border-[#4dedf4]/55 bg-[#101a28]/92 p-6 shadow-2xl backdrop-blur-md transition-colors hover:border-[#4dedf4] sm:p-7"
+          >
+            <div>
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 rounded border border-[#4dedf4]/40 bg-[#4dedf4]/12 px-2.5 py-1 font-pixel text-[9px] tracking-wider text-[#4dedf4]">
+                  TEAM REGISTRATION
+                </span>
+                <span className="rounded border border-white/20 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#a5ed75]">
+                  {REGISTRATION_URL ? "PORTAL LIVE" : "BEACON READY"}
+                </span>
+              </div>
+
+              <h3 className="font-pixel text-base sm:text-lg leading-snug text-white mc-text-shadow">
+                Register Your Squad
+              </h3>
+              <p className="mt-2.5 font-sans text-sm leading-relaxed text-white/80">
+                Claim your server slot for 24 hours of building across the Overworld, Nether, and The End.
+              </p>
+
+              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 font-sans text-xs sm:text-sm text-white/85">
+                <li className="flex items-center gap-2">
+                  <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
+                  <span>Team Size: 2 to 4 Builders</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
+                  <span>Zero Entry Fee · Meals &amp; Wi-Fi Included</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="font-pixel text-[10px] text-[#4dedf4]">◆</span>
+                  <span>Venue: VESIT Campus, Chembur, Mumbai</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-6 border-t border-white/10 pt-4">
               <button
                 type="button"
-                disabled
-                className="mc-btn-stone mt-5 inline-flex cursor-not-allowed items-center gap-2 rounded px-4 py-2.5 font-pixel text-[10px] uppercase tracking-wider opacity-60"
+                onFocus={() => setBeamMode("register")}
+                onBlur={() => setBeamMode("idle")}
+                onClick={() => {
+                  sound.playLevelUp();
+                  onOpenRegister();
+                }}
+                className="mc-btn-wood inline-flex w-full items-center justify-center gap-2 rounded px-5 py-3 font-pixel text-xs uppercase tracking-wider"
               >
-                Join group · invite soon
+                <Sparkles aria-hidden="true" className="size-4 text-[#4dedf4]" />
+                <span>Register Squad</span>
+                <ArrowRight aria-hidden="true" className="size-4" />
               </button>
-              <p className="mt-2 text-[11px] text-white/45">
-                The official community link has not been published yet.
+              {!REGISTRATION_URL && (
+                <p className="mt-2 text-center font-mono text-[10px] text-white/55">
+                  Official sign-up portal drops soon · click to preview notice
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* CENTER ALTAR: Interactive Minecraft Beacon + Seamless Upward Sky Beam */}
+          <div className="relative z-10 flex flex-col items-center justify-center px-2 py-2 sm:px-4">
+            <button
+              type="button"
+              onClick={() => {
+                sound.playXpOrb();
+                setBeamMode((prev) =>
+                  prev === "register"
+                    ? "whatsapp"
+                    : prev === "whatsapp"
+                      ? "idle"
+                      : "register",
+                );
+              }}
+              aria-label="Toggle Spawn Beacon beam mode"
+              className="relative flex flex-col items-center rounded-2xl p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4dedf4]"
+            >
+              {/* Soft Atmospheric Halo Centered Behind Pyramid */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-4 rounded-full blur-2xl transition-colors duration-300"
+                style={{ backgroundColor: beamGlow }}
+              />
+
+              {/* Exact-Ratio Altar Wrapper so the repeating pixel beam joins seamlessly inside the glass rim */}
+              <div className="relative w-44 sm:w-48 aspect-[450/326]">
+                {/* Ambient Vertical Glow Column Rising Strictly Upward From Glass Mouth */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[95.5%] left-1/2 -translate-x-1/2 h-[90vh] w-[36%] blur-xl transition-all duration-300"
+                  style={{
+                    background: `linear-gradient(0deg, ${beamColor}bb 0%, ${beamColor}44 55%, transparent 100%)`,
+                    opacity: beamMode === "idle" ? 0.45 : 0.85,
+                  }}
+                />
+                {/* Pixel-Matched Minecraft Beacon Beam Texture Continuing Seamlessly Upward */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[95.5%] left-1/2 -translate-x-1/2 h-[90vh] transition-all duration-300"
+                  style={{
+                    width: "16.444%",
+                    backgroundImage: `url(${assetPath("/picsel/beacon-beam-tile.png")})`,
+                    backgroundRepeat: "repeat-y",
+                    backgroundPosition: "center bottom",
+                    backgroundSize: "100% auto",
+                    imageRendering: "pixelated",
+                    filter:
+                      beamMode === "whatsapp"
+                        ? "hue-rotate(-52deg) saturate(1.45) brightness(1.06)"
+                        : undefined,
+                    maskImage:
+                      "linear-gradient(to top, #000 0%, #000 58%, rgba(0,0,0,0.4) 88%, rgba(0,0,0,0.12) 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to top, #000 0%, #000 58%, rgba(0,0,0,0.4) 88%, rgba(0,0,0,0.12) 100%)",
+                  }}
+                />
+
+                {/* Cropped Multi-Type Beacon Pyramid Base */}
+                <img
+                  src={assetPath("/picsel/beacon-altar-v2.png")}
+                  alt="Minecraft Spawn Beacon pyramid"
+                  draggable={false}
+                  className="relative z-10 h-full w-full object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.82)] [image-rendering:pixelated] select-none transition-all duration-300"
+                  style={
+                    beamMode === "whatsapp"
+                      ? { filter: "drop-shadow(0 0 18px rgba(37,211,102,0.42))" }
+                      : undefined
+                  }
+                />
+              </div>
+
+              <span
+                className="relative z-20 mt-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded border bg-[#0e1522]/95 px-3 py-1 font-mono text-[10px] uppercase tracking-wider shadow-lg"
+                style={{ borderColor: `${beamColor}66`, color: beamColor }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-2 rounded-full"
+                  style={{ backgroundColor: beamColor }}
+                />
+                {beamMode === "whatsapp"
+                  ? "BEACON: GUILD"
+                  : beamMode === "register"
+                    ? "BEACON: PORTAL"
+                    : "CLICK BEACON"}
+              </span>
+            </button>
+          </div>
+
+          {/* RIGHT CARD: Official WhatsApp Community Group */}
+          <div
+            onMouseEnter={() => setBeamMode("whatsapp")}
+            onMouseLeave={() => setBeamMode("idle")}
+            className="flex flex-col justify-between rounded-xl mc-panel border-2 border-[#25d366]/55 bg-[#0f1d18]/92 p-6 shadow-2xl backdrop-blur-md transition-colors hover:border-[#25d366] sm:p-7"
+          >
+            <div>
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 rounded border border-[#25d366]/45 bg-[#25d366]/15 px-2.5 py-1 font-pixel text-[9px] tracking-wider text-[#55ff55]">
+                  <PixelWhatsAppIcon />
+                  WHATSAPP GUILD
+                </span>
+                <span className="rounded border border-white/20 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#ffdd59]">
+                  OFFICIAL CHAT
+                </span>
+              </div>
+
+              <h3 className="font-pixel text-base sm:text-lg leading-snug text-white mc-text-shadow">
+                Join the WhatsApp Group
+              </h3>
+              <p className="mt-2.5 font-sans text-sm leading-relaxed text-white/80">
+                Connect directly with fellow builders, find teammates, and get instant event updates from SPICE organizers.
               </p>
-            </>
-          )}
+
+              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 font-sans text-xs sm:text-sm text-white/85">
+                <li className="flex items-center gap-2">
+                  <span className="font-pixel text-[10px] text-[#25d366]">◆</span>
+                  <span>Find Teammates &amp; Form Your Party</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="font-pixel text-[10px] text-[#25d366]">◆</span>
+                  <span>Live Problem Statement &amp; Date Drops</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="font-pixel text-[10px] text-[#25d366]">◆</span>
+                  <span>Direct Organizer &amp; Mentor Broadcasts</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-6 border-t border-white/10 pt-4">
+              {COMMUNITY_URL ? (
+                <a
+                  href={COMMUNITY_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  onFocus={() => setBeamMode("whatsapp")}
+                  onBlur={() => setBeamMode("idle")}
+                  onClick={() => sound.playLevelUp()}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded border-2 border-[#0e4220] bg-gradient-to-b from-[#25d366] to-[#179b47] px-5 py-3 font-pixel text-xs uppercase tracking-wider text-white shadow-[inset_2px_2px_0_rgba(255,255,255,0.35),inset_-2px_-2px_0_rgba(0,0,0,0.35),0_4px_0_#0e4220] transition-all hover:brightness-110 active:translate-y-0.5"
+                >
+                  <PixelWhatsAppIcon />
+                  <span>Join WhatsApp Group</span>
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onFocus={() => setBeamMode("whatsapp")}
+                  onBlur={() => setBeamMode("idle")}
+                  onClick={() => {
+                    sound.playClick();
+                    setBeamMode("whatsapp");
+                    setWhatsappPendingNotice((prev) => !prev);
+                  }}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded border-2 border-[#0e4220] bg-gradient-to-b from-[#25d366] to-[#179b47] px-5 py-3 font-pixel text-xs uppercase tracking-wider text-white shadow-[inset_2px_2px_0_rgba(255,255,255,0.35),inset_-2px_-2px_0_rgba(0,0,0,0.35),0_4px_0_#0e4220] transition-all hover:brightness-110 active:translate-y-0.5"
+                >
+                  <PixelWhatsAppIcon />
+                  <span>Join WhatsApp Group</span>
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </button>
+              )}
+
+              <p className="mt-2 text-center font-mono text-[10px] text-white/55">
+                {COMMUNITY_URL
+                  ? "Opens official PICSEL WhatsApp invite"
+                  : whatsappPendingNotice
+                    ? "Invite link drops soon — register squad above to stay in the loop!"
+                    : "WhatsApp group invite opening with registrations"}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -905,66 +1090,178 @@ export function MeetTheTeam() {
 }
 
 export function EventGallery() {
+  const [filter, setFilter] = useState<"all" | "preparation" | "event">("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const visibleFrames =
+    filter === "all"
+      ? GALLERY_FRAMES
+      : GALLERY_FRAMES.filter((frame) => frame.category === filter);
   const activePhoto =
-    lightboxIndex !== null ? GALLERY_FRAMES[lightboxIndex] : null;
+    lightboxIndex !== null ? visibleFrames[lightboxIndex] ?? null : null;
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setLightboxIndex(null);
+      } else if (event.key === "ArrowRight") {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % visibleFrames.length,
+        );
+      } else if (event.key === "ArrowLeft") {
+        setLightboxIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + visibleFrames.length) % visibleFrames.length,
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIndex, visibleFrames.length]);
+
+  const filterTabs: Array<{
+    id: "all" | "preparation" | "event";
+    label: string;
+    count: number;
+  }> = [
+    { id: "all", label: "ALL WALL FRAMES", count: GALLERY_FRAMES.length },
+    {
+      id: "preparation",
+      label: "PREPARATION",
+      count: GALLERY_FRAMES.filter((f) => f.category === "preparation").length,
+    },
+    {
+      id: "event",
+      label: "EVENT DAY",
+      count: GALLERY_FRAMES.filter((f) => f.category === "event").length,
+    },
+  ];
 
   return (
     <section
       id="gallery"
-      className="relative flex-1 flex flex-col justify-center border-t border-white/15 bg-[#1c2638] py-20 sm:py-24"
+      className="relative flex min-h-[100svh] flex-1 flex-col justify-between overflow-hidden border-t border-[#4b2d14] bg-[#22160c] px-4 pt-[92px] pb-7 sm:px-8 sm:pt-[104px] sm:pb-9"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <header className="mx-auto mb-12 max-w-2xl text-center">
-          <Images
-            aria-hidden="true"
-            className="mx-auto size-5 text-[#ffdd59]"
-          />
-          <h2 className="mt-4 font-pixel text-xl leading-relaxed text-white sm:text-2xl">
-            GALLERY
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-white/65">
-            Framed artwork from the three worlds of PICSEL. Event-day snapshots
-            arrive in November 2026.
-          </p>
-        </header>
+      {/* Full-Section Cozy Minecraft House Interior Wall */}
+      <Image
+        src={assetPath("/picsel/gallery-house-wall.jpg")}
+        alt="Minecraft oak-plank interior gallery wall with hanging warm lanterns"
+        fill
+        sizes="100vw"
+        className="pointer-events-none select-none object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/15 to-black/75"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_48%,rgba(12,7,3,0.68)_100%)]"
+      />
+      <DimensionParticles dimension="hub" className="opacity-65" />
 
-        {/* Minecraft Oak Item-Frame Grid */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {GALLERY_FRAMES.map((photo, index) => (
+      {/* Consistent Top Wall Header + Prep/Event Filter */}
+      <header className="relative z-10 mx-auto w-full max-w-5xl text-center">
+        <h2 className="font-pixel text-xl leading-relaxed text-white drop-shadow-[0_3px_0_rgba(0,0,0,0.92)] sm:text-2xl">
+          HACKATHON GALLERY
+        </h2>
+
+        <div
+          role="tablist"
+          aria-label="Filter gallery frames"
+          className="mt-3.5 inline-flex flex-wrap items-center justify-center gap-2"
+        >
+          {filterTabs.map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  sound.playClick();
+                  setFilter(tab.id);
+                  setLightboxIndex(null);
+                }}
+                className={`rounded border px-3 py-1.5 font-pixel text-[9px] tracking-wider transition-colors cursor-pointer backdrop-blur-sm ${
+                  active
+                    ? "border-[#ffdd59] bg-[#3b220c]/95 text-[#ffdd59] shadow-[0_3px_0_#1e1005]"
+                    : "border-white/25 bg-black/65 text-white/80 hover:border-white/50 hover:text-white"
+                }`}
+              >
+                {tab.label} ({tab.count})
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* Mounted Oak-Framed Paintings Directly on the House Wall */}
+      <div className="relative z-10 mx-auto my-auto w-full max-w-5xl py-3">
+        <div
+          className={`grid gap-4 sm:gap-5 ${
+            visibleFrames.length <= 4
+              ? "grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
+          {visibleFrames.map((photo, index) => (
             <button
-              key={photo.src}
+              key={photo.title}
               type="button"
               onClick={() => {
                 sound.playClick();
                 setLightboxIndex(index);
               }}
-              className="group relative overflow-hidden rounded-xl border-4 border-[#5a391b] bg-[#8f5d32] p-2.5 text-left shadow-[inset_2px_2px_0_#b9834d,0_12px_28px_rgba(0,0,0,0.6)] transition-colors hover:border-[#ffdd59]/80 cursor-pointer"
+              className="group relative flex flex-col text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ffdd59]"
             >
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded border-2 border-[#3a220e] bg-[#0b0d13]">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <span className="absolute left-2.5 top-2.5 rounded border border-white/20 bg-black/75 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#ffdd59]">
-                  {photo.tag}
-                </span>
-                <span className="absolute bottom-2.5 left-3 right-3 font-pixel text-[10px] text-white drop-shadow">
-                  {photo.title}
-                </span>
+              {/* Hanging wall nail pin */}
+              <span
+                aria-hidden="true"
+                className="mx-auto -mb-1 h-2 w-2.5 rounded-t-xs border border-[#2a1708] bg-[#d6c29d] shadow"
+              />
+
+              {/* Authentic Chunky Minecraft Oak Painting Frame */}
+              <div className="w-full rounded-md border-[5px] border-[#533015] bg-[#8f5c30] p-1.5 shadow-[inset_2px_2px_0_#be874e,inset_-2px_-2px_0_#3a200b,0_16px_26px_rgba(0,0,0,0.78)] transition-colors group-hover:border-[#ffdd59]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-2 border-[#341c09] bg-[#0b0d13]">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 240px"
+                    className="object-cover"
+                  />
+                </div>
+
+                {/* Engraved Oak Plaque Below Artwork (Zero Overlap on Photo) */}
+                <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xs bg-[#2c190a]/90 px-2 py-1 border border-[#4a2b12]">
+                  <span className="truncate font-pixel text-[8px] sm:text-[9px] text-white">
+                    {photo.title}
+                  </span>
+                  <span
+                    className="shrink-0 font-mono text-[8px] font-semibold uppercase tracking-wider"
+                    style={{ color: photo.accent }}
+                  >
+                    {photo.category === "preparation" ? "PREP" : "EVENT"}
+                  </span>
+                </div>
               </div>
             </button>
           ))}
         </div>
       </div>
 
+      {/* Floor Legend Hint */}
+      <p className="relative z-10 mx-auto text-center font-mono text-[10px] tracking-wider text-white/65 drop-shadow">
+        CLICK ANY OAK PAINTING TO INSPECT · SWAP PREVIEW SLOTS WITH REAL EVENT
+        PHOTOS WHEN NOVEMBER 2026 ARRIVES
+      </p>
+
       {/* Lightbox Modal */}
       <AnimatePresence>
-        {activePhoto && (
+        {activePhoto && lightboxIndex !== null && (
           <div
             className="fixed inset-0 z-[130] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
             onMouseDown={(event) => {
@@ -982,26 +1279,75 @@ export function EventGallery() {
             >
               <button
                 type="button"
-                onClick={() => setLightboxIndex(null)}
+                onClick={() => {
+                  sound.playClick();
+                  setLightboxIndex(null);
+                }}
                 aria-label="Close gallery preview"
                 className="absolute right-4 top-4 z-10 rounded border border-white/25 bg-black/80 p-2 text-white/80 hover:text-white cursor-pointer"
               >
                 <X className="size-4" />
               </button>
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-black">
+
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border-2 border-[#3b230f] bg-black">
                 <Image
                   src={activePhoto.src}
                   alt={activePhoto.alt}
                   fill
                   className="object-contain"
                 />
+
+                {visibleFrames.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sound.playClick();
+                        setLightboxIndex(
+                          (lightboxIndex - 1 + visibleFrames.length) %
+                            visibleFrames.length,
+                        );
+                      }}
+                      aria-label="Previous gallery painting"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded border border-white/25 bg-black/75 p-2 text-white/85 hover:border-[#ffdd59] hover:text-[#ffdd59] cursor-pointer"
+                    >
+                      <ChevronLeft className="size-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sound.playClick();
+                        setLightboxIndex(
+                          (lightboxIndex + 1) % visibleFrames.length,
+                        );
+                      }}
+                      aria-label="Next gallery painting"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded border border-white/25 bg-black/75 p-2 text-white/85 hover:border-[#ffdd59] hover:text-[#ffdd59] cursor-pointer"
+                    >
+                      <ChevronRight className="size-5" />
+                    </button>
+                  </>
+                )}
               </div>
-              <div className="mt-3 flex items-center justify-between px-1">
-                <span className="font-pixel text-xs text-[#ffdd59]">
-                  {activePhoto.title}
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-white/55">
-                  {activePhoto.tag}
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+                <div>
+                  <span className="font-pixel text-xs text-[#ffdd59]">
+                    {activePhoto.title}
+                  </span>
+                  <p className="mt-1 text-xs text-white/70">
+                    {activePhoto.caption}
+                  </p>
+                </div>
+                <span
+                  className="rounded border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                  style={{
+                    color: activePhoto.accent,
+                    borderColor: `${activePhoto.accent}55`,
+                    backgroundColor: "rgba(0,0,0,0.45)",
+                  }}
+                >
+                  {activePhoto.tag} · {lightboxIndex + 1}/{visibleFrames.length}
                 </span>
               </div>
             </motion.div>
@@ -1043,19 +1389,9 @@ export function WallOfLove() {
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="mb-4 inline-flex items-center gap-2 rounded border border-[#ffdd59]/35 bg-black/55 px-3.5 py-1.5">
-            <Feather aria-hidden="true" className="size-4 text-[#ffdd59]" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#ffdd59]">
-              The Quill Archive · Wall of Love
-            </span>
-          </span>
           <h2 className="font-pixel text-xl leading-relaxed text-white sm:text-3xl">
             SPECIAL THANKS &amp; WALL OF LOVE
           </h2>
-          <p className="mt-4 text-sm leading-7 text-white/70">
-            Open a Book &amp; Quill on the library lecterns to read special
-            sponsor thank-yous and notes from the PICSEL community.
-          </p>
         </header>
 
         {/* Lectern Selector Row */}

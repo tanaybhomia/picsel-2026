@@ -2,7 +2,7 @@
 
 import { ArrowUp, Heart, Sparkles } from 'lucide-react'
 import React, { useState } from 'react'
-import { NAV_LINKS, SITE_CONFIG } from '@/lib/site'
+import { assetPath, NAV_LINKS, SITE_CONFIG } from '@/lib/site'
 import { sound } from '@/lib/sound'
 import { Picsel3DLogo, SpiceLogo, VesitLogo } from './brand'
 
@@ -28,11 +28,23 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative bg-[#131a26] border-t-4 border-[#1f293b] text-white/85 overflow-hidden">
-      {/* Top Grass Decorative Pixel Border */}
-      <div className="h-2 w-full bg-[#5da433] shadow-[0_2px_8px_rgba(93,164,51,0.5)]" />
+    <footer className="relative bg-[#131a26] text-white/85 overflow-visible">
+      {/* Repeating Minecraft Oak Fence Breaker separating the page from the footer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative -mt-12 h-12 w-full"
+        style={{
+          backgroundImage: `url(${assetPath('/picsel/oak-fence-tile.png')})`,
+          backgroundRepeat: 'repeat-x',
+          backgroundPosition: 'left bottom',
+          backgroundSize: '48px 48px',
+          imageRendering: 'pixelated',
+          filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.72))',
+        }}
+      />
+      <div className="h-1.5 w-full bg-[#3e2813] border-t border-[#5a3b1e] shadow-[0_2px_10px_rgba(0,0,0,0.65)]" />
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-14 pb-12">
         <div className="grid lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Left Column: Branding */}
           <div className="lg:col-span-5 flex flex-col gap-4">

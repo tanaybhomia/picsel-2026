@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   CalendarDays,
   ChevronLeft,
@@ -12,93 +12,98 @@ import {
   Moon,
   Sparkles,
   Trophy,
-} from 'lucide-react'
-import Image from 'next/image'
-import { useEffect, useState } from 'react'
-import { assetPath, TIMELINE_STAGES } from '@/lib/site'
-import { sound } from '@/lib/sound'
-import { EndBlockIcon, GrassBlockIcon, NetherBlockIcon } from './brand'
+} from "lucide-react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { assetPath, TIMELINE_STAGES } from "@/lib/site";
+import { sound } from "@/lib/sound";
+import { EndBlockIcon, GrassBlockIcon, NetherBlockIcon } from "./brand";
 
-const STAGE_ICONS = [Compass, Hammer, Flame, Moon, Sparkles, Trophy]
+const STAGE_ICONS = [Compass, Hammer, Flame, Moon, Sparkles, Trophy];
 
 const CREEPER_NOTES = [
-  'All aboard! Morning check-in at VESIT!',
-  'Sun is high! Start committing!',
-  'Sunset glow—Nether mentor check!',
-  'Midnight speedrun under the moon!',
-  'Day 2 sunrise! Polish your build!',
-  'Noon finale: Present to the Realm!',
-]
+  "All aboard! Morning check-in at VESIT!",
+  "Sun is high! Start committing!",
+  "Sunset glow—Nether mentor check!",
+  "Midnight speedrun under the moon!",
+  "Day 2 sunrise! Polish your build!",
+  "Noon finale: Present to the Realm!",
+];
 
-const TRACK_STATIONS = [8, 24.8, 41.6, 58.4, 75.2, 92]
+const TRACK_STATIONS = [8, 24.8, 41.6, 58.4, 75.2, 92];
 
-type TimeOfDayKey = 'sunrise' | 'noon' | 'sunset' | 'night'
+type TimeOfDayKey = "sunrise" | "noon" | "sunset" | "night";
 
-const TIME_SCENES: Record<TimeOfDayKey, { src: string; alt: string; label: string }> = {
+const TIME_SCENES: Record<
+  TimeOfDayKey,
+  { src: string; alt: string; label: string }
+> = {
   sunrise: {
-    src: assetPath('/picsel/beach-sunrise.jpg'),
-    alt: 'Minecraft sunny morning beach sunrise',
-    label: 'MORNING SUNRISE',
+    src: assetPath("/picsel/beach-sunrise.jpg"),
+    alt: "Minecraft sunny morning beach sunrise",
+    label: "MORNING SUNRISE",
   },
   noon: {
-    src: assetPath('/picsel/beach-noon.jpg'),
-    alt: 'Minecraft bright midday sun over ocean beach',
-    label: 'HIGH NOON · CLEAR SKY',
+    src: assetPath("/picsel/beach-noon.jpg"),
+    alt: "Minecraft bright midday sun over ocean beach",
+    label: "HIGH NOON · CLEAR SKY",
   },
   sunset: {
-    src: assetPath('/picsel/scene-beach.jpg'),
-    alt: 'Minecraft warm golden sunset on the beach',
-    label: 'GOLDEN SUNSET',
+    src: assetPath("/picsel/scene-beach.jpg"),
+    alt: "Minecraft warm golden sunset on the beach",
+    label: "GOLDEN SUNSET",
   },
   night: {
-    src: assetPath('/picsel/beach-night.jpg'),
-    alt: 'Minecraft starry night with glowing moon over beach campfire',
-    label: 'MIDNIGHT · STARLIGHT',
+    src: assetPath("/picsel/beach-night.jpg"),
+    alt: "Minecraft starry night with glowing moon over beach campfire",
+    label: "MIDNIGHT · STARLIGHT",
   },
-}
+};
 
 const PHASE_TIME_OF_DAY: TimeOfDayKey[] = [
-  'sunrise', // Phase 01 · Day 1 · 08:30 AM
-  'noon',    // Phase 02 · Day 1 · 11:00 AM
-  'sunset',  // Phase 03 · Day 1 · 04:30 PM
-  'night',   // Phase 04 · Day 1 · 11:59 PM
-  'sunrise', // Phase 05 · Day 2 · 08:00 AM
-  'noon',    // Phase 06 · Day 2 · 11:30 AM
-]
+  "sunrise", // Phase 01 · Day 1 · 08:30 AM
+  "noon", // Phase 02 · Day 1 · 11:00 AM
+  "sunset", // Phase 03 · Day 1 · 04:30 PM
+  "night", // Phase 04 · Day 1 · 11:59 PM
+  "sunrise", // Phase 05 · Day 2 · 08:00 AM
+  "noon", // Phase 06 · Day 2 · 11:30 AM
+];
 
 const WORLD_THEME: Record<
   string,
   { accent: string; glow: string; bgTint: string }
 > = {
   Overworld: {
-    accent: '#88e33e',
-    glow: 'rgba(136, 227, 62, 0.25)',
-    bgTint: 'rgba(93, 164, 51, 0.22)',
+    accent: "#88e33e",
+    glow: "rgba(136, 227, 62, 0.25)",
+    bgTint: "rgba(93, 164, 51, 0.22)",
   },
   Nether: {
-    accent: '#ff773d',
-    glow: 'rgba(255, 119, 61, 0.28)',
-    bgTint: 'rgba(230, 67, 38, 0.24)',
+    accent: "#ff773d",
+    glow: "rgba(255, 119, 61, 0.28)",
+    bgTint: "rgba(230, 67, 38, 0.24)",
   },
-  'The End': {
-    accent: '#d670ff',
-    glow: 'rgba(214, 112, 255, 0.28)',
-    bgTint: 'rgba(156, 56, 207, 0.24)',
+  "The End": {
+    accent: "#d670ff",
+    glow: "rgba(214, 112, 255, 0.28)",
+    bgTint: "rgba(156, 56, 207, 0.24)",
   },
-}
+};
 
 function splitDayTime(dayStr: string): { dayLabel: string; timeLabel: string } {
-  const parts = dayStr.split('·').map((s) => s.trim())
+  const parts = dayStr.split("·").map((s) => s.trim());
   return {
-    dayLabel: (parts[0] ?? 'Day 1').toUpperCase(),
-    timeLabel: parts[1] ?? '',
-  }
+    dayLabel: (parts[0] ?? "Day 1").toUpperCase(),
+    timeLabel: parts[1] ?? "",
+  };
 }
 
 function WorldBlockBadge({ world }: { world: string }) {
-  if (world === 'Overworld') return <GrassBlockIcon className="size-4 shrink-0" />
-  if (world === 'Nether') return <NetherBlockIcon className="size-4 shrink-0" />
-  return <EndBlockIcon className="size-4 shrink-0" />
+  if (world === "Overworld")
+    return <GrassBlockIcon className="size-4 shrink-0" />;
+  if (world === "Nether")
+    return <NetherBlockIcon className="size-4 shrink-0" />;
+  return <EndBlockIcon className="size-4 shrink-0" />;
 }
 
 /**
@@ -108,8 +113,8 @@ function CreeperInMinecart({
   isMoving,
   reducedMotion,
 }: {
-  isMoving: boolean
-  reducedMotion: boolean | null
+  isMoving: boolean;
+  reducedMotion: boolean | null;
 }) {
   return (
     <motion.div
@@ -120,15 +125,19 @@ function CreeperInMinecart({
             ? { y: [0, -4, 0], rotate: [0, -2, 1.5, 0] }
             : { y: [0, -1.5, 0] }
       }
-      transition={{ duration: isMoving ? 0.34 : 2.6, repeat: Infinity, ease: 'easeInOut' }}
+      transition={{
+        duration: isMoving ? 0.34 : 2.6,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
       className="relative size-26 sm:size-32 select-none"
     >
       <img
-        src={assetPath('/picsel/minecart.png')}
+        src={assetPath("/picsel/minecart.png")}
         alt=""
         aria-hidden="true"
         draggable={false}
-        style={{ imageRendering: 'pixelated' }}
+        style={{ imageRendering: "pixelated" }}
         className="absolute inset-0 z-10 size-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.65)]"
       />
 
@@ -149,70 +158,73 @@ function CreeperInMinecart({
       </svg>
 
       <img
-        src={assetPath('/picsel/minecart-front.png')}
+        src={assetPath("/picsel/minecart-front.png")}
         alt="Minecraft Creeper riding inside a Minecart"
         draggable={false}
-        style={{ imageRendering: 'pixelated' }}
+        style={{ imageRendering: "pixelated" }}
         className="pointer-events-none absolute inset-0 z-30 size-full object-contain"
       />
     </motion.div>
-  )
+  );
 }
 
 export function Timeline() {
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const [isRolling, setIsRolling] = useState(false)
-  const reducedMotion = useReducedMotion()
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isRolling, setIsRolling] = useState(false);
+  const reducedMotion = useReducedMotion();
 
-  const stage = TIMELINE_STAGES[selectedIndex]
-  const timeKey = PHASE_TIME_OF_DAY[selectedIndex] ?? 'sunrise'
-  const activeScene = TIME_SCENES[timeKey]
-  const theme = WORLD_THEME[stage.world] ?? WORLD_THEME.Overworld
-  const StageIcon = STAGE_ICONS[selectedIndex] ?? Compass
-  const cartPercent = TRACK_STATIONS[selectedIndex] ?? 8
-  const atLastStage = selectedIndex === TIMELINE_STAGES.length - 1
-  const { dayLabel, timeLabel } = splitDayTime(stage.day)
+  const stage = TIMELINE_STAGES[selectedIndex];
+  const timeKey = PHASE_TIME_OF_DAY[selectedIndex] ?? "sunrise";
+  const activeScene = TIME_SCENES[timeKey];
+  const theme = WORLD_THEME[stage.world] ?? WORLD_THEME.Overworld;
+  const StageIcon = STAGE_ICONS[selectedIndex] ?? Compass;
+  const cartPercent = TRACK_STATIONS[selectedIndex] ?? 8;
+  const atLastStage = selectedIndex === TIMELINE_STAGES.length - 1;
+  const { dayLabel, timeLabel } = splitDayTime(stage.day);
 
   const triggerStage = (nextIndex: number) => {
-    const clamped = Math.max(0, Math.min(TIMELINE_STAGES.length - 1, nextIndex))
-    if (clamped === selectedIndex) return
+    const clamped = Math.max(
+      0,
+      Math.min(TIMELINE_STAGES.length - 1, nextIndex),
+    );
+    if (clamped === selectedIndex) return;
     if (clamped === TIMELINE_STAGES.length - 1) {
-      sound.playLevelUp()
+      sound.playLevelUp();
     } else {
-      sound.playClick()
+      sound.playClick();
     }
-    setIsRolling(true)
-    setSelectedIndex(clamped)
-  }
+    setIsRolling(true);
+    setSelectedIndex(clamped);
+  };
 
   useEffect(() => {
-    if (!isRolling) return
-    const timer = window.setTimeout(() => setIsRolling(false), 380)
-    return () => window.clearTimeout(timer)
-  }, [isRolling, selectedIndex])
+    if (!isRolling) return;
+    const timer = window.setTimeout(() => setIsRolling(false), 380);
+    return () => window.clearTimeout(timer);
+  }, [isRolling, selectedIndex]);
 
   useEffect(() => {
     const handleStep = (event: Event) => {
-      const dir = (event as CustomEvent<'next' | 'prev'>).detail
+      const dir = (event as CustomEvent<"next" | "prev">).detail;
       setSelectedIndex((prev) => {
         const next =
-          dir === 'next'
+          dir === "next"
             ? Math.min(TIMELINE_STAGES.length - 1, prev + 1)
-            : Math.max(0, prev - 1)
+            : Math.max(0, prev - 1);
         if (next !== prev) {
           if (next === TIMELINE_STAGES.length - 1) {
-            sound.playLevelUp()
+            sound.playLevelUp();
           } else {
-            sound.playClick()
+            sound.playClick();
           }
-          setIsRolling(true)
+          setIsRolling(true);
         }
-        return next
-      })
-    }
-    window.addEventListener('picsel-timeline-step', handleStep)
-    return () => window.removeEventListener('picsel-timeline-step', handleStep)
-  }, [])
+        return next;
+      });
+    };
+    window.addEventListener("picsel-timeline-step", handleStep);
+    return () => window.removeEventListener("picsel-timeline-step", handleStep);
+  }, []);
 
   return (
     <section
@@ -224,8 +236,8 @@ export function Timeline() {
       {/* Smooth Crossfading Sunrise / Noon / Sunset / Moonlit Night Beach Backgrounds */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {(Object.keys(TIME_SCENES) as TimeOfDayKey[]).map((key) => {
-          const scene = TIME_SCENES[key]
-          const isCurrent = key === timeKey
+          const scene = TIME_SCENES[key];
+          const isCurrent = key === timeKey;
           return (
             <Image
               key={key}
@@ -235,10 +247,10 @@ export function Timeline() {
               sizes="100vw"
               loading="eager"
               className={`object-cover object-center transition-opacity duration-700 ease-in-out ${
-                isCurrent ? 'opacity-95' : 'opacity-0'
+                isCurrent ? "opacity-95" : "opacity-0"
               }`}
             />
-          )
+          );
         })}
       </div>
 
@@ -257,9 +269,6 @@ export function Timeline() {
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow-thick tracking-wide leading-tight">
             QUEST TIMELINE
           </h2>
-          <p className="mt-1.5 font-sans text-sm sm:text-base text-white mc-text-shadow">
-            Scroll down or up to move the Creeper along the rails through day and night.
-          </p>
         </header>
 
         {/* Centered Stage Info Card with High-Visibility Date & Time Banner */}
@@ -325,7 +334,7 @@ export function Timeline() {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3.5">
                 <span className="font-mono text-xs font-semibold text-white/80">
                   {atLastStage
-                    ? 'Last stop reached · Scroll down for FAQ'
+                    ? "Last stop reached · Scroll down for FAQ"
                     : `Scroll down -> Phase 0${selectedIndex + 2} (${splitDayTime(TIMELINE_STAGES[selectedIndex + 1].day).timeLabel})`}
                 </span>
 
@@ -365,7 +374,7 @@ export function Timeline() {
           transition={
             reducedMotion
               ? { duration: 0.1 }
-              : { type: 'spring', stiffness: 145, damping: 21 }
+              : { type: "spring", stiffness: 145, damping: 21 }
           }
           className="pointer-events-none absolute -top-21 z-30 flex -translate-x-1/2 flex-col items-center sm:-top-25"
         >
@@ -375,7 +384,10 @@ export function Timeline() {
             </span>
           </div>
 
-          <CreeperInMinecart isMoving={isRolling} reducedMotion={reducedMotion} />
+          <CreeperInMinecart
+            isMoving={isRolling}
+            reducedMotion={reducedMotion}
+          />
         </motion.div>
 
         {/* Continuous Rail Strip with Visible Time & Date per Stop */}
@@ -385,7 +397,7 @@ export function Timeline() {
             className="pointer-events-none absolute inset-x-0 top-2.5 h-7"
             style={{
               backgroundImage:
-                'repeating-linear-gradient(90deg, #6d4822 0px, #6d4822 8px, transparent 8px, transparent 28px)',
+                "repeating-linear-gradient(90deg, #6d4822 0px, #6d4822 8px, transparent 8px, transparent 28px)",
             }}
           />
           <div
@@ -407,10 +419,11 @@ export function Timeline() {
           {/* 6 Station Stops with Day + Time Clearly Displayed */}
           <div className="relative mx-auto grid max-w-[1440px] grid-cols-6 px-1.5 sm:px-6">
             {TIMELINE_STAGES.map((stop, idx) => {
-              const isCurrent = idx === selectedIndex
-              const isVisited = idx <= selectedIndex
-              const stopTheme = WORLD_THEME[stop.world] ?? WORLD_THEME.Overworld
-              const stopDT = splitDayTime(stop.day)
+              const isCurrent = idx === selectedIndex;
+              const isVisited = idx <= selectedIndex;
+              const stopTheme =
+                WORLD_THEME[stop.world] ?? WORLD_THEME.Overworld;
+              const stopDT = splitDayTime(stop.day);
               return (
                 <button
                   key={stop.phase}
@@ -421,24 +434,30 @@ export function Timeline() {
                 >
                   <span
                     className={`mb-2 grid size-4 place-items-center rounded-xs border-2 transition-colors sm:size-5 ${
-                      isCurrent ? 'bg-black' : 'bg-[#171b24]'
+                      isCurrent ? "bg-black" : "bg-[#171b24]"
                     }`}
                     style={{
-                      borderColor: isVisited ? stopTheme.accent : 'rgba(255,255,255,0.32)',
-                      boxShadow: isCurrent ? `0 0 14px ${stopTheme.accent}` : undefined,
+                      borderColor: isVisited
+                        ? stopTheme.accent
+                        : "rgba(255,255,255,0.32)",
+                      boxShadow: isCurrent
+                        ? `0 0 14px ${stopTheme.accent}`
+                        : undefined,
                     }}
                   >
                     <span
                       className="size-1.5 sm:size-2"
                       style={{
-                        backgroundColor: isVisited ? stopTheme.accent : 'rgba(255,255,255,0.28)',
+                        backgroundColor: isVisited
+                          ? stopTheme.accent
+                          : "rgba(255,255,255,0.28)",
                       }}
                     />
                   </span>
 
                   <span
                     className="font-pixel text-[9px] sm:text-[10px] tracking-wider"
-                    style={{ color: isCurrent ? stopTheme.accent : '#ffdd59' }}
+                    style={{ color: isCurrent ? stopTheme.accent : "#ffdd59" }}
                   >
                     {stopDT.timeLabel}
                   </span>
@@ -449,11 +468,11 @@ export function Timeline() {
                     {stop.name}
                   </span>
                 </button>
-              )
+              );
             })}
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

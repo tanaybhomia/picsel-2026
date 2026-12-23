@@ -210,12 +210,6 @@ export function Faq() {
           <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow-thick tracking-wide leading-tight">
             FAQ
           </h2>
-          {!bookOpen && (
-            <p className="mt-2 font-sans text-sm sm:text-base leading-relaxed text-white/90 mc-text-shadow">
-              Open the Knowledge Book to uncover answers to all your questions
-              about PICSEL.
-            </p>
-          )}
         </header>
 
         <AnimatePresence mode="wait">
