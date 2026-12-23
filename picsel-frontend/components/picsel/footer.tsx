@@ -5,6 +5,7 @@ import React, { useState } from 'react'
 import { assetPath, NAV_LINKS, SITE_CONFIG } from '@/lib/site'
 import { sound } from '@/lib/sound'
 import { Picsel3DLogo, SpiceLogo, VesitLogo } from './brand'
+import { scrollToSectionHref, smoothScrollToY } from './section-snap'
 
 const DEATH_MESSAGES = [
   'Steve was slain by a NullPointerException.',
@@ -24,7 +25,7 @@ export function Footer() {
 
   const scrollToTop = () => {
     sound.playClick()
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    smoothScrollToY(0, 680)
   }
 
   return (
@@ -84,9 +85,7 @@ export function Footer() {
                     onClick={(e) => {
                       e.preventDefault()
                       sound.playClick()
-                      const el = document.querySelector(link.href)
-                      const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
-                      target?.scrollIntoView({ behavior: 'smooth' })
+                      scrollToSectionHref(link.href)
                     }}
                     className="text-white/70 hover:text-white transition-colors flex items-center gap-1.5"
                   >

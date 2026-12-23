@@ -2,6 +2,84 @@
 
 import { useEffect, useRef } from "react";
 
+let activeScrollRaf: number | null = null;
+
+/**
+ * Smoothly scrolls the window to `targetTop` using a requestAnimationFrame tween.
+ * Unlike browser-native `behavior: "smooth"`, this animation is never aborted
+ * midway if the user clicks anywhere on the page during settling.
+ */
+export function smoothScrollToY(targetTop: number, durationMs = 540) {
+  if (typeof window === "undefined") return;
+
+  if (activeScrollRaf !== null) {
+    window.cancelAnimationFrame(activeScrollRaf);
+    activeScrollRaf = null;
+  }
+
+  const clampedTop = Math.max(0, Math.round(targetTop));
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const now = Date.now();
+  const effectiveDuration = reducedMotion
+    ? 0
+    : Math.min(820, Math.max(360, durationMs));
+
+  if (clampedTop === 0) {
+    document.documentElement.dataset.sectionSnapLockUntil = String(
+      now + Math.max(120, effectiveDuration + 100),
+    );
+  }
+  document.documentElement.dataset.programmaticScrollUntil = String(
+    now + Math.max(120, effectiveDuration + 80),
+  );
+
+  if (effectiveDuration <= 0 || Math.abs(window.scrollY - clampedTop) <= 1) {
+    window.scrollTo(0, clampedTop);
+    return;
+  }
+
+  const startY = window.scrollY;
+  const delta = clampedTop - startY;
+  const startTime = performance.now();
+
+  const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+  const step = (nowPerf: number) => {
+    const elapsed = nowPerf - startTime;
+    const progress = Math.min(1, elapsed / effectiveDuration);
+    const eased = easeOutCubic(progress);
+    window.scrollTo(0, Math.round(startY + delta * eased));
+
+    if (progress < 1) {
+      activeScrollRaf = window.requestAnimationFrame(step);
+    } else {
+      window.scrollTo(0, clampedTop);
+      activeScrollRaf = null;
+    }
+  };
+
+  activeScrollRaf = window.requestAnimationFrame(step);
+}
+
+/**
+ * Scrolls cleanly and flush (top = 0px) to the full-viewport StickyPage anchor
+ * matching `href` (e.g. "#faq", "#sponsors", "#home", "#worlds").
+ */
+export function scrollToSectionHref(href: string) {
+  if (typeof window === "undefined") return;
+  const selector = href.startsWith("#") ? href : `#${href}`;
+  const el = document.querySelector<HTMLElement>(selector);
+  const anchor = el?.closest<HTMLElement>('[data-sticky-root="true"]') ?? el;
+  if (!anchor) return;
+
+  const targetTop = Math.round(anchor.getBoundingClientRect().top + window.scrollY);
+  const distance = Math.abs(targetTop - window.scrollY);
+  const duration = Math.min(760, Math.max(460, Math.round(distance * 0.16)));
+  smoothScrollToY(targetTop, duration);
+}
+
 /**
  * Provides full-section snap scrolling after the Welcome signboard prelude so
  * sections advance cleanly edge-to-edge on both downward and upward gestures,
@@ -50,19 +128,10 @@ export function SectionSnapController() {
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
-      const clampedTop = Math.max(0, Math.round(top));
       const now = Date.now();
       wheelDeltaAccRef.current = 0;
-      lockUntilRef.current = now + (reducedMotion ? 120 : 750);
-      if (clampedTop === 0) {
-        document.documentElement.dataset.sectionSnapLockUntil = String(
-          now + 850,
-        );
-      }
-      window.scrollTo({
-        top: clampedTop,
-        behavior: reducedMotion ? "auto" : "smooth",
-      });
+      lockUntilRef.current = now + (reducedMotion ? 120 : 620);
+      smoothScrollToY(top, 520);
     };
 
     const handleWheel = (event: WheelEvent) => {
@@ -73,9 +142,12 @@ export function SectionSnapController() {
       if (canInnerScroll(event.target, event.deltaY)) return;
 
       const now = Date.now();
+      const externalScrollLock = Number(
+        document.documentElement.dataset.programmaticScrollUntil || 0,
+      );
 
-      // Absorb trailing inertia during an active snap glide or minecart transition.
-      if (now < lockUntilRef.current) {
+      // Absorb trailing inertia during an active snap glide, nav jump, or minecart transition.
+      if (now < lockUntilRef.current || now < externalScrollLock) {
         event.preventDefault();
         wheelDeltaAccRef.current = 0;
         return;

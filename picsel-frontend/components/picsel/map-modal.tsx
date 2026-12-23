@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react'
 import { assetPath } from '@/lib/site'
 import { sound } from '@/lib/sound'
 import { EndBlockIcon, GrassBlockIcon, NetherBlockIcon } from './brand'
+import { scrollToSectionHref } from './section-snap'
 
 interface MapModalProps {
   open: boolean
@@ -217,17 +218,9 @@ export function MapModal({ open, onClose, onTeleportToWorld }: MapModalProps) {
       onTeleportToWorld(world)
     }
 
-    const el = document.querySelector(href)
-    const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
-    if (target) {
-      setTimeout(() => {
-        if (href === '#home' && target instanceof HTMLElement) {
-          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' })
-        } else {
-          target.scrollIntoView({ behavior: 'smooth' })
-        }
-      }, 100)
-    }
+    window.requestAnimationFrame(() => {
+      scrollToSectionHref(href)
+    })
   }
 
   return (

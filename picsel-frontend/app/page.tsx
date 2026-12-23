@@ -18,22 +18,14 @@ import { Nav } from '@/components/picsel/nav'
 import { ProblemStatements } from '@/components/picsel/problem-statements'
 import { Prizes } from '@/components/picsel/prizes'
 import { RegistrationDialog } from '@/components/picsel/registration-dialog'
-import { SectionSnapController } from '@/components/picsel/section-snap'
+import {
+  scrollToSectionHref,
+  SectionSnapController,
+  smoothScrollToY,
+} from '@/components/picsel/section-snap'
 import { Sponsors } from '@/components/picsel/sponsors'
 import { StickyPage } from '@/components/picsel/sticky-page'
 import { Timeline } from '@/components/picsel/timeline'
-
-function scrollToSectionRoot(id: string, flushTop = false) {
-  const el = document.getElementById(id)
-  const target = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
-  if (!target) return
-  if (flushTop) {
-    const top = target.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top, behavior: 'smooth' })
-  } else {
-    target.scrollIntoView({ behavior: 'smooth' })
-  }
-}
 
 export default function Page() {
   const [mapOpen, setMapOpen] = useState(false)
@@ -42,20 +34,20 @@ export default function Page() {
   const [selectedTrack, setSelectedTrack] = useState<string | undefined>(undefined)
 
   const scrollToPrelude = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    smoothScrollToY(0, 600)
   }, [])
 
   const scrollToPortals = useCallback(() => {
-    scrollToSectionRoot('home', true)
+    scrollToSectionHref('#home')
   }, [])
 
   const handleExploreWorlds = useCallback(() => {
-    scrollToSectionRoot('worlds')
+    scrollToSectionHref('#worlds')
   }, [])
 
   const handleOpenProblemStatement = (worldId: 'overworld' | 'nether' | 'the-end') => {
     setSelectedWorld(worldId)
-    scrollToSectionRoot('worlds')
+    scrollToSectionHref('#worlds')
   }
 
   const handleSelectTrack = (trackTitle: string) => {

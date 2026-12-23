@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { NAV_LINKS } from '@/lib/site'
 import { sound } from '@/lib/sound'
 import { MinecraftMapIcon, SpiceLogo, VesitLogo } from './brand'
+import { scrollToSectionHref } from './section-snap'
 
 interface NavProps {
   onOpenMap?: () => void
@@ -42,12 +43,16 @@ export function Nav({ onOpenMap, onOpenRegister }: NavProps) {
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i])
         const anchor = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
-        if (anchor && anchor.offsetTop <= scrollPos) {
-          setActiveSection(sectionIds[i])
-          break
+        if (anchor) {
+          const anchorTop = Math.round(anchor.getBoundingClientRect().top + window.scrollY)
+          if (anchorTop <= scrollPos) {
+            setActiveSection(sectionIds[i])
+            break
+          }
         }
       }
     }
+    handleScrollSpy()
     window.addEventListener('scroll', handleScrollSpy, { passive: true })
     return () => window.removeEventListener('scroll', handleScrollSpy)
   }, [])
@@ -55,15 +60,7 @@ export function Nav({ onOpenMap, onOpenRegister }: NavProps) {
   const handleNavClick = (href: string) => {
     sound.playClick()
     setMobileOpen(false)
-    const el = document.querySelector(href)
-    const anchor = (el?.closest('[data-sticky-root]') as HTMLElement | null) ?? el
-    if (anchor) {
-      if (href === '#home' && anchor instanceof HTMLElement) {
-        window.scrollTo({ top: anchor.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' })
-      } else {
-        anchor.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
+    scrollToSectionHref(href)
   }
 
   return (

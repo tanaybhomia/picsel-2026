@@ -21,6 +21,7 @@ import Image from "next/image";
 import React, { useEffect, useRef, useState, type CSSProperties } from "react";
 import { assetPath, WorldId, WORLDS } from "@/lib/site";
 import { sound } from "@/lib/sound";
+import { scrollToSectionHref } from "./section-snap";
 import {
   EndBlockIcon,
   GrassBlockIcon,
@@ -714,12 +715,7 @@ export function HeroPortals({
                       onClick={(e) => {
                         e.preventDefault();
                         sound.playClick();
-                        const el = document.getElementById("timeline");
-                        const target =
-                          (el?.closest(
-                            "[data-sticky-root]",
-                          ) as HTMLElement | null) ?? el;
-                        target?.scrollIntoView({ behavior: "smooth" });
+                        scrollToSectionHref("#timeline");
                       }}
                       className="w-full mc-btn-stone py-2 px-5 rounded font-pixel text-[10px] sm:text-xs tracking-wider flex items-center justify-center gap-2 text-center cursor-pointer shadow-lg"
                     >
