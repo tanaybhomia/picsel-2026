@@ -138,7 +138,7 @@ export function SectionSnapController() {
       const isUp = event.deltaY < 0;
       if (!isDown && !isUp) return;
 
-      // Two-step Loot Chest gate on Sponsors: 1st scroll opens chest, 2nd scroll advances cleanly.
+      // One-time Loot Chest gate on Sponsors: first scroll down opens chest and keeps it revealed.
       if (sponsorsSection) {
         const chestOpen = sponsorsSection.dataset.chestOpen === "true";
         if (isDown && !chestOpen) {
@@ -148,16 +148,6 @@ export function SectionSnapController() {
           lockUntilRef.current = now + 850;
           window.dispatchEvent(
             new CustomEvent("picsel-sponsors-chest", { detail: "open" }),
-          );
-          return;
-        }
-        if (isUp && chestOpen) {
-          event.preventDefault();
-          if (gestureConsumedRef.current) return;
-          gestureConsumedRef.current = true;
-          lockUntilRef.current = now + 850;
-          window.dispatchEvent(
-            new CustomEvent("picsel-sponsors-chest", { detail: "close" }),
           );
           return;
         }
@@ -239,13 +229,6 @@ export function SectionSnapController() {
           event.preventDefault();
           window.dispatchEvent(
             new CustomEvent("picsel-sponsors-chest", { detail: "open" }),
-          );
-          return;
-        }
-        if (isUp && chestOpen) {
-          event.preventDefault();
-          window.dispatchEvent(
-            new CustomEvent("picsel-sponsors-chest", { detail: "close" }),
           );
           return;
         }
