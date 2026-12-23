@@ -376,7 +376,7 @@ function XmasChestSprite({ isOpen }: { isOpen: boolean }) {
 
   return (
     <motion.div
-      animate={{ scale: isOpen ? 1.02 : 2.35 }}
+      animate={{ scale: isOpen ? 1.05 : 3.95 }}
       transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
       style={{ transformOrigin: 'center center' }}
       className="relative flex items-center justify-center will-change-transform"
@@ -750,7 +750,7 @@ export function Sponsors() {
           >
             <XmasChestSprite isOpen={chestOpen} />
             <motion.span
-              animate={{ y: chestOpen ? 0 : 60 }}
+              animate={{ y: chestOpen ? 0 : 104 }}
               transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-[#ffdd59]/45 bg-[#161e2e]/90 px-3.5 py-1 font-pixel text-[10px] sm:text-[11px] tracking-wider text-[#ffdd59] shadow-lg"
             >

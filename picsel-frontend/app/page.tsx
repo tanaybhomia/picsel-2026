@@ -13,7 +13,6 @@ import {
 import { Faq } from '@/components/picsel/faq'
 import { Footer } from '@/components/picsel/footer'
 import { HeroPortals } from '@/components/picsel/hero-portals'
-import { Judging } from '@/components/picsel/judging'
 import { MapModal } from '@/components/picsel/map-modal'
 import { Nav } from '@/components/picsel/nav'
 import { ProblemStatements } from '@/components/picsel/problem-statements'
@@ -23,7 +22,6 @@ import { SectionSnapController } from '@/components/picsel/section-snap'
 import { Sponsors } from '@/components/picsel/sponsors'
 import { StickyPage } from '@/components/picsel/sticky-page'
 import { Timeline } from '@/components/picsel/timeline'
-import { Workshops } from '@/components/picsel/workshops'
 
 function scrollToSectionRoot(id: string, flushTop = false) {
   const el = document.getElementById(id)
@@ -134,30 +132,22 @@ export default function Page() {
         </StickyPage>
 
         <StickyPage zIndex={8}>
-          <Workshops />
-        </StickyPage>
-
-        <StickyPage zIndex={9}>
-          <Judging />
-        </StickyPage>
-
-        <StickyPage zIndex={10}>
           <AdventureCallout onOpenRegister={() => setRegisterOpen(true)} />
         </StickyPage>
 
-        <StickyPage zIndex={11}>
+        <StickyPage zIndex={9}>
           <Faq />
         </StickyPage>
 
-        <StickyPage zIndex={12}>
+        <StickyPage zIndex={10}>
           <MeetTheTeam />
         </StickyPage>
 
-        <StickyPage zIndex={13}>
+        <StickyPage zIndex={11}>
           <EventGallery />
         </StickyPage>
 
-        <StickyPage zIndex={14}>
+        <StickyPage zIndex={12}>
           <WallOfLove />
           <Footer />
         </StickyPage>

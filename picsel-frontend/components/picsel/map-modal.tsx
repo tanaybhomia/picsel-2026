@@ -23,7 +23,7 @@ interface RealmPin {
   x: string
   y: string
   color: string
-  kind: 'spawn' | 'overworld' | 'nether' | 'end' | 'craft' | 'timeline' | 'prizes' | 'workshops' | 'judging'
+  kind: 'spawn' | 'overworld' | 'nether' | 'end' | 'craft' | 'timeline' | 'prizes' | 'sponsors' | 'faq'
 }
 
 const REALM_PINS: RealmPin[] = [
@@ -39,14 +39,14 @@ const REALM_PINS: RealmPin[] = [
     kind: 'overworld',
   },
   {
-    name: 'Judging',
-    fullName: 'Council of Elders · Judging',
-    sector: 'Sector 06',
-    href: '#judging',
+    name: 'Sponsors',
+    fullName: 'Partner Loot Chest · Sponsors',
+    sector: 'Sector 03',
+    href: '#sponsors',
     x: '50%',
     y: '18%',
     color: '#f59e0b',
-    kind: 'judging',
+    kind: 'sponsors',
   },
   {
     name: 'The End',
@@ -60,14 +60,14 @@ const REALM_PINS: RealmPin[] = [
     kind: 'end',
   },
   {
-    name: 'Workshops',
-    fullName: 'Enchantment Guilds · Workshops',
-    sector: 'Sector 05',
-    href: '#workshops',
+    name: 'FAQ',
+    fullName: 'Redstone Guide · FAQ',
+    sector: 'Sector 06',
+    href: '#faq',
     x: '18%',
     y: '49%',
     color: '#e879f9',
-    kind: 'workshops',
+    kind: 'faq',
   },
   {
     name: 'Spawn Hub',
@@ -102,7 +102,7 @@ const REALM_PINS: RealmPin[] = [
   {
     name: 'Timeline',
     fullName: '24-Hour Expedition · Timeline',
-    sector: 'Sector 03',
+    sector: 'Sector 05',
     href: '#timeline',
     x: '50%',
     y: '80%',
@@ -123,9 +123,7 @@ const REALM_PINS: RealmPin[] = [
 ]
 
 const EXTRA_OUTPOSTS = [
-  { label: 'Sponsors', href: '#sponsors' },
   { label: 'Register', href: '#register' },
-  { label: 'FAQ', href: '#faq' },
   { label: 'Team Village', href: '#team' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Quill Archive', href: '#wall-of-love' },
@@ -165,7 +163,7 @@ function PixelMarkerIcon({ kind }: { kind: RealmPin['kind'] }) {
       </svg>
     )
   }
-  if (kind === 'workshops') {
+  if (kind === 'faq') {
     return (
       <svg viewBox="0 0 16 16" aria-hidden="true" className="size-5">
         <rect x="1" y="8" width="14" height="7" fill="#2d2b38" />
@@ -184,11 +182,12 @@ function PixelMarkerIcon({ kind }: { kind: RealmPin['kind'] }) {
       </svg>
     )
   }
-  // judging
+  // sponsors loot chest
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className="size-5">
-      <path fill="#f59e0b" d="M8 1l2 5h5l-4 3 1.5 5L8 11l-4.5 3L5 9 1 6h5z" />
-      <rect x="6" y="6" width="4" height="4" fill="#fef08a" />
+      <rect x="2" y="4" width="12" height="9" fill="#9a6428" stroke="#3a220c" strokeWidth="1.5" />
+      <rect x="2" y="7" width="12" height="2" fill="#3a220c" />
+      <rect x="6.5" y="6" width="3" height="3" fill="#ffdd59" />
     </svg>
   )
 }

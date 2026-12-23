@@ -1,6 +1,6 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
   BookOpen,
@@ -19,6 +19,7 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { assetPath, COMMUNITY_URL, REGISTRATION_URL } from '@/lib/site'
 import { sound } from '@/lib/sound'
+import { DimensionParticles } from './particles'
 
 const FIRST_WEEK_START = new Date('2026-11-01T00:00:00+05:30').getTime()
 const FIRST_WEEK_END = new Date('2026-11-08T00:00:00+05:30').getTime()
@@ -28,45 +29,71 @@ const VILLAGE_TEAMS = [
     id: 'spice-coordinators',
     houseName: 'Town Hall',
     teamName: 'Main SPICE Coordinators',
+    roleTag: 'Steering Guild',
     accent: '#ffdd59',
     roofColor: '#7c4d26',
     wallColor: '#c49b63',
-    badge: '🏛️',
     summary: 'Stewarding the PICSEL vision, schedules, and SPICE × VESIT-MCA coordination.',
     members: ['Bhumika Chandwani', 'Dhruv Goradia', 'Dhruv Shetty'],
+    box: { left: '17%', top: '14%', width: '27%', height: '35%' },
+    lights: [
+      { left: '56%', top: '62%', size: 'w-28 h-24', color: '#ffcc55' },
+      { left: '26%', top: '60%', size: 'w-20 h-20', color: '#ffb347' },
+      { left: '46%', top: '34%', size: 'w-24 h-20', color: '#ffd978' },
+    ],
+    cardClass: 'left-[90%] top-[42%]',
   },
   {
     id: 'tech-team',
     houseName: 'Redstone Lab',
     teamName: 'Tech Team',
+    roleTag: 'Redstone Engineers',
     accent: '#4dedf4',
     roofColor: '#8d2a22',
     wallColor: '#878b94',
-    badge: '⚡',
-    summary: 'Crafting the portal experience, interactive worlds, and technical judging tracks.',
+    summary: 'Crafting the portal experience, interactive worlds, and technical track architecture.',
     members: ['Raj Bansal', 'Rituja Dongre', 'Rushikesh Yadav'],
+    box: { left: '54%', top: '14%', width: '25%', height: '34%' },
+    lights: [
+      { left: '22%', top: '54%', size: 'w-24 h-24', color: '#4dedf4' },
+      { left: '60%', top: '62%', size: 'w-28 h-24', color: '#ff7043' },
+      { left: '78%', top: '54%', size: 'w-20 h-20', color: '#ffdd59' },
+    ],
+    cardClass: 'right-[92%] top-[42%]',
   },
   {
     id: 'creative-design',
     houseName: 'Artisan Workshop',
     teamName: 'Design & Creative',
+    roleTag: 'Pixel Crafters',
     accent: '#a5ed75',
     roofColor: '#3f6e27',
     wallColor: '#d2b47c',
-    badge: '🎨',
     summary: 'Shaping the pixel aesthetics, dimensional artwork, and visual storytelling.',
     members: ['Shounak Karandikar', 'Shruthi Shenoy', 'Shruti Mohanan'],
+    box: { left: '14%', top: '50%', width: '27%', height: '36%' },
+    lights: [
+      { left: '62%', top: '62%', size: 'w-28 h-24', color: '#ffde7d' },
+      { left: '34%', top: '62%', size: 'w-24 h-20', color: '#a5ed75' },
+    ],
+    cardClass: 'left-[88%] bottom-[12%]',
   },
   {
     id: 'operations-guild',
     houseName: 'Guild Outpost',
     teamName: 'Operations & Community',
+    roleTag: 'Quest Wardens',
     accent: '#d670ff',
     roofColor: '#4c2670',
     wallColor: '#9c7852',
-    badge: '🛡️',
-    summary: 'Welcoming teams, guiding guilds, and running campus logistics for 24 hours.',
+    summary: 'Welcoming builders, managing campus logistics, and running operations across the 24 hours.',
     members: ['Siddhant Gorte', 'Suyash Valvaikar', 'Tanay Bhomia'],
+    box: { left: '65%', top: '44%', width: '25%', height: '44%' },
+    lights: [
+      { left: '54%', top: '52%', size: 'w-28 h-24', color: '#d670ff' },
+      { left: '46%', top: '76%', size: 'w-28 h-24', color: '#ffaa44' },
+    ],
+    cardClass: 'right-[92%] bottom-[10%]',
   },
 ] as const
 
@@ -371,168 +398,283 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
   )
 }
 
-function VillageHouseIllustration({
-  roofColor,
-  wallColor,
-  accent,
-  active,
-}: {
-  roofColor: string
-  wallColor: string
-  accent: string
-  active: boolean
-}) {
+function PixelMemberHead({ accent, index }: { accent: string; index: number }) {
+  const hairColors = ['#3b2416', '#1e1b24', '#6b4226']
+  const skinColors = ['#e5b28a', '#f1c7a4', '#d49d74']
+  const hair = hairColors[index % hairColors.length]
+  const skin = skinColors[index % skinColors.length]
+
   return (
-    <svg viewBox="0 0 96 84" aria-hidden="true" className="h-20 w-24 shrink-0 drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]">
-      {/* Ground grass base */}
-      <rect x="6" y="72" width="84" height="8" fill="#5da433" />
-      <rect x="6" y="76" width="84" height="4" fill="#683e1c" />
-      {/* House Walls */}
-      <rect x="16" y="36" width="64" height="36" fill={wallColor} stroke="#1d140c" strokeWidth="2" />
-      {/* Timber Pillars */}
-      <rect x="16" y="36" width="7" height="36" fill="#4f3219" />
-      <rect x="73" y="36" width="7" height="36" fill="#4f3219" />
-      {/* Stepped Minecraft Roof */}
-      <path d="M8 38 L48 10 L88 38 Z" fill={roofColor} stroke="#1d140c" strokeWidth="2" />
-      <rect x="12" y="34" width="72" height="5" fill={roofColor} stroke="#1d140c" strokeWidth="1.5" />
-      {/* Oak Door */}
-      <rect x="41" y="49" width="14" height="23" fill="#5e3a1d" stroke="#1d140c" strokeWidth="1.5" />
-      <circle cx="52" cy="60" r="1.4" fill="#ffdd59" />
-      {/* Windows (glow warmly when active/scrolled!) */}
-      <rect
-        x="26"
-        y="46"
-        width="10"
-        height="10"
-        fill={active ? accent : '#222733'}
-        stroke="#1d140c"
-        strokeWidth="1.5"
-      />
-      <rect
-        x="60"
-        y="46"
-        width="10"
-        height="10"
-        fill={active ? accent : '#222733'}
-        stroke="#1d140c"
-        strokeWidth="1.5"
-      />
-      {/* Lantern */}
-      {active && <circle cx="48" cy="43" r="3" fill={accent} />}
+    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-8 shrink-0 rounded-sm border border-black shadow-sm">
+      <rect width="16" height="16" fill={skin} />
+      <rect width="16" height="5" fill={hair} />
+      <rect x="0" y="5" width="2" height="3" fill={hair} />
+      <rect x="14" y="5" width="2" height="3" fill={hair} />
+      {/* Eyes */}
+      <rect x="3" y="8" width="2" height="2" fill="#ffffff" />
+      <rect x="5" y="8" width="2" height="2" fill={accent} />
+      <rect x="9" y="8" width="2" height="2" fill={accent} />
+      <rect x="11" y="8" width="2" height="2" fill="#ffffff" />
+      {/* Nose & smile */}
+      <rect x="6" y="10" width="4" height="2" fill="#be845f" />
+      <rect x="5" y="13" width="6" height="1.5" fill="#704028" />
     </svg>
   )
 }
 
+function VillageTeamCard({
+  house,
+}: {
+  house: (typeof VILLAGE_TEAMS)[number]
+}) {
+  return (
+    <div
+      className="w-72 sm:w-80 rounded-xl mc-panel border-2 bg-[#0f141e]/95 p-4 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)] backdrop-blur-md"
+      style={{ borderColor: house.accent }}
+    >
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span
+          className="rounded border px-2 py-0.5 font-pixel text-[8px] uppercase tracking-wider"
+          style={{
+            color: house.accent,
+            borderColor: `${house.accent}66`,
+            backgroundColor: `${house.accent}1a`,
+          }}
+        >
+          {house.houseName}
+        </span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-white/60">
+          {house.roleTag}
+        </span>
+      </div>
+
+      <h3 className="font-pixel text-xs sm:text-sm leading-snug text-white mc-text-shadow">
+        {house.teamName}
+      </h3>
+      <p className="mt-1.5 font-sans text-xs leading-relaxed text-white/75">
+        {house.summary}
+      </p>
+
+      <div className="mt-3 space-y-1.5 border-t border-white/15 pt-2.5">
+        {house.members.map((member, idx) => (
+          <div
+            key={member}
+            className="flex items-center gap-2.5 rounded-md border border-white/10 bg-[#161f2e]/90 px-2.5 py-1.5"
+          >
+            <PixelMemberHead accent={house.accent} index={idx} />
+            <span className="font-sans text-xs sm:text-sm font-semibold text-white">
+              {member}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function MeetTheTeam() {
-  const [selectedHouseId, setSelectedHouseId] = useState<string>(VILLAGE_TEAMS[0].id)
-  const activeHouse = VILLAGE_TEAMS.find((team) => team.id === selectedHouseId) ?? VILLAGE_TEAMS[0]
+  const [activeHouseId, setActiveHouseId] = useState<string | null>(null)
+  const reducedMotion = useReducedMotion()
+  const activeHouse = VILLAGE_TEAMS.find((team) => team.id === activeHouseId) ?? null
 
   return (
-    <section id="team" className="relative flex-1 flex flex-col justify-center overflow-hidden border-t border-white/15 bg-[#182232] py-20 sm:py-24">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_15%,rgba(119,199,58,0.14),transparent_60%)]" />
+    <section
+      id="team"
+      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden border-t border-white/15 bg-[#0c130e] select-none"
+    >
+      {/* Unified Drone Backdrop + House Layer so subtle hover drift stays locked to houses */}
+      <motion.div
+        animate={
+          reducedMotion
+            ? undefined
+            : { scale: [1.02, 1.04, 1.02], y: [0, -4, 0] }
+        }
+        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-0 will-change-transform"
+      >
+        <Image
+          src={assetPath('/picsel/village-drone.jpg')}
+          alt="Aerial drone view of the PICSEL Minecraft village showing four guild houses"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/15 to-black/65" />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <header className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="mb-4 inline-flex items-center gap-2 rounded border border-[#77c73a]/30 bg-black/50 px-3 py-1.5">
-            <Home aria-hidden="true" className="size-4 text-[#a7e875]" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#a7e875]">
-              The PICSEL Village · Crew Houses
-            </span>
-          </span>
-          <h2 className="mt-2 font-pixel text-xl leading-relaxed text-white sm:text-3xl">MEET THE TEAM</h2>
-          <p className="mt-3 text-sm leading-6 text-white/65">
-            Explore the village houses as you scroll, or hover and click any house to inspect each team bringing PICSEL
-            to life.
-          </p>
-        </header>
-
-        {/* Interactive Village Houses Grid */}
-        <div className="relative rounded-2xl border-2 border-[#4f361a] bg-[#1e2920]/90 p-5 shadow-2xl sm:p-8">
-          {/* Cobblestone Village Path Line (Desktop) */}
-          <div
+        {/* Subtle Sunset Golden-Hour Sunbeam Shimmer */}
+        {!reducedMotion && (
+          <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-1/2 hidden h-3 -translate-y-1/2 rounded-full border border-black/40 bg-[#4c4d52]/35 lg:block"
+            animate={{ opacity: [0.14, 0.3, 0.14] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -left-[8%] -top-[12%] h-[65%] w-[62%] mix-blend-screen"
+            style={{
+              background:
+                'radial-gradient(ellipse at top left, rgba(255,222,140,0.28) 0%, rgba(255,196,92,0.08) 46%, transparent 74%)',
+            }}
           />
+        )}
 
-          <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {VILLAGE_TEAMS.map((house, index) => {
-              const isSelected = house.id === selectedHouseId
-              return (
-                <motion.button
-                  key={house.id}
-                  type="button"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.45, delay: index * 0.1 }}
-                  onMouseEnter={() => setSelectedHouseId(house.id)}
-                  onClick={() => {
-                    sound.playClick()
-                    setSelectedHouseId(house.id)
-                  }}
-                  aria-pressed={isSelected}
-                  className={`group relative flex flex-col items-center rounded-xl border-2 p-5 text-center transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#1a2218] shadow-[0_0_28px_rgba(119,199,58,0.18)]'
-                      : 'border-white/10 bg-black/45 hover:border-white/25 hover:bg-black/65'
-                  }`}
-                  style={isSelected ? { borderColor: house.accent } : undefined}
-                >
-                  <VillageHouseIllustration
-                    roofColor={house.roofColor}
-                    wallColor={house.wallColor}
-                    accent={house.accent}
-                    active={isSelected}
-                  />
-
-                  <span
-                    className="mt-3 rounded px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider"
-                    style={{
-                      color: house.accent,
-                      backgroundColor: `${house.accent}1a`,
-                      border: `1px solid ${house.accent}44`,
-                    }}
-                  >
-                    {house.houseName}
-                  </span>
-
-                  <h3 className="mt-2 font-pixel text-[11px] leading-snug text-white">
-                    {house.teamName}
-                  </h3>
-
-                  <ul className="mt-3 w-full space-y-1 border-t border-white/10 pt-3">
-                    {house.members.map((member) => (
-                      <li key={member} className="text-xs font-medium text-white/85">
-                        {member}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.button>
-              )
-            })}
+        {/* Rising Chimney Smoke Wisps over the Redstone Blacksmith */}
+        {!reducedMotion && (
+          <div aria-hidden="true" className="pointer-events-none absolute left-[61.6%] top-[13%] z-10">
+            {[0, 1.1, 2.2].map((delay, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 0, x: 0, scale: 0.7 }}
+                animate={{
+                  opacity: [0, 0.45, 0],
+                  y: [0, -34, -68],
+                  x: [0, i % 2 === 0 ? 7 : -5, 11],
+                  scale: [0.7, 1.25, 1.75],
+                }}
+                transition={{ duration: 3.4, delay, repeat: Infinity, ease: 'easeOut' }}
+                className="absolute size-2.5 rounded-sm bg-white/70 blur-[2px]"
+              />
+            ))}
           </div>
+        )}
 
-          {/* Active House Spotlight Footer */}
-          <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-white/15 bg-black/55 p-4 sm:flex-row sm:items-center sm:p-5">
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: activeHouse.accent }}>
-                {activeHouse.badge} {activeHouse.houseName} · {activeHouse.teamName}
-              </span>
-              <p className="mt-1 text-xs leading-5 text-white/75 sm:text-sm">{activeHouse.summary}</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {activeHouse.members.map((member) => (
-                <span
-                  key={member}
-                  className="rounded border border-white/15 bg-[#151922] px-3 py-1 font-mono text-xs text-white"
-                >
-                  {member}
-                </span>
-              ))}
-            </div>
-          </div>
+        {/* Drifting Village Firefly / Sunlight Particles */}
+        {!reducedMotion && (
+          <DimensionParticles dimension="overworld" className="z-10 opacity-85" />
+        )}
+      </motion.div>
+
+      {/* Top Overlay Header (renders crisply over village sky, beneath hovered cards) */}
+      <header className="pointer-events-none relative z-20 mx-auto max-w-xl px-4 pt-[108px] text-center sm:pt-[118px]">
+        <div className="mb-2 inline-flex items-center gap-2 rounded border border-white/25 bg-black/65 px-3.5 py-1 backdrop-blur-sm">
+          <Home aria-hidden="true" className="size-3.5 text-[#a7e875]" />
+          <span className="font-pixel text-[10px] sm:text-[11px] uppercase tracking-widest text-[#a7e875]">
+            SECTOR 07 · THE PICSEL VILLAGE
+          </span>
         </div>
-      </div>
+        <h2 className="font-pixel text-2xl sm:text-4xl text-white mc-text-shadow-thick tracking-wide leading-tight">
+          MEET THE TEAM
+        </h2>
+      </header>
+
+      {/* Interactive House Hotspots synced with subtle drone motion (z-30 above header) */}
+      <motion.div
+        animate={
+          reducedMotion
+            ? undefined
+            : { scale: [1.02, 1.04, 1.02], y: [0, -4, 0] }
+        }
+        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-0 z-30 will-change-transform"
+      >
+        {VILLAGE_TEAMS.map((house) => {
+          const isActive = activeHouseId === house.id
+
+          return (
+            <div
+              key={house.id}
+              onMouseEnter={() => setActiveHouseId(house.id)}
+              onMouseLeave={() => setActiveHouseId((prev) => (prev === house.id ? null : prev))}
+              style={{
+                left: house.box.left,
+                top: house.box.top,
+                width: house.box.width,
+                height: house.box.height,
+              }}
+              className="absolute"
+            >
+              <button
+                type="button"
+                onFocus={() => setActiveHouseId(house.id)}
+                onClick={() => {
+                  sound.playClick()
+                  setActiveHouseId((prev) => (prev === house.id ? null : house.id))
+                }}
+                aria-expanded={isActive}
+                aria-label={`${house.houseName}: ${house.teamName} (${house.members.join(', ')})`}
+                className="relative flex size-full flex-col items-center justify-end p-2 focus-visible:outline-none"
+              >
+                {/* Organic Warm Lantern & Window Light Bloom on the House (no rectangular box border) */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+                    isActive ? 'opacity-100' : 'opacity-20'
+                  }`}
+                >
+                  {house.lights.map((light, i) => (
+                    <span
+                      key={i}
+                      style={{
+                        left: light.left,
+                        top: light.top,
+                        background: `radial-gradient(circle, ${light.color}d8 0%, ${light.color}55 42%, transparent 74%)`,
+                      }}
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full blur-xl mix-blend-screen ${light.size}`}
+                    />
+                  ))}
+                </span>
+
+                {/* Clean House Name Signpost */}
+                <span
+                  className={`relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded border px-3 py-1 font-pixel text-[9px] sm:text-[10px] tracking-wider shadow-xl transition-colors backdrop-blur-sm ${
+                    isActive
+                      ? 'bg-[#0b1018]/95 text-white'
+                      : 'border-white/30 bg-black/75 text-white/90 hover:text-white'
+                  }`}
+                  style={isActive ? { borderColor: house.accent } : undefined}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="size-2 shrink-0 rounded-xs"
+                    style={{ backgroundColor: house.accent }}
+                  />
+                  {house.houseName}
+                </span>
+              </button>
+
+              {/* Desktop Floating Team Card Popover opening inward over village courtyard */}
+              <AnimatePresence>
+                {isActive && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className={`pointer-events-none hidden md:block absolute z-30 ${house.cardClass}`}
+                  >
+                    <VillageTeamCard house={house} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )
+        })}
+      </motion.div>
+
+      {/* Mobile Bottom Sheet Card when a house is tapped on narrow viewports */}
+      <AnimatePresence>
+        {activeHouse && (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 14 }}
+            transition={{ duration: 0.18 }}
+            className="fixed bottom-4 left-4 right-4 z-30 flex justify-center md:hidden"
+          >
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick()
+                  setActiveHouseId(null)
+                }}
+                aria-label="Close house crew card"
+                className="absolute right-2.5 top-2.5 z-10 rounded border border-white/20 bg-black/70 p-1 text-white/75 hover:text-white"
+              >
+                <X className="size-3.5" />
+              </button>
+              <VillageTeamCard house={activeHouse} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
