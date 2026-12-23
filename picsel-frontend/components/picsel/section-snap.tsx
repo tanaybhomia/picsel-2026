@@ -5,12 +5,12 @@ import { useEffect, useRef } from "react";
 /**
  * Provides full-section snap scrolling after the Welcome signboard prelude so
  * sections advance cleanly edge-to-edge on both downward and upward gestures,
- * while genuinely taller interactive sections scroll naturally internally and
- * snap cleanly at their top and bottom boundaries.
+ * while interactive gates (#sponsors chest, #timeline minecart rail) step smoothly
+ * on scroll without trapping continuous wheel or trackpad gestures.
  */
 export function SectionSnapController() {
-  const wheelIdleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const gestureConsumedRef = useRef(false);
+  const wheelDeltaAccRef = useRef(0);
+  const lastWheelTimeRef = useRef(0);
   const lockUntilRef = useRef(0);
 
   useEffect(() => {
@@ -52,6 +52,7 @@ export function SectionSnapController() {
       ).matches;
       const clampedTop = Math.max(0, Math.round(top));
       const now = Date.now();
+      wheelDeltaAccRef.current = 0;
       lockUntilRef.current = now + (reducedMotion ? 120 : 750);
       if (clampedTop === 0) {
         document.documentElement.dataset.sectionSnapLockUntil = String(
@@ -71,18 +72,12 @@ export function SectionSnapController() {
         return;
       if (canInnerScroll(event.target, event.deltaY)) return;
 
-      if (wheelIdleTimerRef.current) {
-        clearTimeout(wheelIdleTimerRef.current);
-      }
-      wheelIdleTimerRef.current = setTimeout(() => {
-        gestureConsumedRef.current = false;
-      }, 180);
-
       const now = Date.now();
 
-      // Prevent trailing trackpad/wheel momentum from cancelling an active snap glide.
+      // Absorb trailing inertia during an active snap glide or minecart transition.
       if (now < lockUntilRef.current) {
         event.preventDefault();
+        wheelDeltaAccRef.current = 0;
         return;
       }
 
@@ -107,7 +102,17 @@ export function SectionSnapController() {
         return;
       }
 
-      if (Math.abs(event.deltaY) < 6) return;
+      if (Math.abs(event.deltaY) < 4) return;
+
+      // Reset delta accumulator after short idle gap or direction flip.
+      if (
+        now - lastWheelTimeRef.current > 220 ||
+        (wheelDeltaAccRef.current > 0 && event.deltaY < 0) ||
+        (wheelDeltaAccRef.current < 0 && event.deltaY > 0)
+      ) {
+        wheelDeltaAccRef.current = 0;
+      }
+      lastWheelTimeRef.current = now;
 
       // Identify the active section using exact layout coordinates.
       const focusY = scrollY + vh * 0.45;
@@ -128,6 +133,11 @@ export function SectionSnapController() {
           ? current
           : current.querySelector("#sponsors")
       ) as HTMLElement | null;
+      const timelineSection = (
+        current.id === "timeline"
+          ? current
+          : current.querySelector("#timeline")
+      ) as HTMLElement | null;
       const top = getTop(current);
       const height = current.offsetHeight;
       const bottom = top + height;
@@ -138,14 +148,18 @@ export function SectionSnapController() {
       const isUp = event.deltaY < 0;
       if (!isDown && !isUp) return;
 
-      // One-time Loot Chest gate on Sponsors: first scroll down opens chest and keeps it revealed.
+      // Accumulate small trackpad ticks until a crisp intentional threshold is crossed.
+      wheelDeltaAccRef.current += event.deltaY;
+      const acc = wheelDeltaAccRef.current;
+
+      // 1. Sponsors Chest gate: first scroll down opens chest and keeps it revealed.
       if (sponsorsSection) {
         const chestOpen = sponsorsSection.dataset.chestOpen === "true";
         if (isDown && !chestOpen) {
           event.preventDefault();
-          if (gestureConsumedRef.current) return;
-          gestureConsumedRef.current = true;
-          lockUntilRef.current = now + 850;
+          if (acc < 28) return;
+          wheelDeltaAccRef.current = 0;
+          lockUntilRef.current = now + 800;
           window.dispatchEvent(
             new CustomEvent("picsel-sponsors-chest", { detail: "open" }),
           );
@@ -153,15 +167,40 @@ export function SectionSnapController() {
         }
       }
 
+      // 2. Timeline Minecart Rail gate: move Creeper forward/backward step-by-step on scroll.
+      if (timelineSection) {
+        const stageIndex = Number(timelineSection.dataset.stageIndex ?? 0);
+        const stageMax = Number(timelineSection.dataset.stageMax ?? 5);
+        if (isDown && stageIndex < stageMax) {
+          event.preventDefault();
+          if (acc < 28) return;
+          wheelDeltaAccRef.current = 0;
+          lockUntilRef.current = now + 260;
+          window.dispatchEvent(
+            new CustomEvent("picsel-timeline-step", { detail: "next" }),
+          );
+          return;
+        }
+        if (isUp && stageIndex > 0) {
+          event.preventDefault();
+          if (acc > -28) return;
+          wheelDeltaAccRef.current = 0;
+          lockUntilRef.current = now + 260;
+          window.dispatchEvent(
+            new CustomEvent("picsel-timeline-step", { detail: "prev" }),
+          );
+          return;
+        }
+      }
+
+      // 3. Full-section snap transitions for single-viewport sections and edges of tall ones.
       if (isDown) {
         const atBottomEdge =
           fitsSingleViewport || scrollY + vh >= bottom - tolerance;
         if (!atBottomEdge || currentIdx >= sections.length - 1) return;
 
         event.preventDefault();
-        if (gestureConsumedRef.current) return;
-
-        gestureConsumedRef.current = true;
+        if (acc < 28) return;
         scrollToY(getTop(sections[currentIdx + 1]));
         return;
       }
@@ -171,9 +210,7 @@ export function SectionSnapController() {
         if (!atTopEdge || currentIdx <= 0) return;
 
         event.preventDefault();
-        if (gestureConsumedRef.current) return;
-
-        gestureConsumedRef.current = true;
+        if (acc > -28) return;
         const prev = sections[currentIdx - 1];
         const prevTop = getTop(prev);
         const prevHeight = prev.offsetHeight;
@@ -219,6 +256,11 @@ export function SectionSnapController() {
           ? current
           : current.querySelector("#sponsors")
       ) as HTMLElement | null;
+      const timelineSection = (
+        current.id === "timeline"
+          ? current
+          : current.querySelector("#timeline")
+      ) as HTMLElement | null;
       const top = getTop(current);
       const bottom = top + current.offsetHeight;
       const fitsSingleViewport = current.offsetHeight <= vh + 32;
@@ -229,6 +271,25 @@ export function SectionSnapController() {
           event.preventDefault();
           window.dispatchEvent(
             new CustomEvent("picsel-sponsors-chest", { detail: "open" }),
+          );
+          return;
+        }
+      }
+
+      if (timelineSection) {
+        const stageIndex = Number(timelineSection.dataset.stageIndex ?? 0);
+        const stageMax = Number(timelineSection.dataset.stageMax ?? 5);
+        if (isDown && stageIndex < stageMax) {
+          event.preventDefault();
+          window.dispatchEvent(
+            new CustomEvent("picsel-timeline-step", { detail: "next" }),
+          );
+          return;
+        }
+        if (isUp && stageIndex > 0) {
+          event.preventDefault();
+          window.dispatchEvent(
+            new CustomEvent("picsel-timeline-step", { detail: "prev" }),
           );
           return;
         }
@@ -260,7 +321,6 @@ export function SectionSnapController() {
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      if (wheelIdleTimerRef.current) clearTimeout(wheelIdleTimerRef.current);
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("keydown", handleKeyDown);
     };

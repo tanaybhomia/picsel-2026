@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   BookOpen,
@@ -14,224 +14,229 @@ import {
   Sparkles,
   Users,
   X,
-} from 'lucide-react'
-import Image from 'next/image'
-import { useEffect, useState } from 'react'
-import { assetPath, COMMUNITY_URL, REGISTRATION_URL } from '@/lib/site'
-import { sound } from '@/lib/sound'
-import { DimensionParticles } from './particles'
+} from "lucide-react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { assetPath, COMMUNITY_URL, REGISTRATION_URL } from "@/lib/site";
+import { sound } from "@/lib/sound";
+import { DimensionParticles } from "./particles";
 
-const FIRST_WEEK_START = new Date('2026-11-01T00:00:00+05:30').getTime()
-const FIRST_WEEK_END = new Date('2026-11-08T00:00:00+05:30').getTime()
+const FIRST_WEEK_START = new Date("2026-11-01T00:00:00+05:30").getTime();
+const FIRST_WEEK_END = new Date("2026-11-08T00:00:00+05:30").getTime();
 
 const VILLAGE_TEAMS = [
   {
-    id: 'spice-coordinators',
-    houseName: 'Town Hall',
-    teamName: 'Main SPICE Coordinators',
-    roleTag: 'Steering Guild',
-    accent: '#ffdd59',
-    roofColor: '#7c4d26',
-    wallColor: '#c49b63',
-    summary: 'Stewarding the PICSEL vision, schedules, and SPICE × VESIT-MCA coordination.',
-    members: ['Bhumika Chandwani', 'Dhruv Goradia', 'Dhruv Shetty'],
-    box: { left: '17%', top: '14%', width: '27%', height: '35%' },
+    id: "spice-coordinators",
+    houseName: "Town Hall",
+    teamName: "Main SPICE Coordinators",
+    roleTag: "Steering Guild",
+    accent: "#ffdd59",
+    roofColor: "#7c4d26",
+    wallColor: "#c49b63",
+    summary:
+      "Stewarding the PICSEL vision, schedules, and SPICE × VESIT-MCA coordination.",
+    members: ["Bhumika Chandwani", "Dhruv Goradia", "Dhruv Shetty"],
+    box: { left: "17%", top: "14%", width: "27%", height: "35%" },
     lights: [
-      { left: '56%', top: '62%', size: 'w-28 h-24', color: '#ffcc55' },
-      { left: '26%', top: '60%', size: 'w-20 h-20', color: '#ffb347' },
-      { left: '46%', top: '34%', size: 'w-24 h-20', color: '#ffd978' },
+      { left: "56%", top: "62%", size: "w-28 h-24", color: "#ffcc55" },
+      { left: "26%", top: "60%", size: "w-20 h-20", color: "#ffb347" },
+      { left: "46%", top: "34%", size: "w-24 h-20", color: "#ffd978" },
     ],
-    cardClass: 'left-[90%] top-[42%]',
+    cardClass: "left-[90%] top-[42%]",
   },
   {
-    id: 'tech-team',
-    houseName: 'Redstone Lab',
-    teamName: 'Tech Team',
-    roleTag: 'Redstone Engineers',
-    accent: '#4dedf4',
-    roofColor: '#8d2a22',
-    wallColor: '#878b94',
-    summary: 'Crafting the portal experience, interactive worlds, and technical track architecture.',
-    members: ['Raj Bansal', 'Rituja Dongre', 'Rushikesh Yadav'],
-    box: { left: '54%', top: '14%', width: '25%', height: '34%' },
+    id: "tech-team",
+    houseName: "Redstone Lab",
+    teamName: "Tech Team",
+    roleTag: "Redstone Engineers",
+    accent: "#4dedf4",
+    roofColor: "#8d2a22",
+    wallColor: "#878b94",
+    summary:
+      "Crafting the portal experience, interactive worlds, and technical track architecture.",
+    members: ["Raj Bansal", "Rituja Dongre", "Rushikesh Yadav"],
+    box: { left: "54%", top: "14%", width: "25%", height: "34%" },
     lights: [
-      { left: '22%', top: '54%', size: 'w-24 h-24', color: '#4dedf4' },
-      { left: '60%', top: '62%', size: 'w-28 h-24', color: '#ff7043' },
-      { left: '78%', top: '54%', size: 'w-20 h-20', color: '#ffdd59' },
+      { left: "22%", top: "54%", size: "w-24 h-24", color: "#4dedf4" },
+      { left: "60%", top: "62%", size: "w-28 h-24", color: "#ff7043" },
+      { left: "78%", top: "54%", size: "w-20 h-20", color: "#ffdd59" },
     ],
-    cardClass: 'right-[92%] top-[42%]',
+    cardClass: "right-[92%] top-[42%]",
   },
   {
-    id: 'creative-design',
-    houseName: 'Artisan Workshop',
-    teamName: 'Design & Creative',
-    roleTag: 'Pixel Crafters',
-    accent: '#a5ed75',
-    roofColor: '#3f6e27',
-    wallColor: '#d2b47c',
-    summary: 'Shaping the pixel aesthetics, dimensional artwork, and visual storytelling.',
-    members: ['Shounak Karandikar', 'Shruthi Shenoy', 'Shruti Mohanan'],
-    box: { left: '14%', top: '50%', width: '27%', height: '36%' },
+    id: "creative-design",
+    houseName: "Artisan Workshop",
+    teamName: "Design & Creative",
+    roleTag: "Pixel Crafters",
+    accent: "#a5ed75",
+    roofColor: "#3f6e27",
+    wallColor: "#d2b47c",
+    summary:
+      "Shaping the pixel aesthetics, dimensional artwork, and visual storytelling.",
+    members: ["Shounak Karandikar", "Shruthi Shenoy", "Shruti Mohanan"],
+    box: { left: "14%", top: "50%", width: "27%", height: "36%" },
     lights: [
-      { left: '62%', top: '62%', size: 'w-28 h-24', color: '#ffde7d' },
-      { left: '34%', top: '62%', size: 'w-24 h-20', color: '#a5ed75' },
+      { left: "62%", top: "62%", size: "w-28 h-24", color: "#ffde7d" },
+      { left: "34%", top: "62%", size: "w-24 h-20", color: "#a5ed75" },
     ],
-    cardClass: 'left-[88%] bottom-[12%]',
+    cardClass: "left-[88%] bottom-[12%]",
   },
   {
-    id: 'operations-guild',
-    houseName: 'Guild Outpost',
-    teamName: 'Operations & Community',
-    roleTag: 'Quest Wardens',
-    accent: '#d670ff',
-    roofColor: '#4c2670',
-    wallColor: '#9c7852',
-    summary: 'Welcoming builders, managing campus logistics, and running operations across the 24 hours.',
-    members: ['Siddhant Gorte', 'Suyash Valvaikar', 'Tanay Bhomia'],
-    box: { left: '65%', top: '44%', width: '25%', height: '44%' },
+    id: "operations-guild",
+    houseName: "Guild Outpost",
+    teamName: "Operations & Community",
+    roleTag: "Quest Wardens",
+    accent: "#d670ff",
+    roofColor: "#4c2670",
+    wallColor: "#9c7852",
+    summary:
+      "Welcoming builders, managing campus logistics, and running operations across the 24 hours.",
+    members: ["Siddhant Gorte", "Suyash Valvaikar", "Tanay Bhomia"],
+    box: { left: "65%", top: "44%", width: "25%", height: "44%" },
     lights: [
-      { left: '54%', top: '52%', size: 'w-28 h-24', color: '#d670ff' },
-      { left: '46%', top: '76%', size: 'w-28 h-24', color: '#ffaa44' },
+      { left: "54%", top: "52%", size: "w-28 h-24", color: "#d670ff" },
+      { left: "46%", top: "76%", size: "w-28 h-24", color: "#ffaa44" },
     ],
-    cardClass: 'right-[92%] bottom-[10%]',
+    cardClass: "right-[92%] bottom-[10%]",
   },
-] as const
+] as const;
 
 const GALLERY_FRAMES = [
   {
-    src: assetPath('/picsel/clean-hub-portals.jpg'),
-    alt: 'PICSEL Portal Sanctuary with Overworld, Nether, and The End gateways',
-    title: 'The Portal Sanctuary',
-    tag: 'Spawn Hub',
+    src: assetPath("/picsel/clean-hub-portals.jpg"),
+    alt: "PICSEL Portal Sanctuary with Overworld, Nether, and The End gateways",
+    title: "The Portal Sanctuary",
+    tag: "Spawn Hub",
   },
   {
-    src: assetPath('/picsel/clean-overworld.jpg'),
-    alt: 'PICSEL World 1 — Overworld Cherry Blossom Grove with Sniffers',
-    title: 'World 1 · Cherry Overworld',
-    tag: 'Dimension I',
+    src: assetPath("/picsel/clean-overworld.jpg"),
+    alt: "PICSEL World 1 — Overworld Cherry Blossom Grove with Sniffers",
+    title: "World 1 · Cherry Overworld",
+    tag: "Dimension I",
   },
   {
-    src: assetPath('/picsel/clean-nether.jpg'),
-    alt: 'PICSEL World 2 — The Nether fortress, lava lake, and portal terrace',
-    title: 'World 2 · Nether Crucible',
-    tag: 'Dimension II',
+    src: assetPath("/picsel/clean-nether.jpg"),
+    alt: "PICSEL World 2 — The Nether fortress, lava lake, and portal terrace",
+    title: "World 2 · Nether Crucible",
+    tag: "Dimension II",
   },
   {
-    src: assetPath('/picsel/clean-the-end.jpg'),
-    alt: 'PICSEL World 3 — The End obsidian pillars and Ender Dragon',
-    title: 'World 3 · The End Void',
-    tag: 'Dimension III',
+    src: assetPath("/picsel/clean-the-end.jpg"),
+    alt: "PICSEL World 3 — The End obsidian pillars and Ender Dragon",
+    title: "World 3 · The End Void",
+    tag: "Dimension III",
   },
   {
-    src: assetPath('/picsel/scene-beach.jpg'),
-    alt: 'Minecraft Sunset Beach campfire and wooden shore outpost',
-    title: 'Sunset Campfire Coast',
-    tag: '4K Biome',
+    src: assetPath("/picsel/scene-beach.jpg"),
+    alt: "Minecraft Sunset Beach campfire and wooden shore outpost",
+    title: "Sunset Campfire Coast",
+    tag: "4K Biome",
   },
   {
-    src: assetPath('/picsel/scene-fireplace.jpg'),
-    alt: 'Cozy stone hearth fireplace with sleeping Minecraft fox',
-    title: 'Guild Hearth & Library',
-    tag: '4K Biome',
+    src: assetPath("/picsel/scene-fireplace.jpg"),
+    alt: "Cozy stone hearth fireplace with sleeping Minecraft fox",
+    title: "Guild Hearth & Library",
+    tag: "4K Biome",
   },
   {
-    src: assetPath('/picsel/scene-mangrove.jpg'),
-    alt: 'Misty Mangrove Swamp lit by glowing violet froglights',
-    title: 'Froglight Mangrove Swamp',
-    tag: '4K Biome',
+    src: assetPath("/picsel/scene-mangrove.jpg"),
+    alt: "Misty Mangrove Swamp lit by glowing violet froglights",
+    title: "Froglight Mangrove Swamp",
+    tag: "4K Biome",
   },
   {
-    src: assetPath('/picsel/scene-ocean.jpg'),
-    alt: 'Sunlit Warm Ocean coral reef biome',
-    title: 'Warm Ocean Coral Reef',
-    tag: '4K Biome',
+    src: assetPath("/picsel/scene-ocean.jpg"),
+    alt: "Sunlit Warm Ocean coral reef biome",
+    title: "Warm Ocean Coral Reef",
+    tag: "4K Biome",
   },
   {
-    src: assetPath('/picsel/scene-snow.jpg'),
-    alt: 'Starlit snowy spruce hills with warm lanterns and signpost',
-    title: 'Starlit Snowy Foothills',
-    tag: '4K Biome',
+    src: assetPath("/picsel/scene-snow.jpg"),
+    alt: "Starlit snowy spruce hills with warm lanterns and signpost",
+    title: "Starlit Snowy Foothills",
+    tag: "4K Biome",
   },
-]
+];
 
 const ARCHIVE_LECTERNS = [
   {
-    id: 'first-sponsor',
-    label: 'Golden Lectern',
-    title: 'Special Thanks · First Sponsor',
-    accent: '#ffdd59',
+    id: "first-sponsor",
+    label: "Golden Lectern",
+    title: "Special Thanks · First Sponsor",
+    accent: "#ffdd59",
     pages: [
       {
-        heading: 'To Our First Sponsor',
-        body: 'Reserved with gratitude for the very first guild partner stepping forward to back PICSEL 2026 and student builders at VESIT-MCA.',
-        footer: 'Sponsor spotlight · Reveal coming soon',
+        heading: "To Our First Sponsor",
+        body: "Reserved with gratitude for the very first guild partner stepping forward to back PICSEL 2026 and student builders at VESIT-MCA.",
+        footer: "Sponsor spotlight · Reveal coming soon",
       },
       {
-        heading: 'Why It Matters',
-        body: 'Your belief powers 24 hours of open building, late-night redstone debugging, mentorship, and student prototypes that outlive hackathon weekend.',
-        footer: 'Quill Archive · Page 2 of 2',
+        heading: "Why It Matters",
+        body: "Your belief powers 24 hours of open building, late-night redstone debugging, mentorship, and student prototypes that outlive hackathon weekend.",
+        footer: "Quill Archive · Page 2 of 2",
       },
     ],
   },
   {
-    id: 'organizers-note',
-    label: 'Oak Lectern',
-    title: 'VESIT-MCA × SPICE Chronicle',
-    accent: '#a5ed75',
+    id: "organizers-note",
+    label: "Oak Lectern",
+    title: "VESIT-MCA × SPICE Chronicle",
+    accent: "#a5ed75",
     pages: [
       {
-        heading: 'Built by Students, for Builders',
-        body: 'SPICE and VESIT-MCA crafted PICSEL so every team—whether first-time freshman coder or seasoned systems hacker—has a world to explore.',
-        footer: 'Organizing Committee · Chembur, Mumbai',
+        heading: "Built by Students, for Builders",
+        body: "SPICE and VESIT-MCA crafted PICSEL so every team—whether first-time freshman coder or seasoned systems hacker—has a world to explore.",
+        footer: "Organizing Committee · Chembur, Mumbai",
       },
       {
-        heading: 'Three Worlds, One Idea',
-        body: 'From grounded Overworld tools to resilient Nether architectures and bold End frontiers, thank you for bringing your curiosity to campus.',
-        footer: 'Quill Archive · Page 2 of 2',
+        heading: "Three Worlds, One Idea",
+        body: "From grounded Overworld tools to resilient Nether architectures and bold End frontiers, thank you for bringing your curiosity to campus.",
+        footer: "Quill Archive · Page 2 of 2",
       },
     ],
   },
   {
-    id: 'community-wall',
-    label: 'Amethyst Lectern',
-    title: 'Wall of Love · Community Notes',
-    accent: '#d670ff',
+    id: "community-wall",
+    label: "Amethyst Lectern",
+    title: "Wall of Love · Community Notes",
+    accent: "#d670ff",
     pages: [
       {
-        heading: 'Notes From the Realm',
-        body: 'Community shout-outs, alumni messages, and hacker memories from November 2026 will be inscribed right here in the Quill Archive.',
-        footer: 'Open for community messages soon',
+        heading: "Notes From the Realm",
+        body: "Community shout-outs, alumni messages, and hacker memories from November 2026 will be inscribed right here in the Quill Archive.",
+        footer: "Open for community messages soon",
       },
       {
-        heading: 'Leave Your Mark',
-        body: 'Join the community guild once registration opens to share what you are excited to craft at PICSEL 2026!',
-        footer: 'Quill Archive · Page 2 of 2',
+        heading: "Leave Your Mark",
+        body: "Join the community guild once registration opens to share what you are excited to craft at PICSEL 2026!",
+        footer: "Quill Archive · Page 2 of 2",
       },
     ],
   },
-]
+];
 
 function getCountdown(target: number, now: number) {
-  const totalSeconds = Math.max(0, Math.floor((target - now) / 1000))
+  const totalSeconds = Math.max(0, Math.floor((target - now) / 1000));
   return {
     days: Math.floor(totalSeconds / 86400),
     hours: Math.floor((totalSeconds % 86400) / 3600),
     minutes: Math.floor((totalSeconds % 3600) / 60),
-  }
+  };
 }
 
 export function EventCountdown() {
-  const [now, setNow] = useState<number | null>(null)
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    const update = () => setNow(Date.now())
-    update()
-    const interval = window.setInterval(update, 60_000)
-    return () => window.clearInterval(interval)
-  }, [])
+    const update = () => setNow(Date.now());
+    update();
+    const interval = window.setInterval(update, 60_000);
+    return () => window.clearInterval(interval);
+  }, []);
 
-  const countdown = now === null ? null : getCountdown(FIRST_WEEK_START, now)
-  const weekIsUnderway = now !== null && now >= FIRST_WEEK_START && now < FIRST_WEEK_END
+  const countdown = now === null ? null : getCountdown(FIRST_WEEK_START, now);
+  const weekIsUnderway =
+    now !== null && now >= FIRST_WEEK_START && now < FIRST_WEEK_END;
 
   return (
     <section
@@ -241,14 +246,21 @@ export function EventCountdown() {
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-4 rounded-xl border border-white/15 bg-[#222f45]/95 px-5 py-6 shadow-xl sm:flex-row sm:gap-10 sm:px-8 sm:py-7">
         <div className="flex items-center gap-4 text-center sm:text-left">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-[#77c73a]/40 bg-[#77c73a]/15">
-            <CalendarDays aria-hidden="true" className="size-5 text-[#a7e875]" />
+            <CalendarDays
+              aria-hidden="true"
+              className="size-5 text-[#a7e875]"
+            />
           </span>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#b4ee85]">The event window</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#b4ee85]">
+              The event window
+            </p>
             <h2 className="mt-1 font-pixel text-sm leading-relaxed text-white sm:text-base">
               First week of November 2026
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-white/75">Exact event date to be announced · VESIT, Mumbai</p>
+            <p className="mt-1 text-xs sm:text-sm text-white/75">
+              Exact event date to be announced · VESIT, Mumbai
+            </p>
           </div>
         </div>
 
@@ -264,16 +276,18 @@ export function EventCountdown() {
           ) : (
             <>
               {[
-                { label: 'Days', value: countdown?.days },
-                { label: 'Hours', value: countdown?.hours },
-                { label: 'Minutes', value: countdown?.minutes },
+                { label: "Days", value: countdown?.days },
+                { label: "Hours", value: countdown?.hours },
+                { label: "Minutes", value: countdown?.minutes },
               ].map(({ label, value }) => (
                 <div
                   key={label}
                   className="min-w-[5rem] rounded border border-white/15 bg-[#151e2e]/85 px-3.5 py-2.5 text-center shadow-inner"
                 >
                   <span className="block font-pixel text-lg sm:text-xl text-[#ffdd59]">
-                    {value === undefined ? '--' : String(value).padStart(2, '0')}
+                    {value === undefined
+                      ? "--"
+                      : String(value).padStart(2, "0")}
                   </span>
                   <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-white/75">
                     {label}
@@ -285,18 +299,21 @@ export function EventCountdown() {
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 interface AdventureCalloutProps {
-  onOpenRegister: () => void
+  onOpenRegister: () => void;
 }
 
 export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
-  const [beaconLit, setBeaconLit] = useState(false)
+  const [beaconLit, setBeaconLit] = useState(false);
 
   return (
-    <section id="register" className="relative flex-1 flex flex-col justify-center overflow-hidden border-y border-white/15 bg-[#1b2922] py-20 sm:py-24">
+    <section
+      id="register"
+      className="relative flex-1 flex flex-col justify-center overflow-hidden border-y border-white/15 bg-[#1b2922] py-20 sm:py-24"
+    >
       <div className="pointer-events-none absolute inset-0 mc-bedrock-pattern opacity-25" />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8">
         {/* Left: Beacon Pedestal Registration CTA */}
@@ -305,11 +322,12 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute right-8 top-0 bottom-0 w-10 -skew-x-6 transition-opacity duration-500 ${
-              beaconLit ? 'opacity-65' : 'opacity-20'
+              beaconLit ? "opacity-65" : "opacity-20"
             }`}
             style={{
-              background: 'linear-gradient(180deg, rgba(77,237,244,0.85) 0%, rgba(77,237,244,0.12) 100%)',
-              filter: 'blur(6px)',
+              background:
+                "linear-gradient(180deg, rgba(77,237,244,0.85) 0%, rgba(77,237,244,0.12) 100%)",
+              filter: "blur(6px)",
             }}
           />
 
@@ -320,8 +338,9 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
             Build something that matters.
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-white/75">
-            Power up the PICSEL beacon, lock in your squad, and get ready for 24 hours of building across three worlds.
-            Official registration details will be shared as soon as sign-ups open.
+            Power up the PICSEL beacon, lock in your squad, and get ready for 24
+            hours of building across three worlds. Official registration details
+            will be shared as soon as sign-ups open.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -332,8 +351,8 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
               onFocus={() => setBeaconLit(true)}
               onBlur={() => setBeaconLit(false)}
               onClick={() => {
-                sound.playLevelUp()
-                onOpenRegister()
+                sound.playLevelUp();
+                onOpenRegister();
               }}
               className="mc-btn-wood inline-flex items-center justify-center gap-2.5 rounded px-7 py-3.5 font-pixel text-xs uppercase tracking-wider cursor-pointer shadow-[0_0_24px_rgba(77,237,244,0.25)]"
             >
@@ -343,14 +362,21 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
             </button>
 
             {/* Mini Pixel Beacon Block */}
-            <div aria-hidden="true" className="hidden items-center gap-2 rounded border border-[#4dedf4]/30 bg-[#0b1922] px-3 py-2 sm:inline-flex">
+            <div
+              aria-hidden="true"
+              className="hidden items-center gap-2 rounded border border-[#4dedf4]/30 bg-[#0b1922] px-3 py-2 sm:inline-flex"
+            >
               <span className="size-4 rounded-sm border border-[#9ef6fa] bg-[#4dedf4] shadow-[0_0_10px_#4dedf4]" />
               <span className="font-mono text-[10px] text-[#9ef6fa]">
-                {beaconLit ? 'BEACON CHARGED!' : 'STATUS: READY'}
+                {beaconLit ? "BEACON CHARGED!" : "STATUS: READY"}
               </span>
             </div>
           </div>
-          {!REGISTRATION_URL && <p className="mt-3 text-xs text-white/45">Official registration link coming soon.</p>}
+          {!REGISTRATION_URL && (
+            <p className="mt-3 text-xs text-white/45">
+              Official registration link coming soon.
+            </p>
+          )}
         </div>
 
         {/* Right: Guild Banner — Join Group */}
@@ -363,12 +389,14 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
               <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-[#ffdd59]">
                 Guild Banner
               </span>
-              <h3 className="font-pixel text-xs text-white">Find your party · Join group</h3>
+              <h3 className="font-pixel text-xs text-white">
+                Find your party · Join group
+              </h3>
             </div>
           </div>
           <p className="text-xs leading-6 text-white/70">
-            Join the PICSEL adventurer community for team-finding, event updates, and the official Discord / WhatsApp
-            invite once published.
+            Join the PICSEL adventurer community for team-finding, event
+            updates, and the official Discord / WhatsApp invite once published.
           </p>
           {COMMUNITY_URL ? (
             <a
@@ -389,23 +417,29 @@ export function AdventureCallout({ onOpenRegister }: AdventureCalloutProps) {
               >
                 Join group · invite soon
               </button>
-              <p className="mt-2 text-[11px] text-white/45">The official community link has not been published yet.</p>
+              <p className="mt-2 text-[11px] text-white/45">
+                The official community link has not been published yet.
+              </p>
             </>
           )}
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 function PixelMemberHead({ accent, index }: { accent: string; index: number }) {
-  const hairColors = ['#3b2416', '#1e1b24', '#6b4226']
-  const skinColors = ['#e5b28a', '#f1c7a4', '#d49d74']
-  const hair = hairColors[index % hairColors.length]
-  const skin = skinColors[index % skinColors.length]
+  const hairColors = ["#3b2416", "#1e1b24", "#6b4226"];
+  const skinColors = ["#e5b28a", "#f1c7a4", "#d49d74"];
+  const hair = hairColors[index % hairColors.length];
+  const skin = skinColors[index % skinColors.length];
 
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-8 shrink-0 rounded-sm border border-black shadow-sm">
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className="size-8 shrink-0 rounded-sm border border-black shadow-sm"
+    >
       <rect width="16" height="16" fill={skin} />
       <rect width="16" height="5" fill={hair} />
       <rect x="0" y="5" width="2" height="3" fill={hair} />
@@ -419,14 +453,10 @@ function PixelMemberHead({ accent, index }: { accent: string; index: number }) {
       <rect x="6" y="10" width="4" height="2" fill="#be845f" />
       <rect x="5" y="13" width="6" height="1.5" fill="#704028" />
     </svg>
-  )
+  );
 }
 
-function VillageTeamCard({
-  house,
-}: {
-  house: (typeof VILLAGE_TEAMS)[number]
-}) {
+function VillageTeamCard({ house }: { house: (typeof VILLAGE_TEAMS)[number] }) {
   return (
     <div
       className="w-72 sm:w-80 rounded-xl mc-panel border-2 bg-[#0f141e]/95 p-4 text-left shadow-[0_24px_60px_rgba(0,0,0,0.88)] backdrop-blur-md"
@@ -469,13 +499,14 @@ function VillageTeamCard({
         ))}
       </div>
     </div>
-  )
+  );
 }
 
 export function MeetTheTeam() {
-  const [activeHouseId, setActiveHouseId] = useState<string | null>(null)
-  const reducedMotion = useReducedMotion()
-  const activeHouse = VILLAGE_TEAMS.find((team) => team.id === activeHouseId) ?? null
+  const [activeHouseId, setActiveHouseId] = useState<string | null>(null);
+  const reducedMotion = useReducedMotion();
+  const activeHouse =
+    VILLAGE_TEAMS.find((team) => team.id === activeHouseId) ?? null;
 
   return (
     <section
@@ -489,11 +520,11 @@ export function MeetTheTeam() {
             ? undefined
             : { scale: [1.02, 1.04, 1.02], y: [0, -4, 0] }
         }
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         className="absolute inset-0 will-change-transform"
       >
         <Image
-          src={assetPath('/picsel/village-drone.jpg')}
+          src={assetPath("/picsel/village-drone.jpg")}
           alt="Aerial drone view of the PICSEL Minecraft village showing four guild houses"
           fill
           sizes="100vw"
@@ -506,18 +537,21 @@ export function MeetTheTeam() {
           <motion.div
             aria-hidden="true"
             animate={{ opacity: [0.14, 0.3, 0.14] }}
-            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             className="pointer-events-none absolute -left-[8%] -top-[12%] h-[65%] w-[62%] mix-blend-screen"
             style={{
               background:
-                'radial-gradient(ellipse at top left, rgba(255,222,140,0.28) 0%, rgba(255,196,92,0.08) 46%, transparent 74%)',
+                "radial-gradient(ellipse at top left, rgba(255,222,140,0.28) 0%, rgba(255,196,92,0.08) 46%, transparent 74%)",
             }}
           />
         )}
 
         {/* Rising Chimney Smoke Wisps over the Redstone Blacksmith */}
         {!reducedMotion && (
-          <div aria-hidden="true" className="pointer-events-none absolute left-[61.6%] top-[13%] z-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[61.6%] top-[13%] z-10"
+          >
             {[0, 1.1, 2.2].map((delay, i) => (
               <motion.span
                 key={i}
@@ -528,7 +562,12 @@ export function MeetTheTeam() {
                   x: [0, i % 2 === 0 ? 7 : -5, 11],
                   scale: [0.7, 1.25, 1.75],
                 }}
-                transition={{ duration: 3.4, delay, repeat: Infinity, ease: 'easeOut' }}
+                transition={{
+                  duration: 3.4,
+                  delay,
+                  repeat: Infinity,
+                  ease: "easeOut",
+                }}
                 className="absolute size-2.5 rounded-sm bg-white/70 blur-[2px]"
               />
             ))}
@@ -537,7 +576,10 @@ export function MeetTheTeam() {
 
         {/* Drifting Village Firefly / Sunlight Particles */}
         {!reducedMotion && (
-          <DimensionParticles dimension="overworld" className="z-10 opacity-85" />
+          <DimensionParticles
+            dimension="overworld"
+            className="z-10 opacity-85"
+          />
         )}
       </motion.div>
 
@@ -561,17 +603,19 @@ export function MeetTheTeam() {
             ? undefined
             : { scale: [1.02, 1.04, 1.02], y: [0, -4, 0] }
         }
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         className="absolute inset-0 z-30 will-change-transform"
       >
         {VILLAGE_TEAMS.map((house) => {
-          const isActive = activeHouseId === house.id
+          const isActive = activeHouseId === house.id;
 
           return (
             <div
               key={house.id}
               onMouseEnter={() => setActiveHouseId(house.id)}
-              onMouseLeave={() => setActiveHouseId((prev) => (prev === house.id ? null : prev))}
+              onMouseLeave={() =>
+                setActiveHouseId((prev) => (prev === house.id ? null : prev))
+              }
               style={{
                 left: house.box.left,
                 top: house.box.top,
@@ -584,18 +628,20 @@ export function MeetTheTeam() {
                 type="button"
                 onFocus={() => setActiveHouseId(house.id)}
                 onClick={() => {
-                  sound.playClick()
-                  setActiveHouseId((prev) => (prev === house.id ? null : house.id))
+                  sound.playClick();
+                  setActiveHouseId((prev) =>
+                    prev === house.id ? null : house.id,
+                  );
                 }}
                 aria-expanded={isActive}
-                aria-label={`${house.houseName}: ${house.teamName} (${house.members.join(', ')})`}
+                aria-label={`${house.houseName}: ${house.teamName} (${house.members.join(", ")})`}
                 className="relative flex size-full flex-col items-center justify-end p-2 focus-visible:outline-none"
               >
                 {/* Organic Warm Lantern & Window Light Bloom on the House (no rectangular box border) */}
                 <span
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
-                    isActive ? 'opacity-100' : 'opacity-20'
+                    isActive ? "opacity-100" : "opacity-20"
                   }`}
                 >
                   {house.lights.map((light, i) => (
@@ -615,8 +661,8 @@ export function MeetTheTeam() {
                 <span
                   className={`relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded border px-3 py-1 font-pixel text-[9px] sm:text-[10px] tracking-wider shadow-xl transition-colors backdrop-blur-sm ${
                     isActive
-                      ? 'bg-[#0b1018]/95 text-white'
-                      : 'border-white/30 bg-black/75 text-white/90 hover:text-white'
+                      ? "bg-[#0b1018]/95 text-white"
+                      : "border-white/30 bg-black/75 text-white/90 hover:text-white"
                   }`}
                   style={isActive ? { borderColor: house.accent } : undefined}
                 >
@@ -644,7 +690,7 @@ export function MeetTheTeam() {
                 )}
               </AnimatePresence>
             </div>
-          )
+          );
         })}
       </motion.div>
 
@@ -662,8 +708,8 @@ export function MeetTheTeam() {
               <button
                 type="button"
                 onClick={() => {
-                  sound.playClick()
-                  setActiveHouseId(null)
+                  sound.playClick();
+                  setActiveHouseId(null);
                 }}
                 aria-label="Close house crew card"
                 className="absolute right-2.5 top-2.5 z-10 rounded border border-white/20 bg-black/70 p-1 text-white/75 hover:text-white"
@@ -676,21 +722,31 @@ export function MeetTheTeam() {
         )}
       </AnimatePresence>
     </section>
-  )
+  );
 }
 
 export function EventGallery() {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-  const activePhoto = lightboxIndex !== null ? GALLERY_FRAMES[lightboxIndex] : null
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const activePhoto =
+    lightboxIndex !== null ? GALLERY_FRAMES[lightboxIndex] : null;
 
   return (
-    <section id="gallery" className="relative flex-1 flex flex-col justify-center border-t border-white/15 bg-[#1c2638] py-20 sm:py-24">
+    <section
+      id="gallery"
+      className="relative flex-1 flex flex-col justify-center border-t border-white/15 bg-[#1c2638] py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto mb-12 max-w-2xl text-center">
-          <Images aria-hidden="true" className="mx-auto size-5 text-[#ffdd59]" />
-          <h2 className="mt-4 font-pixel text-xl leading-relaxed text-white sm:text-2xl">GALLERY</h2>
+          <Images
+            aria-hidden="true"
+            className="mx-auto size-5 text-[#ffdd59]"
+          />
+          <h2 className="mt-4 font-pixel text-xl leading-relaxed text-white sm:text-2xl">
+            GALLERY
+          </h2>
           <p className="mt-3 text-sm leading-6 text-white/65">
-            Framed artwork from the three worlds of PICSEL. Event-day snapshots arrive in November 2026.
+            Framed artwork from the three worlds of PICSEL. Event-day snapshots
+            arrive in November 2026.
           </p>
         </header>
 
@@ -701,8 +757,8 @@ export function EventGallery() {
               key={photo.src}
               type="button"
               onClick={() => {
-                sound.playClick()
-                setLightboxIndex(index)
+                sound.playClick();
+                setLightboxIndex(index);
               }}
               className="group relative overflow-hidden rounded-xl border-4 border-[#5a391b] bg-[#8f5d32] p-2.5 text-left shadow-[inset_2px_2px_0_#b9834d,0_12px_28px_rgba(0,0,0,0.6)] transition-colors hover:border-[#ffdd59]/80 cursor-pointer"
             >
@@ -733,7 +789,7 @@ export function EventGallery() {
           <div
             className="fixed inset-0 z-[130] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
             onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setLightboxIndex(null)
+              if (event.target === event.currentTarget) setLightboxIndex(null);
             }}
           >
             <motion.div
@@ -754,31 +810,40 @@ export function EventGallery() {
                 <X className="size-4" />
               </button>
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-black">
-                <Image src={activePhoto.src} alt={activePhoto.alt} fill className="object-contain" />
+                <Image
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  fill
+                  className="object-contain"
+                />
               </div>
               <div className="mt-3 flex items-center justify-between px-1">
-                <span className="font-pixel text-xs text-[#ffdd59]">{activePhoto.title}</span>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-white/55">{activePhoto.tag}</span>
+                <span className="font-pixel text-xs text-[#ffdd59]">
+                  {activePhoto.title}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-white/55">
+                  {activePhoto.tag}
+                </span>
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
     </section>
-  )
+  );
 }
 
 export function WallOfLove() {
-  const [lecternIndex, setLecternIndex] = useState(0)
-  const [pageIndex, setPageIndex] = useState(0)
-  const activeLectern = ARCHIVE_LECTERNS[lecternIndex]
-  const activePage = activeLectern.pages[pageIndex] ?? activeLectern.pages[0]
+  const [lecternIndex, setLecternIndex] = useState(0);
+  const [pageIndex, setPageIndex] = useState(0);
+  const activeLectern = ARCHIVE_LECTERNS[lecternIndex];
+  const activePage = activeLectern.pages[pageIndex] ?? activeLectern.pages[0];
 
   const selectLectern = (idx: number) => {
-    sound.playClick()
-    setLecternIndex(idx)
-    setPageIndex(0)
-  }
+    sound.playClick();
+    setLecternIndex(idx);
+    setPageIndex(0);
+  };
 
   return (
     <section
@@ -791,8 +856,8 @@ export function WallOfLove() {
         className="pointer-events-none absolute inset-0 opacity-25"
         style={{
           backgroundImage:
-            'repeating-linear-gradient(90deg, #4b2d14 0px, #4b2d14 14px, #1e1208 14px, #1e1208 18px, #8c2d2d 18px, #8c2d2d 28px, #2b5a8a 28px, #2b5a8a 38px, #3b6e2c 38px, #3b6e2c 48px, #1e1208 48px, #1e1208 54px)',
-          backgroundSize: '54px 120px',
+            "repeating-linear-gradient(90deg, #4b2d14 0px, #4b2d14 14px, #1e1208 14px, #1e1208 18px, #8c2d2d 18px, #8c2d2d 28px, #2b5a8a 28px, #2b5a8a 38px, #3b6e2c 38px, #3b6e2c 48px, #1e1208 48px, #1e1208 54px)",
+          backgroundSize: "54px 120px",
         }}
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#172030] via-[#241a12]/80 to-[#141a24]" />
@@ -809,15 +874,15 @@ export function WallOfLove() {
             SPECIAL THANKS &amp; WALL OF LOVE
           </h2>
           <p className="mt-4 text-sm leading-7 text-white/70">
-            Open a Book &amp; Quill on the library lecterns to read special sponsor thank-yous and notes from the
-            PICSEL community.
+            Open a Book &amp; Quill on the library lecterns to read special
+            sponsor thank-yous and notes from the PICSEL community.
           </p>
         </header>
 
         {/* Lectern Selector Row */}
         <div className="mb-8 grid gap-3 sm:grid-cols-3">
           {ARCHIVE_LECTERNS.map((lectern, idx) => {
-            const isActive = idx === lecternIndex
+            const isActive = idx === lecternIndex;
             return (
               <button
                 key={lectern.id}
@@ -825,8 +890,8 @@ export function WallOfLove() {
                 onClick={() => selectLectern(idx)}
                 className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#25190e] shadow-[0_0_24px_rgba(255,221,89,0.16)]'
-                    : 'border-[#4a311a] bg-black/45 hover:border-[#855a31]'
+                    ? "bg-[#25190e] shadow-[0_0_24px_rgba(255,221,89,0.16)]"
+                    : "border-[#4a311a] bg-black/45 hover:border-[#855a31]"
                 }`}
                 style={isActive ? { borderColor: lectern.accent } : undefined}
               >
@@ -837,13 +902,18 @@ export function WallOfLove() {
                   <BookOpen className="size-5" />
                 </span>
                 <div className="min-w-0">
-                  <span className="block font-mono text-[9px] uppercase tracking-wider" style={{ color: lectern.accent }}>
+                  <span
+                    className="block font-mono text-[9px] uppercase tracking-wider"
+                    style={{ color: lectern.accent }}
+                  >
                     {lectern.label}
                   </span>
-                  <span className="mt-0.5 block truncate font-pixel text-[10px] text-white">{lectern.title}</span>
+                  <span className="mt-0.5 block truncate font-pixel text-[10px] text-white">
+                    {lectern.title}
+                  </span>
                 </div>
               </button>
-            )
+            );
           })}
         </div>
 
@@ -851,7 +921,10 @@ export function WallOfLove() {
         <div className="mx-auto max-w-2xl rounded-2xl border-4 border-[#4d2f14] bg-[#ecd6a8] p-6 text-[#2d1c0c] shadow-[inset_0_0_32px_rgba(139,94,43,0.35),0_20px_50px_rgba(0,0,0,0.75)] sm:p-9">
           <div className="mb-4 flex items-center justify-between border-b-2 border-[#b99963] pb-3">
             <div className="flex items-center gap-2">
-              <Heart aria-hidden="true" className="size-4 text-[#b42c3c] fill-[#b42c3c]" />
+              <Heart
+                aria-hidden="true"
+                className="size-4 text-[#b42c3c] fill-[#b42c3c]"
+              />
               <span className="font-pixel text-[10px] uppercase tracking-wider text-[#5b3818]">
                 {activeLectern.title}
               </span>
@@ -873,19 +946,23 @@ export function WallOfLove() {
               <h3 className="font-pixel text-sm leading-relaxed text-[#2d1c0c] sm:text-base">
                 {activePage.heading}
               </h3>
-              <p className="mt-4 font-sans text-sm leading-7 text-[#3f2914] sm:text-base">{activePage.body}</p>
+              <p className="mt-4 font-sans text-sm leading-7 text-[#3f2914] sm:text-base">
+                {activePage.body}
+              </p>
             </motion.div>
           </AnimatePresence>
 
           <div className="mt-6 flex items-center justify-between border-t-2 border-[#b99963] pt-4">
-            <span className="font-mono text-[10px] text-[#6b4825]">{activePage.footer}</span>
+            <span className="font-mono text-[10px] text-[#6b4825]">
+              {activePage.footer}
+            </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={pageIndex === 0}
                 onClick={() => {
-                  sound.playClick()
-                  setPageIndex((p) => Math.max(0, p - 1))
+                  sound.playClick();
+                  setPageIndex((p) => Math.max(0, p - 1));
                 }}
                 aria-label="Previous book page"
                 className="inline-flex items-center gap-1 rounded border-2 border-[#5c391b] bg-[#d4b67c] px-2.5 py-1 font-pixel text-[9px] text-[#2d1c0c] disabled:opacity-40 cursor-pointer"
@@ -897,8 +974,10 @@ export function WallOfLove() {
                 type="button"
                 disabled={pageIndex >= activeLectern.pages.length - 1}
                 onClick={() => {
-                  sound.playClick()
-                  setPageIndex((p) => Math.min(activeLectern.pages.length - 1, p + 1))
+                  sound.playClick();
+                  setPageIndex((p) =>
+                    Math.min(activeLectern.pages.length - 1, p + 1),
+                  );
                 }}
                 aria-label="Next book page"
                 className="inline-flex items-center gap-1 rounded border-2 border-[#5c391b] bg-[#d4b67c] px-2.5 py-1 font-pixel text-[9px] text-[#2d1c0c] disabled:opacity-40 cursor-pointer"
@@ -911,5 +990,5 @@ export function WallOfLove() {
         </div>
       </div>
     </section>
-  )
+  );
 }
