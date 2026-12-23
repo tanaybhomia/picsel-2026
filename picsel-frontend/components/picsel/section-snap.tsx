@@ -123,6 +123,11 @@ export function SectionSnapController() {
       }
 
       const current = sections[currentIdx];
+      const sponsorsSection = (
+        current.id === "sponsors"
+          ? current
+          : current.querySelector("#sponsors")
+      ) as HTMLElement | null;
       const top = getTop(current);
       const height = current.offsetHeight;
       const bottom = top + height;
@@ -132,6 +137,31 @@ export function SectionSnapController() {
       const isDown = event.deltaY > 0;
       const isUp = event.deltaY < 0;
       if (!isDown && !isUp) return;
+
+      // Two-step Loot Chest gate on Sponsors: 1st scroll opens chest, 2nd scroll advances cleanly.
+      if (sponsorsSection) {
+        const chestOpen = sponsorsSection.dataset.chestOpen === "true";
+        if (isDown && !chestOpen) {
+          event.preventDefault();
+          if (gestureConsumedRef.current) return;
+          gestureConsumedRef.current = true;
+          lockUntilRef.current = now + 850;
+          window.dispatchEvent(
+            new CustomEvent("picsel-sponsors-chest", { detail: "open" }),
+          );
+          return;
+        }
+        if (isUp && chestOpen) {
+          event.preventDefault();
+          if (gestureConsumedRef.current) return;
+          gestureConsumedRef.current = true;
+          lockUntilRef.current = now + 850;
+          window.dispatchEvent(
+            new CustomEvent("picsel-sponsors-chest", { detail: "close" }),
+          );
+          return;
+        }
+      }
 
       if (isDown) {
         const atBottomEdge =
@@ -194,9 +224,32 @@ export function SectionSnapController() {
       if (currentIdx === -1) currentIdx = sections.length - 1;
 
       const current = sections[currentIdx];
+      const sponsorsSection = (
+        current.id === "sponsors"
+          ? current
+          : current.querySelector("#sponsors")
+      ) as HTMLElement | null;
       const top = getTop(current);
       const bottom = top + current.offsetHeight;
       const fitsSingleViewport = current.offsetHeight <= vh + 32;
+
+      if (sponsorsSection) {
+        const chestOpen = sponsorsSection.dataset.chestOpen === "true";
+        if (isDown && !chestOpen) {
+          event.preventDefault();
+          window.dispatchEvent(
+            new CustomEvent("picsel-sponsors-chest", { detail: "open" }),
+          );
+          return;
+        }
+        if (isUp && chestOpen) {
+          event.preventDefault();
+          window.dispatchEvent(
+            new CustomEvent("picsel-sponsors-chest", { detail: "close" }),
+          );
+          return;
+        }
+      }
 
       if (
         isDown &&
