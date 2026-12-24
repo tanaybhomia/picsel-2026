@@ -405,7 +405,7 @@ function HubPortalOverlays({
           title={slot.title}
           aria-label={slot.ariaLabel}
           style={slotStyles[slot.id]}
-          className="group pointer-events-auto absolute flex cursor-pointer flex-col items-center justify-start pt-1 focus-visible:outline-none"
+          className="group pointer-events-auto absolute flex cursor-pointer flex-col items-center justify-center focus-visible:outline-none"
         >
           <span
             aria-hidden="true"
@@ -416,7 +416,7 @@ function HubPortalOverlays({
             }}
           />
           <span
-            className={`relative z-10 -mt-9 rounded border px-2.5 py-1 text-center font-pixel text-[8px] leading-tight opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:px-3 sm:py-1.5 sm:text-[10px] ${slot.badgeBorder} ${slot.badgeText} ${slot.badgeHoverBg}`}
+            className={`relative z-10 rounded border px-2.5 py-1.5 text-center font-pixel text-[8px] leading-tight opacity-0 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.85)] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:px-3.5 sm:py-1.5 sm:text-[10px] ${slot.badgeBorder} ${slot.badgeText} ${slot.badgeHoverBg}`}
           >
             {slot.label}
           </span>
@@ -650,7 +650,7 @@ export function HeroPortals({
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/45 pointer-events-none" />
 
-              <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-5 pt-24 sm:pt-28 lg:pt-30 max-w-[1440px] mx-auto pointer-events-none">
+              <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 lg:px-8 lg:pb-5 pt-20 sm:pt-22 lg:pt-24 max-w-[1440px] mx-auto pointer-events-none">
                 {/* Top Center: 3D PICSEL Logo, Non-Overlapping Tilted Splash & Dimension Pills */}
                 <div className="flex flex-col items-center pointer-events-auto">
                   <div className="relative inline-flex flex-col items-center">
@@ -668,7 +668,7 @@ export function HeroPortals({
                     </button>
                   </div>
 
-                  <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/15 shadow-xl">
+                  <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-black/75 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/15 shadow-xl">
                     <button
                       type="button"
                       onClick={() => handleTravelTo("overworld")}
